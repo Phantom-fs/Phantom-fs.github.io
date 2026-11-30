@@ -36,7 +36,7 @@ const activeFilterCount = (state: ExplorerState) =>
   state.category.length +
   state.year.length +
   state.rank.length +
-  Number(state.sort !== 'catalog');
+  Number(state.sort !== 'newest');
 
 const isDefaultState = (state: ExplorerState) => activeFilterCount(state) === 0;
 
@@ -46,7 +46,7 @@ const stateSummary = (state: ExplorerState) => {
     ...state.category,
     ...state.year.map(String),
     ...state.rank,
-    state.sort === 'catalog' ? '' : `sort ${state.sort}`
+    state.sort === 'newest' ? '' : `sort ${state.sort}`
   ].filter(Boolean);
   return summary.length > 0 ? summary.join(' · ') : 'None';
 };
@@ -130,7 +130,6 @@ const FilterFields = ({ lists, state, update }: FilterFieldsProps) => (
 );
 
 const sortOptions: Array<{ label: string; value: ExplorerSort }> = [
-  { label: 'Catalogue order', value: 'catalog' },
   { label: 'Newest first', value: 'newest' },
   { label: 'Oldest first', value: 'oldest' },
   { label: 'Most cited', value: 'citations' },

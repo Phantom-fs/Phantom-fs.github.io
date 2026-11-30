@@ -83,7 +83,7 @@ describe('publication explorer state', () => {
     const state = parseExplorerState(new URLSearchParams('q=clinical-ai'));
 
     expect(filterPublications(publications, state).map(({ id }) => id)).toEqual(
-      ['uc-prun', 'signal']
+      ['signal', 'uc-prun']
     );
   });
 

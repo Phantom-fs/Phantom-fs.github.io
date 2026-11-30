@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test.describe('Publications catalog and approved detail routes', () => {
-  test('shares the research order across routes and keeps the last clinical record stable', async ({
+  test('shares the research order across routes and sorts clinical records by date', async ({
     page,
     browser
   }) => {
@@ -34,9 +34,20 @@ test.describe('Publications catalog and approved detail routes', () => {
           catalog.locator('[data-publication-category] h2')
         ).toHaveText(categories);
         const clinical = catalog.locator('[data-publication-category]').first();
-        await expect(
-          clinical.locator('[data-publication-record]').last()
-        ).toHaveAttribute('data-publication-id', 'data-efficient-neuroimaging');
+        expect(
+          await clinical
+            .locator('[data-publication-record]')
+            .evaluateAll((records) =>
+              records.map((record) =>
+                record.getAttribute('data-publication-id')
+              )
+            )
+        ).toEqual([
+          'alzheimer-detection',
+          'uc-prun',
+          'data-efficient-neuroimaging',
+          'chest-xray-encryption'
+        ]);
       }
     } finally {
       await staticContext.close();

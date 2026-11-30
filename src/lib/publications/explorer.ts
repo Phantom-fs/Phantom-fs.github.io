@@ -1,8 +1,7 @@
 import { orderedCategories } from '../content/research-categories';
 import { venueSearchTerms } from './venue';
 
-export type ExplorerSort =
-  'catalog' | 'newest' | 'oldest' | 'citations' | 'title';
+export type ExplorerSort = 'newest' | 'oldest' | 'citations' | 'title';
 
 export interface ExplorerState {
   category: string[];
@@ -31,7 +30,6 @@ export interface ExplorerPublication {
 }
 
 const validSorts = new Set<ExplorerSort>([
-  'catalog',
   'newest',
   'oldest',
   'citations',
@@ -60,7 +58,7 @@ export const defaultExplorerState = (): ExplorerState => ({
   category: [],
   q: '',
   rank: [],
-  sort: 'catalog',
+  sort: 'newest',
   year: []
 });
 
@@ -77,7 +75,7 @@ export const parseExplorerState = (params: URLSearchParams): ExplorerState => {
     rank: valueList(params, 'rank'),
     sort: validSorts.has(sort as ExplorerSort)
       ? (sort as ExplorerSort)
-      : 'catalog',
+      : 'newest',
     year: valueList(params, 'year').flatMap((value) => {
       const year = Number(value);
       return Number.isInteger(year) ? [year] : [];
@@ -93,7 +91,7 @@ export const serializeExplorerState = (
   for (const category of state.category) params.append('category', category);
   for (const year of state.year) params.append('year', String(year));
   for (const rank of state.rank) params.append('rank', rank);
-  if (state.sort !== 'catalog') params.set('sort', state.sort);
+  if (state.sort !== 'newest') params.set('sort', state.sort);
   return params;
 };
 
@@ -118,13 +116,21 @@ const rankKey = (publication: ExplorerPublication) =>
     ? `${publication.rank.system}:${publication.rank.value}`
     : null;
 
+type DatedTitle = Pick<
+  ExplorerPublication,
+  'catalogDate' | 'year' | 'title' | 'id'
+>;
+
 // Year-only records share a sort key within their year.
-const dateKey = (record: ExplorerPublication) =>
+const dateKey = (record: DatedTitle) =>
   record.catalogDate ?? `${record.year}-12-31`;
 
-const compareTitles = (left: ExplorerPublication, right: ExplorerPublication) =>
+const compareTitles = (left: DatedTitle, right: DatedTitle) =>
   left.title.localeCompare(right.title, 'en', { sensitivity: 'base' }) ||
   left.id.localeCompare(right.id);
+
+export const compareNewest = (left: DatedTitle, right: DatedTitle) =>
+  dateKey(right).localeCompare(dateKey(left)) || compareTitles(left, right);
 
 export const filterPublications = (
   publications: ExplorerPublication[],
@@ -144,8 +150,6 @@ export const filterPublications = (
     );
   });
 
-  // Records arrive in the same editorial order as the static catalogue.
-  if (state.sort === 'catalog') return filtered;
   return filtered.sort((left, right) => {
     if (state.sort === 'title') return compareTitles(left, right);
     if (state.sort === 'oldest')
@@ -162,8 +166,6 @@ export const filterPublications = (
         right.citationCount - left.citationCount || compareTitles(left, right)
       );
     }
-    return (
-      dateKey(right).localeCompare(dateKey(left)) || compareTitles(left, right)
-    );
+    return compareNewest(left, right);
   });
 };

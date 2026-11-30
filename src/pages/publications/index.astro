@@ -8,7 +8,10 @@ import { loadValidatedContent } from '../../lib/content/query';
 import { loadBuildMetrics } from '../../lib/metrics/loader';
 import { toCatalogPublication } from '../../lib/publications/catalog';
 import { venueLabel } from '../../lib/publications/venue';
-import { parseExplorerState } from '../../lib/publications/explorer';
+import {
+  compareNewest,
+  parseExplorerState
+} from '../../lib/publications/explorer';
 
 const content = await loadValidatedContent(resolve('src/content'));
 const introduction = content.site.find(
@@ -18,8 +21,8 @@ if (!introduction)
   throw new Error(
     'Required site content is missing: publications-introduction'
   );
-const publications = [...content.publications].sort(
-  (left, right) => left.data.displayOrder - right.data.displayOrder
+const publications = [...content.publications].sort((left, right) =>
+  compareNewest(left.data, right.data)
 );
 const metrics = loadBuildMetrics().publications;
 const explorerRecords = publications.map(({ body, data }) => ({

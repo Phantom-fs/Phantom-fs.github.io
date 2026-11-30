@@ -11,9 +11,9 @@ const { metrics, publications } = Astro.props as {
 const grouped = researchCategories
   .map((category) => ({
     category,
-    publications: publications
-      .filter((publication) => publication.primaryCategory === category)
-      .sort((left, right) => left.displayOrder - right.displayOrder)
+    publications: publications.filter(
+      (publication) => publication.primaryCategory === category
+    )
   }))
   .filter((group) => group.publications.length > 0);
 ---
