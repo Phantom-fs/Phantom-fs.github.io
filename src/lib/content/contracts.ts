@@ -179,6 +179,7 @@ export const contentSchemas = {
     links: linksSchema.optional()
   }),
   positions: commonSchema.extend({
+    heroLabel: requiredText.optional(),
     organization: requiredText,
     startDate: date,
     endDate: date.optional(),

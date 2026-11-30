@@ -30,8 +30,7 @@ describe('Scholar overview source contract', () => {
     expect(overview).toContain('overview-publication-groups');
     expect(overview).toContain('data-overview-publication-group');
     expect(overview).toContain('News');
-    expect(overview).toContain('data-overview-return');
-    expect(overview).toContain('Full site');
+    expect(overview).not.toContain('data-overview-return');
     expect(overview).toContain('<h3>{position.organization}</h3>');
     expect(overview).toContain('<h3>{entry.title}</h3>');
     expect(overview).toContain('<span>Advisor:</span>');

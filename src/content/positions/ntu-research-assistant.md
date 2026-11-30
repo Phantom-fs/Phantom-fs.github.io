@@ -6,6 +6,7 @@ order: 1
 organization: Nanyang Technological University (NTU), Singapore
 startDate: '2025-01-01'
 current: true
+heroLabel: Research Assistant at NTU Singapore
 advisor:
   name: Dr. Si Yong Yeo
   url: https://dr.ntu.edu.sg/entities/person/Yeo-Si-Yong

@@ -85,7 +85,7 @@ test.describe('Scholar overview reading mode', () => {
       })
     ).toBeVisible();
 
-    await expect(page.locator('[data-overview-return]')).toHaveCount(2);
+    await expect(page.locator('[data-overview-return]')).toHaveCount(1);
     await expect(page.locator('[data-overview-return]').last()).toHaveCSS(
       'min-height',
       '44px'

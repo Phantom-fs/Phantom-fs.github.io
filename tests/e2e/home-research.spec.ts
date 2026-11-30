@@ -12,7 +12,7 @@ const requiredHomeSections = [
   'visitor-map'
 ];
 const mapSource =
-  'https://mapmyvisitors.com/map.js?cl=fafaf8&w=a&t=n&d=SzcqKBhYOxcswX8VUvRDsvom-yprDjopW-HDcS5Msx8&co=dfe7ee&cmo=8a99a8&cmn=4c6a92&ct=303234';
+  'https://mapmyvisitors.com/map.js?cl=f8f5fb&w=a&t=n&d=SzcqKBhYOxcswX8VUvRDsvom-yprDjopW-HDcS5Msx8&co=e6e1eb&cmo=78849b&cmn=4c6a92&ct=303234';
 
 test.describe('Home and Research routes', () => {
   test('wraps the mobile summary around a larger single portrait below the name', async ({
@@ -374,20 +374,13 @@ test.describe('Home and Research routes', () => {
     );
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    await expect(page.locator('[data-portrait-frame]')).toHaveCSS(
-      'animation-duration',
-      '7s'
-    );
-    await expect(page.locator('[data-portrait-frame] img')).toHaveCSS(
-      'animation-name',
-      'portrait-image-drift'
-    );
+    const portrait = page.locator('[data-portrait-frame]');
+    const image = portrait.locator('img');
+    await expect(portrait).toHaveCSS('animation-name', 'none');
+    await expect(image).toHaveCSS('animation-name', 'none');
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.reload();
-    await expect(page.locator('[data-portrait-frame]')).toHaveCSS(
-      'animation-name',
-      'none'
-    );
+    await portrait.hover();
+    await expect(image).toHaveCSS('transform', 'none');
     await page.emulateMedia({ forcedColors: 'active' });
     await page.reload();
     await expect(page.locator('[data-home-hero]')).toBeVisible();
@@ -436,11 +429,15 @@ test.describe('Home and Research routes', () => {
   test('loads the reference visitor map immediately without a fallback surface', async ({
     page
   }) => {
+    await page.route(
+      'https://mapmyvisitors.com/generated_content/**',
+      (route) => route.abort()
+    );
     const mapRequests: string[] = [];
-    await page.route(mapSource, async (route) => {
+    await page.route('https://mapmyvisitors.com/map.js**', async (route) => {
       mapRequests.push(route.request().url());
       await route.fulfill({
-        body: '',
+        body: `document.currentScript.insertAdjacentHTML('afterend', '<div class="mapmyvisitors-map-container"><div class="mapmyvisitors-map" style="background-image:url(https://mapmyvisitors.com/generated_content/backs/bg-w_350-co_e6e1eb-cl_f8f5fb.png)"><svg><circle class="jvectormap-marker" fill="#78849b"></circle></svg></div></div>')`,
         contentType: 'text/javascript',
         status: 200
       });
@@ -453,6 +450,21 @@ test.describe('Home and Research routes', () => {
     await expect(map.locator('#mapmyvisitors')).toHaveAttribute(
       'src',
       mapSource
+    );
+    const marker = map.locator('.jvectormap-marker');
+    await page
+      .locator('[data-theme-toggle]')
+      .evaluate((button: HTMLButtonElement) => button.click());
+    await expect(marker).toHaveCSS('fill', 'rgb(164, 186, 212)');
+    await expect(map.locator('.mapmyvisitors-map')).toHaveCSS(
+      'background-image',
+      /co_202325-cl_465263/
+    );
+    expect(mapRequests).toEqual([mapSource]);
+    await page.reload();
+    await expect(map.locator('#mapmyvisitors')).toHaveAttribute(
+      'src',
+      /cl=465263.*co=202325&cmo=a4bad4&cmn=f3d4a4&ct=e2e1dd/
     );
     await expect(map.locator('img')).toHaveCount(0);
     await expect(map.locator('[role="status"]')).toHaveCount(0);
@@ -731,7 +743,9 @@ test.describe('Home and Research routes', () => {
         )
     ).toBeLessThanOrEqual(20);
     await expect(
-      page.locator('[data-home-pick]').filter({ hasText: 'Interspeech · 2026' })
+      page
+        .locator('[data-home-pick]')
+        .filter({ hasText: 'Interspeech · 2026' })
     ).toHaveCSS('border-bottom-width', '1px');
     await expect(page.getByText('Selected record')).toHaveCount(0);
 
@@ -818,60 +832,42 @@ test.describe('Home and Research routes', () => {
     }
   });
 
-  test('keeps portrait motion bounded, pauses it offscreen, and rebinds after client navigation', async ({
+  test('enlarges only the hovered portrait image and restores it on pointer exit', async ({
     page
   }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');
+    const hero = page.locator('[data-home-hero]');
+    await expect(hero.locator('.home-hero__experience')).toHaveText(
+      'Research Assistant at NTU Singapore · Project Lead at AI4A Lab'
+    );
+    const frame = hero.locator('[data-portrait-frame]');
+    const image = frame.locator('img');
+    await expect(image).toHaveCSS('transform', 'none');
+    const bounds = await frame.boundingBox();
+    await frame.hover();
+    await expect(image).toHaveCSS(
+      'transform',
+      'matrix(1.06, 0, 0, 1.06, 0, 0)'
+    );
+    expect(await frame.boundingBox()).toEqual(bounds);
+    await hero.getByRole('heading', { level: 1 }).hover();
+    await expect(image).toHaveCSS('transform', 'none');
+  });
 
-    const portrait = page.locator('[data-portrait-frame]');
-    await expect(portrait).toHaveAttribute('data-motion-paused', 'false');
-    const keyframes = await portrait.evaluate((frame) => {
-      const portraitAnimation = (frame.getAnimations() as CSSAnimation[]).find(
-        (animation) => animation.animationName === 'portrait-drift'
-      );
-      const image = frame.querySelector('img');
-      const imageAnimation = image
-        ? (image.getAnimations() as CSSAnimation[]).find(
-            (animation) => animation.animationName === 'portrait-image-drift'
-          )
-        : undefined;
-      return {
-        image: (imageAnimation?.effect as KeyframeEffect | null)
-          ?.getKeyframes()
-          .map((keyframe: Keyframe) => keyframe.transform),
-        portrait: (portraitAnimation?.effect as KeyframeEffect | null)
-          ?.getKeyframes()
-          .map((keyframe: Keyframe) => keyframe.transform)
-      };
+  test('keeps the portrait still after a touch', async ({ browser }) => {
+    const page = await browser.newPage({
+      hasTouch: true,
+      reducedMotion: 'no-preference',
+      viewport: { width: 390, height: 844 }
     });
-    expect(keyframes.portrait).toEqual([
-      'translateY(-6px) rotate(-0.6deg)',
-      'translateY(6px) rotate(0.6deg)'
-    ]);
-    expect(keyframes.image).toEqual(['scale(1.03)', 'scale(1)']);
-
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await expect(portrait).toHaveAttribute('data-motion-paused', 'true');
-    await expect(portrait).toHaveCSS('animation-play-state', 'paused');
-
-    await page
-      .getByRole('navigation', { name: 'Primary navigation' })
-      .getByRole('link', { name: 'Research', exact: true })
-      .click();
-    await expect(page.locator('[data-research-chapter]')).toHaveAttribute(
-      'data-research-enhanced',
-      'true'
-    );
-    await page.getByRole('link', { name: 'Home', exact: true }).click();
-    await expect(page.locator('[data-home-hero]')).toHaveAttribute(
-      'data-entrance',
-      'complete'
-    );
-    await expect(page.locator('[data-portrait-frame]')).toHaveAttribute(
-      'data-motion-paused',
-      'false'
-    );
+    await page.goto('/');
+    const frame = page.locator('[data-portrait-frame]');
+    await frame.tap();
+    await expect(frame).toHaveCSS('animation-name', 'none');
+    await expect(frame.locator('img')).toHaveCSS('animation-name', 'none');
+    await expect(frame.locator('img')).toHaveCSS('transform', 'none');
+    await page.close();
   });
 
   test('normalizes research hashes and preserves committed selection across pointer, keyboard, and browser history', async ({

@@ -5,6 +5,7 @@ import sharp from 'sharp';
 const pngSizes = [16, 32, 48, 64, 96, 128, 180, 192, 256, 512, 1024];
 const icoSizes = [16, 32, 48, 64, 128, 256];
 const ink = '#303234';
+const lightPageBackground = '#F8F5FB';
 const paper = '#FAFAF8';
 
 const writeIco = async (path, frames) => {
@@ -81,8 +82,8 @@ export const generateBrandAssets = async ({ root, portraitSource }) => {
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        background_color: paper,
-        theme_color: paper,
+        background_color: lightPageBackground,
+        theme_color: lightPageBackground,
         icons: [192, 512].map((size) => ({
           src: `/favicon-${size}.png`,
           sizes: `${size}x${size}`,

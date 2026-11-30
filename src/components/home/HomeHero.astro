@@ -23,7 +23,8 @@ const heroProfileLabels: readonly string[] = [
   // 'Hugging Face'
 ];
 
-const { identity, socialLinks } = Astro.props as {
+const { currentRoles, identity, socialLinks } = Astro.props as {
+  currentRoles: readonly string[];
   identity: { summary: string; title: string };
   socialLinks: readonly { href: string; label: string }[];
 };
@@ -40,7 +41,16 @@ const { identity, socialLinks } = Astro.props as {
       <h1 class="type-display-home">Farhan Sheth</h1>
       <div class="home-hero__summary">
         <HeroPortrait />
-        <p class="home-hero__statement type-body-lg">{identity.summary}</p>
+        <div>
+          <p class="home-hero__statement type-body-lg">{identity.summary}</p>
+          {
+            currentRoles.length > 0 && (
+              <p class="home-hero__experience type-body-sm">
+                {currentRoles.join(' · ')}
+              </p>
+            )
+          }
+        </div>
       </div>
       <div data-home-actions>
         <ActionGroup
@@ -99,63 +109,13 @@ const { identity, socialLinks } = Astro.props as {
 </section>
 
 <script>
-  type HomeHeroDocument = Document & {
-    homeHeroAfterSwap?: () => void;
-    homeHeroBeforeSwap?: () => void;
-  };
-  type HomeHeroElement = HTMLElement & { homeHeroCleanup?: () => void };
-
-  const homeHeroDocument = document as HomeHeroDocument;
-
-  const cleanupHomeHero = () => {
-    const hero = document.querySelector<HomeHeroElement>('[data-home-hero]');
-    hero?.homeHeroCleanup?.();
-  };
-
-  const initializeHomeHero = () => {
-    cleanupHomeHero();
-    const hero = document.querySelector<HomeHeroElement>('[data-home-hero]');
-    const portrait = hero?.querySelector<HTMLElement>('[data-portrait-frame]');
-    if (!hero || !portrait) return;
-
-    const controller = new AbortController();
-    let observer: IntersectionObserver | undefined;
-    hero.homeHeroCleanup = () => {
-      observer?.disconnect();
-      controller.abort();
-      delete hero.homeHeroCleanup;
-    };
-
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      requestAnimationFrame(() => {
-        if (!controller.signal.aborted) hero.dataset.entrance = 'complete';
-      });
+  document.addEventListener('astro:page-load', () => {
+    const hero = document.querySelector<HTMLElement>('[data-home-hero]');
+    if (
+      hero &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      hero.dataset.entrance = 'complete';
     }
-
-    if (!('IntersectionObserver' in window)) return;
-    observer = new IntersectionObserver(([entry]) => {
-      portrait.dataset.motionPaused = String(!entry.isIntersecting);
-    });
-    observer.observe(portrait);
-  };
-
-  homeHeroDocument.homeHeroBeforeSwap?.();
-  homeHeroDocument.homeHeroAfterSwap?.();
-  if (homeHeroDocument.homeHeroBeforeSwap) {
-    document.removeEventListener(
-      'astro:before-swap',
-      homeHeroDocument.homeHeroBeforeSwap
-    );
-  }
-  if (homeHeroDocument.homeHeroAfterSwap) {
-    document.removeEventListener(
-      'astro:after-swap',
-      homeHeroDocument.homeHeroAfterSwap
-    );
-  }
-  homeHeroDocument.homeHeroBeforeSwap = cleanupHomeHero;
-  homeHeroDocument.homeHeroAfterSwap = initializeHomeHero;
-  document.addEventListener('astro:before-swap', cleanupHomeHero);
-  document.addEventListener('astro:after-swap', initializeHomeHero);
-  initializeHomeHero();
+  });
 </script>

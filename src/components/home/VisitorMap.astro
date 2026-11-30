@@ -11,75 +11,11 @@
       </h2>
     </div>
     <div class="visitor-map__frame" aria-hidden="true">
-      <div class="visitor-map__widget">
-        <script
-          is:inline
-          type="text/javascript"
-          id="mapmyvisitors"
-          src="https://mapmyvisitors.com/map.js?cl=fafaf8&w=a&t=n&d=SzcqKBhYOxcswX8VUvRDsvom-yprDjopW-HDcS5Msx8&co=dfe7ee&cmo=8a99a8&cmn=4c6a92&ct=303234"
-        ></script>
-      </div>
+      <atlas-visitor-map class="visitor-map__widget"></atlas-visitor-map>
     </div>
   </div>
 </section>
 
 <script>
-  type VisitorMapDocument = Document & {
-    visitorMapAfterSwap?: () => void;
-    visitorMapBeforeSwap?: () => void;
-  };
-  type VisitorMapFrame = HTMLElement & { visitorMapCleanup?: () => void };
-
-  const visitorMapDocument = document as VisitorMapDocument;
-  const cleanupVisitorMap = () => {
-    const frame = document.querySelector<VisitorMapFrame>(
-      '.visitor-map__frame'
-    );
-    frame?.visitorMapCleanup?.();
-  };
-
-  const initializeVisitorMap = () => {
-    cleanupVisitorMap();
-    const frame = document.querySelector<VisitorMapFrame>(
-      '.visitor-map__frame'
-    );
-    if (!frame) return;
-
-    const removeMapFromTabOrder = () => {
-      frame.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
-        link.tabIndex = -1;
-      });
-    };
-
-    const observer = new MutationObserver(removeMapFromTabOrder);
-    frame.visitorMapCleanup = () => {
-      observer.disconnect();
-      delete frame.visitorMapCleanup;
-    };
-    removeMapFromTabOrder();
-    observer.observe(frame, {
-      childList: true,
-      subtree: true
-    });
-  };
-
-  visitorMapDocument.visitorMapBeforeSwap?.();
-  visitorMapDocument.visitorMapAfterSwap?.();
-  if (visitorMapDocument.visitorMapBeforeSwap) {
-    document.removeEventListener(
-      'astro:before-swap',
-      visitorMapDocument.visitorMapBeforeSwap
-    );
-  }
-  if (visitorMapDocument.visitorMapAfterSwap) {
-    document.removeEventListener(
-      'astro:after-swap',
-      visitorMapDocument.visitorMapAfterSwap
-    );
-  }
-  visitorMapDocument.visitorMapBeforeSwap = cleanupVisitorMap;
-  visitorMapDocument.visitorMapAfterSwap = initializeVisitorMap;
-  document.addEventListener('astro:before-swap', cleanupVisitorMap);
-  document.addEventListener('astro:after-swap', initializeVisitorMap);
-  initializeVisitorMap();
+  import '../../lib/ui/visitor-map';
 </script>

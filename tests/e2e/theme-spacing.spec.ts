@@ -104,7 +104,7 @@ test('both themes style browser surfaces and keep keyboard focus without decorat
     await expect(page.locator('html')).toHaveCSS('color-scheme', theme);
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
       'content',
-      theme === 'dark' ? '#202325' : '#FAFAF8'
+      theme === 'dark' ? '#202325' : '#F8F5FB'
     );
     const action = page.getByRole('link', {
       name: 'Browse publications',

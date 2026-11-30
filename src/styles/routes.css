@@ -48,10 +48,6 @@
   padding-block: var(--introduction-space);
 }
 
-.overview-return {
-  justify-self: start;
-}
-
 .overview-opening__aside {
   align-content: start;
   justify-items: start;
@@ -286,6 +282,11 @@
 
 .home-hero__statement {
   max-width: 52ch;
+}
+
+.home-hero__experience {
+  margin-block-start: var(--space-3);
+  color: var(--color-muted);
 }
 
 .home-hero__profiles,
@@ -1014,30 +1015,23 @@
   .home-hero[data-entrance='complete'] .home-hero__role,
   .home-hero[data-entrance='complete'] .home-hero__identity > h1,
   .home-hero[data-entrance='complete'] .home-hero__profiles,
-  .home-hero[data-entrance='complete'] [data-home-actions],
-  .home-hero[data-entrance='complete'] .portrait-frame picture {
+  .home-hero[data-entrance='complete'] [data-home-actions] {
     animation: home-entrance var(--motion-slow) var(--motion-ease) both;
   }
 
   .home-hero[data-entrance='complete'] [data-home-actions] {
     animation-delay: 40ms;
   }
+}
 
-  .home-hero[data-entrance='complete'] .portrait-frame picture {
-    animation-delay: 80ms;
-  }
-
-  .portrait-frame {
-    animation: portrait-drift 7s var(--motion-ease) infinite alternate;
-  }
-
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .portrait-frame img {
-    animation: portrait-image-drift 8s var(--motion-ease) infinite alternate;
+    transform-origin: 50% 35%;
+    transition: transform var(--motion-slow) var(--motion-ease);
   }
 
-  .portrait-frame[data-motion-paused='true'],
-  .portrait-frame[data-motion-paused='true'] img {
-    animation-play-state: paused;
+  .portrait-frame:hover img {
+    transform: scale(1.06);
   }
 }
 
@@ -1047,31 +1041,6 @@
   }
   to {
     transform: translateY(0);
-  }
-}
-
-@keyframes portrait-drift {
-  from {
-    transform: translateY(-6px) rotate(-0.6deg);
-  }
-  to {
-    transform: translateY(6px) rotate(0.6deg);
-  }
-}
-
-@keyframes portrait-image-drift {
-  from {
-    transform: scale(1.03);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portrait-frame,
-  .portrait-frame img {
-    animation: none;
   }
 }
 

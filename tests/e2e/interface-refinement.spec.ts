@@ -317,15 +317,8 @@ test('News scrolls by wheel and Overview keeps a concise reading sequence', asyn
       .evaluate((element) => parseFloat(getComputedStyle(element).fontSize))
   ).toBeLessThanOrEqual(18);
   await page.goto('/overview/');
-  const button = page.locator('.overview-opening [data-overview-return]');
-  const text = page
-    .locator('.overview-opening .page-introduction__content > p')
-    .last();
-  expect((await button.boundingBox())!.y).toBeGreaterThan(
-    (await text.boundingBox())!.y + (await text.boundingBox())!.height
-  );
   await expect(
-    page.locator('.overview-opening__aside [data-overview-return]')
+    page.locator('.overview-opening [data-overview-return]')
   ).toHaveCount(0);
   const venues = page.locator('[data-overview-news-item] strong');
   await expect(venues).toHaveCount(5);

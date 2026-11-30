@@ -59,7 +59,14 @@ if (!impactCopy)
       set:html={JSON.stringify(homepageJsonLd(homeIntroduction.seoDescription))}
     />
   </Fragment>
-  <HomeHero identity={siteEntry('identity')} socialLinks={socialLinks} />
+  <HomeHero
+    currentRoles={content.positions
+      .filter(({ data }) => data.current)
+      .sort((a, b) => a.data.order - b.data.order)
+      .flatMap(({ data }) => (data.heroLabel ? [data.heroLabel] : []))}
+    identity={siteEntry('identity')}
+    socialLinks={socialLinks}
+  />
   <OpportunityStrip opportunity={siteEntry('opportunity')} />
   <ImpactMetrics
     metrics={snapshot.author}

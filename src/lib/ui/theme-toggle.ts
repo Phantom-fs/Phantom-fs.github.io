@@ -39,7 +39,7 @@ const initializeThemeToggle = () => {
     root.dataset.theme = nextTheme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', nextTheme === 'dark' ? '#202325' : '#FAFAF8');
+      ?.setAttribute('content', nextTheme === 'dark' ? '#202325' : '#F8F5FB');
     try {
       localStorage.setItem(storageKey, nextTheme);
     } catch {
