@@ -25,7 +25,7 @@ const {
   title: string;
   titleHref?: string;
   transitionName?: string;
-  venue: string;
+  venue?: string;
 };
 ---
 
@@ -56,7 +56,7 @@ const {
     }
   </ol>
   <div class="metadata-list type-metadata" data-publication-metadata>
-    <span>{venue}</span>
+    {venue && <span>{venue}</span>}
     <CitationMetric metric={citationMetric} presentation="catalog" />
     <RankBadge rank={rank} />
   </div>

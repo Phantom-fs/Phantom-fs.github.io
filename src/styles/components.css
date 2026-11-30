@@ -874,6 +874,26 @@
   line-height: 1.4;
 }
 
+/* Venue captions sit outside the figure link and share its width. */
+.publication-record__plate {
+  inline-size: min(100%, 14rem);
+}
+
+.publication-venue-caption {
+  margin: 0;
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.publication-record__plate .publication-venue-caption {
+  margin-block-start: var(--space-2);
+  text-align: center;
+}
+
 .status-badge,
 .rank-badge,
 .filter-count {
