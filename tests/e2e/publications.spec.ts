@@ -776,7 +776,7 @@ test.describe('Publications catalog and approved detail routes', () => {
     ).toBeVisible();
 
     await page.goto('/publications/herald/');
-    await expect(page.getByText('Contribution', { exact: true })).toBeVisible();
+    await expect(page.getByText('TLDR', { exact: true })).toBeVisible();
     await expect(
       page.getByText(
         'HERALD protects selected sensitive tokens with client-side deterministic ciphertext while preserving context and downstream clinical utility.'
