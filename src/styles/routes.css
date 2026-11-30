@@ -727,6 +727,23 @@
   padding-block: var(--space-3);
 }
 
+/* News date column */
+@media (min-width: 48rem) {
+  .home-updates__list li {
+    grid-template-columns: 9rem minmax(0, 62ch);
+    column-gap: var(--space-6);
+    min-block-size: 4.25rem;
+    align-content: center;
+    align-items: baseline;
+  }
+
+  .home-updates__list time {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 .home-updates__list h3,
 .home-updates__list p {
   margin: 0;
