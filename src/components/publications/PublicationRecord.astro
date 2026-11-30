@@ -13,6 +13,7 @@ const { metric, publication } = Astro.props as {
 const titleHref = publication.detailPage
   ? `/publications/${publication.slug}/`
   : publication.links?.paper;
+const venueCaption = publication.venueLabel.replace(/ \(Findings\)$/, '');
 const venueTerms = venueSearchTerms(publication);
 const searchText = [
   publication.title,
@@ -44,7 +45,7 @@ const searchText = [
     {
       publication.figure && (
         <div class="publication-record__plate">
-          <p class="publication-venue-caption">{publication.venueLabel}</p>
+          <p class="publication-venue-caption">{venueCaption}</p>
           <a
             class="publication-figure"
             href={publication.figure.src}
@@ -86,7 +87,7 @@ const searchText = [
     <div class="publication-record__summary">
       {
         !publication.figure && (
-          <p class="publication-venue-caption">{publication.venueLabel}</p>
+          <p class="publication-venue-caption">{venueCaption}</p>
         )
       }
       <PublicationMetadata

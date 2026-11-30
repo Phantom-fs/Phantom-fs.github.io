@@ -125,6 +125,11 @@ test.describe('Publications catalog and approved detail routes', () => {
       await expect(page.getByRole('searchbox')).toHaveValue(venue);
       await expect.poll(visibleIds).toEqual(ids);
     }
+    await expect(
+      page.locator(
+        '[data-publication-id="cross-lingual-generator-attribution"] .publication-venue-caption'
+      )
+    ).toHaveText('IJCNLP-AACL 2025');
     for (const [query, ids] of [
       ['eacl 2026', venuePapers.EACL],
       ['EAAI 2025', venuePapers.EAAI],
