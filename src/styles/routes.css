@@ -1297,6 +1297,14 @@
   gap: var(--space-6);
 }
 
+/* Contribution summary inset */
+.publication-detail__contribution {
+  margin: 0;
+  border-inline-start: 2px solid var(--color-annotation);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-subtle);
+}
+
 .publication-detail__narrative > section {
   border-block-start: 1px solid var(--color-rule);
   padding-block-start: var(--space-6);

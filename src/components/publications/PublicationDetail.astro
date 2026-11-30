@@ -121,11 +121,8 @@ const bibtex = createBibTeX({
       class="publication-detail__narrative"
     >
       <h2 id="publication-summary-title">Research record</h2>
-      <SummaryDisclosure
-        label="TLDR — verified methodology and contribution summary"
-        open
-      >
-        <p>{publication.tldr}</p>
+      <SummaryDisclosure label="Contribution" open>
+        <p class="publication-detail__contribution">{publication.tldr}</p>
       </SummaryDisclosure>
       <SummaryDisclosure label="Abstract" open>
         <p>{publication.abstract}</p>
