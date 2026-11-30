@@ -109,6 +109,37 @@
   text-underline-offset: 0.35em;
 }
 
+/* Preview a desktop navigation link. The current page has its own underline. */
+.site-header__desktop-nav a:not([aria-current]) {
+  position: relative;
+}
+
+.site-header__desktop-nav a:not([aria-current])::after {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(50% + 0.7em);
+  content: '';
+  border-block-end: 1px solid currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.site-header__desktop-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-header__desktop-nav a:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header__desktop-nav a::after {
+    transition: transform var(--motion-fast) ease-out;
+  }
+}
+
 .site-nav a[data-alternate-route='true'] {
   min-height: 2.75rem;
   padding-inline: var(--space-3);
