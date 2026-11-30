@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import snapshot from '../../src/data/generated/citations.json' with { type: 'json' };
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 test.beforeEach(async ({ page }) => {
@@ -57,7 +58,7 @@ for (const width of [320, 390, 1440]) {
       if (key === 'h-index')
         await expect(
           dialog.locator('.impact-rank-bars__bar--core')
-        ).toHaveCount(7);
+        ).toHaveCount(Math.min(snapshot.author.hIndex.value, 12));
       if (key === 'publications') {
         await expect(
           dialog.locator(
