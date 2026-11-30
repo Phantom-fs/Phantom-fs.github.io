@@ -4,6 +4,7 @@ import PublicationMetadata from '../shared/PublicationMetadata.astro';
 import SummaryDisclosure from '../shared/SummaryDisclosure.astro';
 import type { CitationMetric as CitationMetricValue } from '../../lib/metrics/contract';
 import type { CatalogPublication } from '../../lib/publications/catalog';
+import { venueSearchTerms } from '../../lib/publications/venue';
 
 const { metric, publication } = Astro.props as {
   metric?: CitationMetricValue | null;
@@ -12,11 +13,11 @@ const { metric, publication } = Astro.props as {
 const titleHref = publication.detailPage
   ? `/publications/${publication.slug}/`
   : publication.links?.paper;
+const venueTerms = venueSearchTerms(publication);
 const searchText = [
   publication.title,
   ...publication.authors.map(({ name }) => name),
-  publication.venue,
-  publication.year,
+  venueTerms,
   publication.tldr,
   publication.abstract,
   publication.hashtags.join(' ')

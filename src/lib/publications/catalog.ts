@@ -1,3 +1,4 @@
+import { venueLabel } from './venue';
 import type { ArtifactLinks } from '../ui/system';
 
 interface Rank {
@@ -30,11 +31,17 @@ interface CatalogPublicationSource {
   status: string;
   title: string;
   tldr: string;
+  type: string;
   venue: string;
+  venueAbbreviation: string;
   year: number;
 }
 
-export interface CatalogPublication extends CatalogPublicationSource {
+export interface CatalogPublication extends Omit<
+  CatalogPublicationSource,
+  'type'
+> {
+  venueLabel: string;
   abstract: string;
 }
 
@@ -61,5 +68,7 @@ export const toCatalogPublication = ({
   title: data.title,
   tldr: data.tldr,
   venue: data.venue,
+  venueAbbreviation: data.venueAbbreviation,
+  venueLabel: venueLabel(data),
   year: data.year
 });

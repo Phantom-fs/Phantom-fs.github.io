@@ -32,6 +32,51 @@ test.describe('Publications catalog and approved detail routes', () => {
     ).toBeVisible();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   });
+  test('opens the matching papers from each homepage venue and searches conference editions', async ({
+    page
+  }) => {
+    const venuePapers = {
+      EACL: ['signal-eacl-2026'],
+      Interspeech: ['alzheimer-detection'],
+      'IJCNLP-AACL': ['cross-lingual-generator-attribution', 'curved-worlds'],
+      'ACM HEALTH': ['uc-prun'],
+      EAAI: ['soil-classification'],
+      ICHMT: ['learning-heat']
+    };
+    await page.route('https://mapmyvisitors.com/**', (route) => route.abort());
+    const visibleIds = () =>
+      page
+        .locator('[data-publication-record]:visible')
+        .evaluateAll((records) =>
+          records
+            .map((record) => record.getAttribute('data-publication-id'))
+            .sort()
+        );
+    for (const [venue, ids] of Object.entries(venuePapers)) {
+      await page.goto('/');
+      await page
+        .locator('[data-hero-venues]')
+        .getByRole('link', { name: venue, exact: true })
+        .click();
+      await expect(page.getByRole('searchbox')).toHaveValue(venue);
+      await expect.poll(visibleIds).toEqual(ids);
+    }
+    for (const [query, ids] of [
+      ['eacl 2026', venuePapers.EACL],
+      ['EAAI 2025', venuePapers.EAAI],
+      ['IJCNLP-AACL 2025', venuePapers['IJCNLP-AACL']],
+      ['IJCNLP-AACL Findings', ['cross-lingual-generator-attribution']],
+      [
+        'ACM Transactions on Computing for Healthcare',
+        venuePapers['ACM HEALTH']
+      ],
+      ['IJCNLP-AACL 2024', []]
+    ] as const) {
+      await page.getByRole('searchbox').fill(query);
+      await expect.poll(visibleIds).toEqual(ids);
+    }
+  });
+
   test('restores the filtered catalog after leaving and using browser back', async ({
     page
   }) => {

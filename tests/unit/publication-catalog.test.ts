@@ -24,7 +24,8 @@ describe('catalog publication projection', () => {
       title: 'Uc-PrUn',
       tldr: 'Calibrated unlearning.',
       type: 'journal',
-      venue: 'ACM TCH',
+      venue: 'ACM Transactions on Computing for Healthcare',
+      venueAbbreviation: 'ACM HEALTH',
       year: 2026
     };
 
@@ -49,7 +50,9 @@ describe('catalog publication projection', () => {
       status: 'published',
       title: 'Uc-PrUn',
       tldr: 'Calibrated unlearning.',
-      venue: 'ACM TCH',
+      venue: 'ACM Transactions on Computing for Healthcare',
+      venueAbbreviation: 'ACM HEALTH',
+      venueLabel: 'ACM HEALTH',
       year: 2026
     });
   });

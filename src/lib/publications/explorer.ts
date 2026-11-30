@@ -1,3 +1,5 @@
+import { venueSearchTerms } from './venue';
+
 export type ExplorerSort = 'newest' | 'oldest' | 'citations' | 'title';
 
 export interface ExplorerState {
@@ -20,6 +22,8 @@ export interface ExplorerPublication {
   title: string;
   tldr: string;
   venue: string;
+  venueAbbreviation?: string;
+  venueLabel?: string;
   year: number;
 }
 
@@ -96,8 +100,7 @@ const searchableText = (publication: ExplorerPublication) =>
   [
     publication.title,
     ...publication.authors,
-    publication.venue,
-    String(publication.year),
+    venueSearchTerms(publication),
     publication.tldr,
     publication.abstract,
     publication.category,
@@ -119,7 +122,7 @@ export const filterPublications = (
   publications: ExplorerPublication[],
   state: ExplorerState
 ): ExplorerPublication[] => {
-  const query = state.q.toLocaleLowerCase();
+  const query = state.q.trim().toLocaleLowerCase();
   const filtered = publications.filter((publication) => {
     const matchesQuery = !query || searchableText(publication).includes(query);
     return (
