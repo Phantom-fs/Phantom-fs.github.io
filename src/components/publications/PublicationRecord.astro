@@ -44,6 +44,7 @@ const searchText = [
     {
       publication.figure && (
         <div class="publication-record__plate">
+          <p class="publication-venue-caption">{publication.venueLabel}</p>
           <a
             class="publication-figure"
             href={publication.figure.src}
@@ -79,7 +80,6 @@ const searchText = [
               </svg>
             </span>
           </a>
-          <p class="publication-venue-caption">{publication.venueLabel}</p>
         </div>
       )
     }

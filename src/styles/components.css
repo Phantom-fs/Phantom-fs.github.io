@@ -874,7 +874,7 @@
   line-height: 1.4;
 }
 
-/* Venue captions sit outside the figure link and share its width. */
+/* Keep the venue band outside the figure link to preserve the full image. */
 .publication-record__plate {
   inline-size: min(100%, 14rem);
 }
@@ -890,8 +890,52 @@
 }
 
 .publication-record__plate .publication-venue-caption {
-  margin-block-start: var(--space-2);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: color-mix(
+    in srgb,
+    var(--color-annotation) 18%,
+    var(--color-surface)
+  );
+  color: var(--color-ink);
   text-align: center;
+}
+
+@media (min-width: 64rem) {
+  .publication-record__plate .publication-venue-caption {
+    padding-block: 0.4375rem;
+  }
+}
+
+.publication-record__plate .publication-figure {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.publication-record__plate:has(.publication-figure:focus-visible)
+  .publication-venue-caption {
+  background: color-mix(
+    in srgb,
+    var(--color-annotation) 29%,
+    var(--color-surface)
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .publication-record__plate:has(.publication-figure:hover)
+    .publication-venue-caption {
+    background: color-mix(
+      in srgb,
+      var(--color-annotation) 29%,
+      var(--color-surface)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .publication-record__plate .publication-venue-caption {
+    transition: background-color var(--motion-fast) ease-out;
+  }
 }
 
 .status-badge,
