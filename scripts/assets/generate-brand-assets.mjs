@@ -38,10 +38,12 @@ export const generateBrandAssets = async ({ root, portraitSource }) => {
   const paths = source.match(/<path\b[\s\S]*?\/>/g)?.join('');
   if (!paths)
     throw new Error('Selected FS source has no native vector silhouette');
-  const svg = (background, adaptive = false) =>
-    `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><title>Farhan Sheth FS monogram</title><style>.ink{fill:${ink}}.paper{fill:${paper}}${adaptive ? '@media(prefers-color-scheme:dark){.ink{fill:#FAFAF8}.paper{fill:#202325}}' : ''}</style>${background ? '<rect class="paper" width="1024" height="1024"/>' : ''}${paths}</svg>`;
+  const svg = (background, adaptive = false, dark = false) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><title>Farhan Sheth FS monogram</title><style>.ink{fill:${dark ? paper : ink}}.paper{fill:${dark ? '#202325' : paper}}${adaptive ? '@media(prefers-color-scheme:dark){.ink{fill:#FAFAF8}.paper{fill:#202325}}' : ''}</style>${background ? '<rect class="paper" width="1024" height="1024"/>' : ''}${paths}</svg>`;
   const light = Buffer.from(svg(true));
   await writeFile(publicPath('favicon.svg'), svg(true, true));
+  await writeFile(publicPath('favicon-light.svg'), light);
+  await writeFile(publicPath('favicon-dark.svg'), svg(true, false, true));
   // Explicit site theme is applied to the transparent header mark in CSS.
   await writeFile(publicPath('icons/fs-atlas-mark.svg'), svg(false));
   for (const size of pngSizes) {

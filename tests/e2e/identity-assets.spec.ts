@@ -41,7 +41,7 @@ for (const theme of ['light', 'dark']) {
       );
       await expect(
         page.locator('link[rel="icon"][type="image/svg+xml"]')
-      ).toHaveAttribute('href', '/favicon.svg');
+      ).toHaveAttribute('href', `/favicon-${theme}.svg`);
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
         'content',
         'https://farhansheth.com/images/og-research-atlas.jpg'
@@ -58,6 +58,42 @@ for (const theme of ['light', 'dark']) {
     }
   });
 
+  test(`retains the ${theme} favicon through navigation and history with an opposite system theme`, async ({
+    page
+  }) => {
+    const opposite = theme === 'light' ? 'dark' : 'light';
+    await page.emulateMedia({ colorScheme: opposite });
+    await page.addInitScript((value) => {
+      if (!localStorage.getItem('atlas-theme'))
+        localStorage.setItem('atlas-theme', value);
+    }, theme);
+    await page.goto('/research/');
+    const icon = page.locator('head link[rel~="icon"]');
+    await expect(icon).toHaveCount(1);
+    await expect(icon).toHaveAttribute('href', `/favicon-${theme}.svg`);
+    const original = await icon.elementHandle();
+    const changes = await page.evaluateHandle(() => {
+      const mutations: MutationRecord[] = [];
+      const link = document.querySelector('head link[rel~="icon"]')!;
+      new MutationObserver((records) => mutations.push(...records)).observe(
+        link,
+        { attributes: true, attributeFilter: ['href'] }
+      );
+      return mutations;
+    });
+    await page.locator('header a[href="/publications/"]').first().click();
+    await expect(page).toHaveURL(/\/publications\/$/);
+    await page.goBack();
+    await expect(page).toHaveURL((url) => url.pathname === '/research/');
+    expect(await icon.evaluate((el, first) => el === first, original)).toBe(
+      true
+    );
+    expect(await changes.evaluate((records) => records.length)).toBe(0);
+    await page.locator('[data-theme-toggle]').click();
+    await expect(icon).toHaveAttribute('href', `/favicon-${opposite}.svg`);
+    await page.reload();
+    await expect(icon).toHaveAttribute('href', `/favicon-${opposite}.svg`);
+  });
   test(`keeps the enlarged mobile portrait accessible and contained in ${theme}`, async ({
     page
   }) => {

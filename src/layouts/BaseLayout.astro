@@ -49,15 +49,24 @@ const metadata = buildPageMetadata({
       crossorigin
     />
 
-    <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
+    <link
+      id="site-favicon"
+      rel="icon"
+      sizes="any"
+      type="image/svg+xml"
+      transition:persist="site-favicon"
+    />
+    <noscript>
+      <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
 
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+      <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 
-    <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
+      <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
 
-    <link rel="shortcut icon" href="/favicon.ico" />
+      <link rel="shortcut icon" href="/favicon.ico" />
 
-    <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
+      <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
+    </noscript>
 
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -84,31 +93,31 @@ const metadata = buildPageMetadata({
     <meta name="twitter:image" content={metadata.image} />
     <meta name="twitter:image:alt" content="Farhan Sheth, AI researcher" />
     <script is:inline>
-      const applyStoredTheme = () => {
-        let storedTheme = null;
+      (() => {
+        const applyTheme = (doc, theme) => {
+          doc.documentElement.dataset.theme = theme;
+          doc.querySelector('meta[name="theme-color"]').content =
+            theme === 'dark' ? '#202325' : '#F6F6FA';
+          const icon = doc.getElementById('site-favicon');
+          const href = `/favicon-${theme}.svg`;
+          if (icon.getAttribute('href') !== href)
+            icon.setAttribute('href', href);
+        };
 
+        let theme = 'light';
         try {
-          storedTheme = localStorage.getItem('atlas-theme');
+          if (localStorage.getItem('atlas-theme') === 'dark') theme = 'dark';
         } catch {
-          // The document attribute supplies the required first-visit light theme.
+          // First visits use the light theme when storage is unavailable.
         }
-
-        document.documentElement.dataset.theme =
-          storedTheme === 'dark' || storedTheme === 'light'
-            ? storedTheme
-            : 'light';
-        document
-          .querySelector('meta[name="theme-color"]')
-          ?.setAttribute(
-            'content',
-            document.documentElement.dataset.theme === 'dark'
-              ? '#202325'
-              : '#F6F6FA'
-          );
-      };
-
-      applyStoredTheme();
-      document.addEventListener('astro:after-swap', applyStoredTheme);
+        applyTheme(document, theme);
+        document.addEventListener('atlas:theme-change', (event) => {
+          applyTheme(document, event.detail);
+        });
+        document.addEventListener('astro:before-swap', (event) => {
+          applyTheme(event.newDocument, document.documentElement.dataset.theme);
+        });
+      })();
     </script>
     <slot name="head" />
     <title>{metadata.title}</title>

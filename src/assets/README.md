@@ -14,13 +14,13 @@ reproduces it from the approved PNG (threshold 150; contour simplification
 distance 1.2 source pixels, gentle quadratic smoothing and preserved hard
 corners). The original raster remains the approval reference.
 
-`pnpm assets:build` generates the theme-aware favicon SVG, transparent header
+`pnpm assets:build` generates the light, dark and system-adaptive favicon SVGs, transparent header
 SVG, multi-resolution ICO (16/32/48/64/128/256), PNGs at
 16/32/48/64/96/128/180/192/256/512/1024, JPGs at 128/256/512, touch icon and
 192/512 manifest icons. Existing `favicon.png`, `favicon-96x96.png` and
 `favicon.ico` paths stay current. Browser fallback PNG/JPGs use a warm-white
-background; SVG adapts to the browser theme and the header follows the site's
-explicit theme.
+background. The tab icon and header mark follow the selected site theme. With
+JavaScript disabled, the tab uses the system-adaptive SVG.
 
 The same generator composes the approved mark and portrait with exact text
 into the 1200×630 sharing card (SVG/JPG/PNG/WebP), a 2400×1260 PNG export and a

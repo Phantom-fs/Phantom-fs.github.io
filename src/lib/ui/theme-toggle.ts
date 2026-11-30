@@ -36,10 +36,9 @@ const initializeThemeToggle = () => {
       void root.offsetWidth;
       transitionTimer = setTimeout(finishThemeTransition, 360);
     }
-    root.dataset.theme = nextTheme;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', nextTheme === 'dark' ? '#202325' : '#F6F6FA');
+    document.dispatchEvent(
+      new CustomEvent('atlas:theme-change', { detail: nextTheme })
+    );
     try {
       localStorage.setItem(storageKey, nextTheme);
     } catch {
