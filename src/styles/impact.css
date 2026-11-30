@@ -30,6 +30,20 @@
   color: var(--color-ink);
 }
 
+/* Open the dialog as one surface so chart values stay steady. */
+@media (prefers-reduced-motion: no-preference) {
+  .impact-dialog[open] {
+    animation: impact-dialog-enter var(--motion-fast) ease-out;
+  }
+
+  @keyframes impact-dialog-enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.25rem);
+    }
+  }
+}
+
 .impact-dialog::backdrop {
   background: rgb(0 0 0 / 45%);
 }
