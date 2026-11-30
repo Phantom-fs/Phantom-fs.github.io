@@ -280,6 +280,16 @@
   color: var(--color-muted);
 }
 
+/* Homepage masthead rule */
+.home-hero__role::before {
+  content: '';
+  display: inline-block;
+  width: 1.75rem;
+  margin-inline-end: var(--space-3);
+  border-block-start: 2px solid var(--color-annotation);
+  vertical-align: middle;
+}
+
 .home-hero__statement {
   max-width: 52ch;
 }
