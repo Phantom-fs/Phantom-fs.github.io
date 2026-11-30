@@ -2,7 +2,7 @@
 id: earth-agricultural-intelligence
 slug: earth-agricultural-intelligence
 title: Earth & Agricultural Intelligence
-order: 6
+order: 5
 category: Earth & Agricultural Intelligence
 summary: Computer vision and decision support for soil, rock, crop, and medicinal-herb intelligence.
 questions:

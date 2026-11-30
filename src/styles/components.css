@@ -894,11 +894,18 @@
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   background: color-mix(
     in srgb,
-    var(--color-annotation) 18%,
+    var(--color-annotation) 13%,
     var(--color-surface)
   );
   color: var(--color-ink);
   text-align: center;
+}
+
+@media (max-width: 39.999rem) {
+  .publication-record__plate .publication-venue-caption {
+    font-size: 0.84375rem;
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (min-width: 64rem) {

@@ -1,3 +1,7 @@
+import {
+  researchCategories,
+  orderedCategories
+} from '../lib/content/research-categories';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
   defaultExplorerState,
@@ -32,7 +36,7 @@ const activeFilterCount = (state: ExplorerState) =>
   state.category.length +
   state.year.length +
   state.rank.length +
-  Number(state.sort !== 'newest');
+  Number(state.sort !== 'catalog');
 
 const isDefaultState = (state: ExplorerState) => activeFilterCount(state) === 0;
 
@@ -42,7 +46,7 @@ const stateSummary = (state: ExplorerState) => {
     ...state.category,
     ...state.year.map(String),
     ...state.rank,
-    state.sort === 'newest' ? '' : `sort ${state.sort}`
+    state.sort === 'catalog' ? '' : `sort ${state.sort}`
   ].filter(Boolean);
   return summary.length > 0 ? summary.join(' · ') : 'None';
 };
@@ -53,7 +57,9 @@ const toggle = <T,>(values: T[], value: T) =>
     : [...values, value];
 
 const optionLists = (records: ExplorerPublication[]) => ({
-  categories: [...new Set(records.map(({ category }) => category))],
+  categories: researchCategories.filter((category) =>
+    records.some((record) => record.category === category)
+  ),
   ranks: [
     ...new Set(
       records.flatMap(({ rank }) =>
@@ -79,7 +85,10 @@ const FilterFields = ({ lists, state, update }: FilterFieldsProps) => (
           <input
             checked={state.category.includes(category)}
             onInput={() =>
-              update({ ...state, category: toggle(state.category, category) })
+              update({
+                ...state,
+                category: orderedCategories(toggle(state.category, category))
+              })
             }
             type="checkbox"
           />
@@ -121,6 +130,7 @@ const FilterFields = ({ lists, state, update }: FilterFieldsProps) => (
 );
 
 const sortOptions: Array<{ label: string; value: ExplorerSort }> = [
+  { label: 'Catalogue order', value: 'catalog' },
   { label: 'Newest first', value: 'newest' },
   { label: 'Oldest first', value: 'oldest' },
   { label: 'Most cited', value: 'citations' },

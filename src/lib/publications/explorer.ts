@@ -1,6 +1,8 @@
+import { orderedCategories } from '../content/research-categories';
 import { venueSearchTerms } from './venue';
 
-export type ExplorerSort = 'newest' | 'oldest' | 'citations' | 'title';
+export type ExplorerSort =
+  'catalog' | 'newest' | 'oldest' | 'citations' | 'title';
 
 export interface ExplorerState {
   category: string[];
@@ -14,6 +16,7 @@ export interface ExplorerPublication {
   abstract: string;
   authors: string[];
   category: string;
+  catalogDate?: string;
   citationCount: number | null;
   detailPage: boolean;
   hashtags: string[];
@@ -28,6 +31,7 @@ export interface ExplorerPublication {
 }
 
 const validSorts = new Set<ExplorerSort>([
+  'catalog',
   'newest',
   'oldest',
   'citations',
@@ -56,7 +60,7 @@ export const defaultExplorerState = (): ExplorerState => ({
   category: [],
   q: '',
   rank: [],
-  sort: 'newest',
+  sort: 'catalog',
   year: []
 });
 
@@ -66,14 +70,14 @@ export const parseExplorerState = (params: URLSearchParams): ExplorerState => {
     researchCategoryBySlug[slug] ? [researchCategoryBySlug[slug]] : []
   );
   return {
-    category: [
+    category: orderedCategories([
       ...new Set([...valueList(params, 'category'), ...researchCategories])
-    ],
+    ]),
     q: (params.get('q') ?? '').trim(),
     rank: valueList(params, 'rank'),
     sort: validSorts.has(sort as ExplorerSort)
       ? (sort as ExplorerSort)
-      : 'newest',
+      : 'catalog',
     year: valueList(params, 'year').flatMap((value) => {
       const year = Number(value);
       return Number.isInteger(year) ? [year] : [];
@@ -89,7 +93,7 @@ export const serializeExplorerState = (
   for (const category of state.category) params.append('category', category);
   for (const year of state.year) params.append('year', String(year));
   for (const rank of state.rank) params.append('rank', rank);
-  if (state.sort !== 'newest') params.set('sort', state.sort);
+  if (state.sort !== 'catalog') params.set('sort', state.sort);
   return params;
 };
 
@@ -114,6 +118,10 @@ const rankKey = (publication: ExplorerPublication) =>
     ? `${publication.rank.system}:${publication.rank.value}`
     : null;
 
+// Year-only records share a sort key within their year.
+const dateKey = (record: ExplorerPublication) =>
+  record.catalogDate ?? `${record.year}-12-31`;
+
 const compareTitles = (left: ExplorerPublication, right: ExplorerPublication) =>
   left.title.localeCompare(right.title, 'en', { sensitivity: 'base' }) ||
   left.id.localeCompare(right.id);
@@ -136,10 +144,15 @@ export const filterPublications = (
     );
   });
 
-  return [...filtered].sort((left, right) => {
+  // Records arrive in the same editorial order as the static catalogue.
+  if (state.sort === 'catalog') return filtered;
+  return filtered.sort((left, right) => {
     if (state.sort === 'title') return compareTitles(left, right);
     if (state.sort === 'oldest')
-      return left.year - right.year || compareTitles(left, right);
+      return (
+        dateKey(left).localeCompare(dateKey(right)) ||
+        compareTitles(left, right)
+      );
     if (state.sort === 'citations') {
       if (left.citationCount === null && right.citationCount === null)
         return compareTitles(left, right);
@@ -149,6 +162,8 @@ export const filterPublications = (
         right.citationCount - left.citationCount || compareTitles(left, right)
       );
     }
-    return right.year - left.year || compareTitles(left, right);
+    return (
+      dateKey(right).localeCompare(dateKey(left)) || compareTitles(left, right)
+    );
   });
 };

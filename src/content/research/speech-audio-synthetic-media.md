@@ -2,7 +2,7 @@
 id: speech-audio-synthetic-media
 slug: speech-audio-synthetic-media
 title: Speech, Audio & Synthetic Media
-order: 3
+order: 4
 category: Speech, Audio & Synthetic Media
 summary: Speech-forensics work on cross-paradigm detection, generator attribution, open-set recognition, and emotional manipulation.
 questions:

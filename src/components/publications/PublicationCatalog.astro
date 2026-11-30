@@ -1,4 +1,5 @@
 ---
+import { researchCategories } from '../../lib/content/research-categories';
 import PublicationRecord from './PublicationRecord.astro';
 import type { CitationMetric } from '../../lib/metrics/contract';
 import type { CatalogPublication } from '../../lib/publications/catalog';
@@ -7,15 +8,14 @@ const { metrics, publications } = Astro.props as {
   metrics: Record<string, { citationCount: CitationMetric }>;
   publications: CatalogPublication[];
 };
-const categories = [
-  ...new Set(publications.map(({ primaryCategory }) => primaryCategory))
-];
-const grouped = categories.map((category) => ({
-  category,
-  publications: publications
-    .filter((publication) => publication.primaryCategory === category)
-    .sort((left, right) => left.displayOrder - right.displayOrder)
-}));
+const grouped = researchCategories
+  .map((category) => ({
+    category,
+    publications: publications
+      .filter((publication) => publication.primaryCategory === category)
+      .sort((left, right) => left.displayOrder - right.displayOrder)
+  }))
+  .filter((group) => group.publications.length > 0);
 ---
 
 <section class="publication-catalog" data-publication-catalog>

@@ -11,6 +11,7 @@ authors:
     isSelf: true
     equalContribution: true
 year: 2026
+catalogDate: '2026-01-01'
 status: published
 type: journal
 venueAbbreviation: Discover Computing

@@ -2,7 +2,7 @@
 id: privacy-trust-safety
 slug: privacy-trust-safety
 title: Privacy, Trust & Safety
-order: 2
+order: 3
 category: Privacy, Trust & Safety
 summary: Trustworthy AI research spanning encrypted inference, secure information handling, and robust detection of harmful inputs.
 questions:

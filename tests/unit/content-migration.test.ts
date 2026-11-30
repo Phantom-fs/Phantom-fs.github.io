@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { loadValidatedContent } from '../../src/lib/content/query';
-import { contentSchemas } from '../../src/lib/content/contracts';
+import {
+  contentSchemas,
+  researchCategories
+} from '../../src/lib/content/contracts';
 
 const contentRoot = resolve('src/content');
 
@@ -14,16 +17,17 @@ describe('Milestone 2 verified corpus', () => {
     );
     expect(
       new Set(content.publications.map(({ data }) => data.primaryCategory))
-    ).toEqual(
-      new Set([
-        'Healthcare & Clinical AI',
-        'Privacy, Trust & Safety',
-        'Speech, Audio & Synthetic Media',
-        'Multimodal & Human-Centered AI',
-        'Scientific & Applied AI',
-        'Earth & Agricultural Intelligence'
-      ])
-    );
+    ).toEqual(new Set(researchCategories));
+    expect(
+      [...content.research]
+        .sort((a, b) => a.data.order - b.data.order)
+        .map(({ data }) => data.category)
+    ).toEqual(researchCategories);
+    expect(
+      content.publications.find(
+        ({ data }) => data.id === 'data-efficient-neuroimaging'
+      )?.data.catalogDate
+    ).toBe('2026-01-01');
     expect(
       content.publications.every(
         ({ body, data }) => body.length > 0 && data.tldr.length > 0

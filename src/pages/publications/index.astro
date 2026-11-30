@@ -26,6 +26,7 @@ const explorerRecords = publications.map(({ body, data }) => ({
   abstract: body,
   authors: data.authors.map(({ name }) => name),
   category: data.primaryCategory,
+  catalogDate: data.catalogDate,
   citationCount: metrics[data.id]?.citationCount.value ?? null,
   detailPage: data.detailPage,
   hashtags: data.hashtags,

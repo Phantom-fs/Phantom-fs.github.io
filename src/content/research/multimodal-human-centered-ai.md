@@ -2,7 +2,7 @@
 id: multimodal-human-centered-ai
 slug: multimodal-human-centered-ai
 title: Multimodal & Human-Centered AI
-order: 4
+order: 2
 category: Multimodal & Human-Centered AI
 summary: Multimodal learning for human traits and performance, with datasets and models designed around naturalistic evidence.
 questions:

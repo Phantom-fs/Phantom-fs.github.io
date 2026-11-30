@@ -1,4 +1,7 @@
 import { z } from 'astro/zod';
+import { researchCategories } from './research-categories';
+
+export { researchCategories };
 
 const identifier = z
   .string()
@@ -15,15 +18,6 @@ const httpUrl = z.url({ error: 'not a URL' }).refine((value) => {
   }
 }, 'not a URL');
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Must be an ISO date');
-
-export const researchCategories = [
-  'Healthcare & Clinical AI',
-  'Privacy, Trust & Safety',
-  'Speech, Audio & Synthetic Media',
-  'Multimodal & Human-Centered AI',
-  'Scientific & Applied AI',
-  'Earth & Agricultural Intelligence'
-] as const;
 
 const commonSchema = z.object({
   id: identifier,
@@ -98,6 +92,7 @@ export const contentSchemas = {
     .extend({
       authors: z.array(authorSchema).min(1),
       year: z.number().int().min(1900).max(2100),
+      catalogDate: z.iso.date().optional(),
       status: z.enum(['published', 'accepted', 'preprint', 'under-review']),
       type: z.enum([
         'journal',

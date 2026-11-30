@@ -2,7 +2,7 @@
 id: scientific-applied-ai
 slug: scientific-applied-ai
 title: Scientific & Applied AI
-order: 5
+order: 6
 category: Scientific & Applied AI
 summary: Scientific machine learning for thermal-property prediction using augmentation, ensembles, and metaheuristic search.
 questions:

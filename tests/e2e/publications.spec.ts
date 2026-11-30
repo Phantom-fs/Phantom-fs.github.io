@@ -2,6 +2,59 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test.describe('Publications catalog and approved detail routes', () => {
+  test('shares the research order across routes and keeps the last clinical record stable', async ({
+    page,
+    browser
+  }) => {
+    const categories = [
+      'Healthcare & Clinical AI',
+      'Multimodal & Human-Centered AI',
+      'Privacy, Trust & Safety',
+      'Speech, Audio & Synthetic Media',
+      'Earth & Agricultural Intelligence',
+      'Scientific & Applied AI'
+    ];
+    await page.goto('/');
+    await expect(page.locator('[data-domain-relationship] h3')).toHaveText(
+      categories
+    );
+    await page.goto('/research/');
+    await expect(page.getByRole('tab')).toHaveText(categories);
+    await page.goto('/overview/');
+    await expect(
+      page.locator('[data-overview-publication-group] h3')
+    ).toHaveText(categories);
+    const staticContext = await browser.newContext({
+      javaScriptEnabled: false
+    });
+    try {
+      for (const catalog of [await staticContext.newPage(), page]) {
+        await catalog.goto('/publications/');
+        await expect(
+          catalog.locator('[data-publication-category] h2')
+        ).toHaveText(categories);
+        const clinical = catalog.locator('[data-publication-category]').first();
+        await expect(
+          clinical.locator('[data-publication-record]').last()
+        ).toHaveAttribute('data-publication-id', 'data-efficient-neuroimaging');
+      }
+    } finally {
+      await staticContext.close();
+    }
+    const controls = page.getByRole('group', {
+      name: 'Research category',
+      exact: true
+    });
+    await expect(controls.locator('label span')).toHaveText(categories);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole('button', { name: /Filters/ }).click();
+    await expect(
+      page
+        .getByRole('dialog')
+        .getByRole('group', { name: 'Research category' })
+        .locator('label span')
+    ).toHaveText(categories);
+  });
   test('waits for client readiness before accepting the first mobile filter click', async ({
     page
   }) => {
@@ -161,7 +214,7 @@ test.describe('Publications catalog and approved detail routes', () => {
     await page.goto('/publications/');
     await page.evaluate(() => document.fonts.ready);
 
-    const firstRecord = page.locator('[data-publication-record]').first();
+    const firstRecord = page.locator('[data-publication-id="herald"]');
     const title = firstRecord.locator('[data-publication-title]');
     const firstSummary = firstRecord.locator('summary').first();
 
@@ -226,7 +279,9 @@ test.describe('Publications catalog and approved detail routes', () => {
         .locator('.publication-record__taxonomy')
         .evaluate((element) => Number.parseFloat(getComputedStyle(element).gap))
     ).toBeGreaterThan(0);
-    const secondRecord = page.locator('[data-publication-record]').nth(1);
+    const secondRecord = page.locator(
+      '[data-publication-id="herald"] + [data-publication-record]'
+    );
     expect(
       (await secondRecord.boundingBox())!.y -
         ((await firstRecord.boundingBox())!.y +
@@ -621,10 +676,10 @@ test.describe('Publications catalog and approved detail routes', () => {
   }) => {
     const expectedBySort = {
       newest: [
-        'data-efficient-neuroimaging',
         'herald',
         'alzheimer-detection',
         'uc-prun',
+        'data-efficient-neuroimaging',
         'chest-xray-encryption',
         'phishing-llm'
       ],
@@ -670,10 +725,6 @@ test.describe('Publications catalog and approved detail routes', () => {
       const ids = groupedIds.flatMap(({ ids }) => ids);
       expect(groupedIds).toEqual([
         {
-          category: 'Privacy, Trust & Safety',
-          ids: expected.filter((id) => ['herald', 'phishing-llm'].includes(id))
-        },
-        {
           category: 'Healthcare & Clinical AI',
           ids: expected.filter((id) =>
             [
@@ -683,6 +734,10 @@ test.describe('Publications catalog and approved detail routes', () => {
               'chest-xray-encryption'
             ].includes(id)
           )
+        },
+        {
+          category: 'Privacy, Trust & Safety',
+          ids: expected.filter((id) => ['herald', 'phishing-llm'].includes(id))
         }
       ]);
       expect(new Set(ids).size).toBe(ids.length);

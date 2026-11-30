@@ -782,7 +782,7 @@ test.describe('Home and Research routes', () => {
     );
     await expect(page).toHaveURL(/#healthcare-clinical-ai$/);
 
-    const pointerSelected = tabs.nth(2);
+    const pointerSelected = tabs.nth(3);
     await pointerSelected.click();
     await expect(chapter.getByRole('tab', { selected: true })).toHaveText(
       'Speech, Audio & Synthetic Media'
@@ -889,10 +889,10 @@ test.describe('Home and Research routes', () => {
     });
 
     const tabs = chapter.getByRole('tab');
-    await tabs.nth(1).hover();
+    await tabs.nth(2).hover();
     await expect(selected()).toHaveText('Healthcare & Clinical AI');
 
-    const privacyCard = chapter.locator('[data-domain-relationship]').nth(1);
+    const privacyCard = chapter.locator('[data-domain-relationship]').nth(2);
     await privacyCard.click({ position: { x: 4, y: 4 } });
     await expect(selected()).toHaveText('Privacy, Trust & Safety');
     await expect(privacyCard).toHaveAttribute('data-selected', 'true');
@@ -908,29 +908,29 @@ test.describe('Home and Research routes', () => {
     ).toBeGreaterThanOrEqual(-1);
 
     await page.getByRole('link', { name: 'Home', exact: true }).focus();
-    await tabs.nth(2).click();
+    await tabs.nth(3).click();
     await expect(selected()).toHaveText('Speech, Audio & Synthetic Media');
     await expect(
       page.getByRole('link', { name: 'Home', exact: true })
     ).toBeFocused();
 
     await selected().press('ArrowRight');
-    await expect(selected()).toHaveText('Multimodal & Human-Centered AI');
+    await expect(selected()).toHaveText('Earth & Agricultural Intelligence');
     await selected().press('ArrowDown');
     await expect(selected()).toHaveText('Scientific & Applied AI');
     await selected().press('End');
-    await expect(selected()).toHaveText('Earth & Agricultural Intelligence');
+    await expect(selected()).toHaveText('Scientific & Applied AI');
     await selected().press('Home');
     await expect(selected()).toHaveText('Healthcare & Clinical AI');
     await selected().press('ArrowLeft');
-    await expect(selected()).toHaveText('Earth & Agricultural Intelligence');
-    await selected().press('ArrowUp');
     await expect(selected()).toHaveText('Scientific & Applied AI');
-    await tabs.nth(1).focus();
-    await tabs.nth(1).press('Enter');
-    await expect(selected()).toHaveText('Privacy, Trust & Safety');
+    await selected().press('ArrowUp');
+    await expect(selected()).toHaveText('Earth & Agricultural Intelligence');
     await tabs.nth(2).focus();
-    await tabs.nth(2).press('Space');
+    await tabs.nth(2).press('Enter');
+    await expect(selected()).toHaveText('Privacy, Trust & Safety');
+    await tabs.nth(3).focus();
+    await tabs.nth(3).press('Space');
     await expect(selected()).toHaveText('Speech, Audio & Synthetic Media');
 
     await page.goBack();
