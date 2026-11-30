@@ -761,6 +761,20 @@
   font-weight: 400;
 }
 
+/* Identify the specific update opened from the site's RSS feed. */
+.home-updates__list li:target {
+  background-color: color-mix(
+    in srgb,
+    var(--color-annotation) 9%,
+    var(--color-background)
+  );
+  scroll-margin-block-start: 5rem;
+}
+
+.home-updates__list li:target time {
+  font-weight: 700;
+}
+
 .home-updates__list strong {
   font-weight: 700;
 }
