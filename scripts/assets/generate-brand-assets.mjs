@@ -5,7 +5,7 @@ import sharp from 'sharp';
 const pngSizes = [16, 32, 48, 64, 96, 128, 180, 192, 256, 512, 1024];
 const icoSizes = [16, 32, 48, 64, 128, 256];
 const ink = '#303234';
-const lightPageBackground = '#F8F5FB';
+const lightPageBackground = '#F6F6FA';
 const paper = '#FAFAF8';
 
 const writeIco = async (path, frames) => {

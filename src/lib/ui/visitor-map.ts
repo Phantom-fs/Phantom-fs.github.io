@@ -1,7 +1,7 @@
 const palettes = {
   light: {
-    cl: 'f8f5fb',
-    co: 'e6e1eb',
+    cl: 'f6f6fa',
+    co: 'e3e5ed',
     cmo: '78849b',
     cmn: '4c6a92',
     ct: '303234'

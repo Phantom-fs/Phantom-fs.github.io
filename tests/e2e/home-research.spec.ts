@@ -12,7 +12,7 @@ const requiredHomeSections = [
   'visitor-map'
 ];
 const mapSource =
-  'https://mapmyvisitors.com/map.js?cl=f8f5fb&w=a&t=n&d=SzcqKBhYOxcswX8VUvRDsvom-yprDjopW-HDcS5Msx8&co=e6e1eb&cmo=78849b&cmn=4c6a92&ct=303234';
+  'https://mapmyvisitors.com/map.js?cl=f6f6fa&w=a&t=n&d=SzcqKBhYOxcswX8VUvRDsvom-yprDjopW-HDcS5Msx8&co=e3e5ed&cmo=78849b&cmn=4c6a92&ct=303234';
 
 test.describe('Home and Research routes', () => {
   test('wraps the mobile summary around a larger single portrait below the name', async ({
@@ -437,7 +437,7 @@ test.describe('Home and Research routes', () => {
     await page.route('https://mapmyvisitors.com/map.js**', async (route) => {
       mapRequests.push(route.request().url());
       await route.fulfill({
-        body: `document.currentScript.insertAdjacentHTML('afterend', '<div class="mapmyvisitors-map-container"><div class="mapmyvisitors-map" style="background-image:url(https://mapmyvisitors.com/generated_content/backs/bg-w_350-co_e6e1eb-cl_f8f5fb.png)"><svg><circle class="jvectormap-marker" fill="#78849b"></circle></svg></div></div>')`,
+        body: `document.currentScript.insertAdjacentHTML('afterend', '<div class="mapmyvisitors-map-container"><div class="mapmyvisitors-map" style="background-image:url(https://mapmyvisitors.com/generated_content/backs/bg-w_350-co_e3e5ed-cl_f6f6fa.png)"><svg><circle class="jvectormap-marker" fill="#78849b"></circle></svg></div></div>')`,
         contentType: 'text/javascript',
         status: 200
       });
@@ -743,9 +743,7 @@ test.describe('Home and Research routes', () => {
         )
     ).toBeLessThanOrEqual(20);
     await expect(
-      page
-        .locator('[data-home-pick]')
-        .filter({ hasText: 'Interspeech · 2026' })
+      page.locator('[data-home-pick]').filter({ hasText: 'Interspeech · 2026' })
     ).toHaveCSS('border-bottom-width', '1px');
     await expect(page.getByText('Selected record')).toHaveCount(0);
 
@@ -839,7 +837,7 @@ test.describe('Home and Research routes', () => {
     await page.goto('/');
     const hero = page.locator('[data-home-hero]');
     await expect(hero.locator('.home-hero__experience')).toHaveText(
-      'Research Assistant at NTU Singapore · Project Lead at AI4A Lab'
+      'Research Assistant @ NTU Singapore · Project Lead @ AI4A Lab'
     );
     const frame = hero.locator('[data-portrait-frame]');
     const image = frame.locator('img');
@@ -848,7 +846,7 @@ test.describe('Home and Research routes', () => {
     await frame.hover();
     await expect(image).toHaveCSS(
       'transform',
-      'matrix(1.06, 0, 0, 1.06, 0, 0)'
+      'matrix(1.05, 0, 0, 1.05, 0, 0)'
     );
     expect(await frame.boundingBox()).toEqual(bounds);
     await hero.getByRole('heading', { level: 1 }).hover();

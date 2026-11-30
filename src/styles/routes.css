@@ -1027,11 +1027,11 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .portrait-frame img {
     transform-origin: 50% 35%;
-    transition: transform var(--motion-slow) var(--motion-ease);
+    transition: transform 600ms cubic-bezier(0.45, 0, 0.25, 1);
   }
 
   .portrait-frame:hover img {
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
 }
 
