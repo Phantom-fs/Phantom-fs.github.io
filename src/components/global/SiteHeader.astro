@@ -1,4 +1,5 @@
 ---
+import HomeReadingProgress from '../home/HomeReadingProgress.astro';
 import CloseIcon from '../shared/CloseIcon.astro';
 import { primaryNavigation } from '../../lib/ui/site';
 import ThemeToggle from './ThemeToggle.astro';
@@ -100,6 +101,7 @@ const readingMode = isOverview
       </div>
     </div>
   </dialog>
+  {currentPath === '/' && <HomeReadingProgress />}
 </header>
 
 <script>

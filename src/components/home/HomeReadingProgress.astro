@@ -1,0 +1,103 @@
+<home-reading-progress aria-hidden="true"><span></span></home-reading-progress>
+
+<style>
+  home-reading-progress {
+    display: none;
+    --glass-edge: rgb(151 189 192 / 72%);
+    --glass-body: rgb(86 131 141 / 76%);
+    --glass-depth: rgb(49 84 100 / 76%);
+  }
+
+  :global([data-theme='dark']) home-reading-progress {
+    --glass-edge: rgb(163 203 205 / 78%);
+    --glass-body: rgb(101 154 163 / 76%);
+    --glass-depth: rgb(66 100 115 / 90%);
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    home-reading-progress {
+      position: absolute;
+      inset: auto 0 -4px;
+      display: block;
+      height: 9px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    home-reading-progress span {
+      position: absolute;
+      inset: 0;
+      transform: translateX(var(--reading-offset, -100%));
+      transition: transform 150ms cubic-bezier(0.22, 0.68, 0.32, 1);
+    }
+
+    home-reading-progress span::before,
+    home-reading-progress span::after {
+      position: absolute;
+      content: '';
+    }
+
+    home-reading-progress span::before {
+      inset: 3px 4px auto 0;
+      height: 3px;
+      background: linear-gradient(
+        var(--glass-edge),
+        var(--glass-body) 48%,
+        var(--glass-depth)
+      );
+    }
+
+    home-reading-progress span::after {
+      top: 1px;
+      right: 0;
+      width: 17px;
+      height: 7px;
+      border-radius: 88% 44% 44% 82% / 72% 68% 55% 48%;
+      background:
+        radial-gradient(
+          ellipse 3px 1.2px at 69% 24%,
+          rgb(241 255 253 / 85%),
+          transparent
+        ),
+        radial-gradient(ellipse at 78% 85%, var(--glass-edge), transparent 52%),
+        linear-gradient(
+          155deg,
+          var(--glass-edge),
+          var(--glass-body) 45%,
+          var(--glass-depth)
+        );
+      box-shadow: inset 0 -1px 1px var(--glass-depth);
+    }
+  }
+</style>
+
+<script>
+  class HomeReadingProgress extends HTMLElement {
+    private readonly update = () => {
+      const root = document.documentElement;
+      const distance = root.scrollHeight - root.clientHeight;
+      const fraction =
+        distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+      this.style.setProperty('--reading-offset', `${(fraction - 1) * 100}%`);
+    };
+
+    private readonly observer = new ResizeObserver(this.update);
+
+    connectedCallback() {
+      this.update();
+      window.addEventListener('scroll', this.update, { passive: true });
+      window.addEventListener('resize', this.update);
+      this.observer.observe(document.body);
+    }
+
+    disconnectedCallback() {
+      window.removeEventListener('scroll', this.update);
+      window.removeEventListener('resize', this.update);
+      this.observer.disconnect();
+    }
+  }
+
+  if (!customElements.get('home-reading-progress')) {
+    customElements.define('home-reading-progress', HomeReadingProgress);
+  }
+</script>
