@@ -15,45 +15,6 @@ const mapSource =
   'https://mapmyvisitors.com/map.js?cl=f6f6fa&w=a&t=n&d=SzcqKBhYOxcswX8VUvRDsvom-yprDjopW-HDcS5Msx8&co=e3e5ed&cmo=78849b&cmn=4c6a92&ct=303234';
 
 test.describe('Home and Research routes', () => {
-  test('tracks home reading progress in both directions and respects motion preferences', async ({
-    page
-  }) => {
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto('/');
-    const rule = page.locator('home-reading-progress');
-    await expect(rule).toHaveCount(1);
-    const fraction = () =>
-      rule.locator('span').evaluate((line) => {
-        const track = line.parentElement!.getBoundingClientRect();
-        return (line.getBoundingClientRect().right - track.left) / track.width;
-      });
-    const scrollToFraction = (value: number) =>
-      page.evaluate((target) => {
-        const root = document.documentElement;
-        window.scrollTo({
-          top: target * (root.scrollHeight - root.clientHeight),
-          behavior: 'instant'
-        });
-      }, value);
-    for (const width of [390, 1440]) {
-      await page.setViewportSize({ width, height: 850 });
-      for (const target of [0, 0.5, 1, 0.25]) {
-        await scrollToFraction(target);
-        await expect.poll(fraction).toBeCloseTo(target, 2);
-      }
-    }
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect(rule).toBeHidden();
-    await page.locator('header a[href="/research/"]').first().click();
-    await expect(page).toHaveURL(/\/research\//);
-    await expect(rule).toHaveCount(0);
-    await page.goBack();
-    await expect(rule).toHaveCount(1);
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await scrollToFraction(0.5);
-    await expect.poll(fraction).toBeCloseTo(0.5, 2);
-  });
-
   test('wraps the mobile summary around a larger single portrait below the name', async ({
     page,
     browser

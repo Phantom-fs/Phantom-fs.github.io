@@ -1,12 +1,12 @@
-<home-reading-progress aria-hidden="true"><span></span></home-reading-progress>
+<site-reading-progress aria-hidden="true"><span></span></site-reading-progress>
 
 <style>
-  home-reading-progress {
+  site-reading-progress {
     display: none;
   }
 
   @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    home-reading-progress {
+    site-reading-progress {
       position: absolute;
       inset: auto 0 -1px;
       display: block;
@@ -15,23 +15,17 @@
       pointer-events: none;
     }
 
-    home-reading-progress span {
+    site-reading-progress span {
       position: absolute;
       inset: 0;
       border-radius: 0 2px 2px 0;
-      background:
-        linear-gradient(
-          108deg,
-          transparent 45%,
-          rgb(255 255 255 / 18%) 76%,
-          transparent 94%
-        ),
-        color-mix(in srgb, var(--color-annotation) 62%, transparent);
-      box-shadow:
-        inset 0 1px rgb(255 255 255 / 40%),
-        inset 0 -1px
-          color-mix(in srgb, var(--color-annotation) 52%, transparent);
-      backdrop-filter: blur(3px) saturate(120%);
+      --reading-tint: color-mix(
+        in srgb,
+        var(--color-annotation) 60%,
+        var(--color-muted)
+      );
+      background: color-mix(in srgb, var(--reading-tint) 62%, transparent);
+      box-shadow: inset 0 1px rgb(255 255 255 / 18%);
       transform: translateX(var(--reading-offset, -100%));
       transition: transform 150ms cubic-bezier(0.22, 0.68, 0.32, 1);
     }
@@ -39,7 +33,7 @@
 </style>
 
 <script>
-  class HomeReadingProgress extends HTMLElement {
+  class ReadingProgress extends HTMLElement {
     private readonly update = () => {
       const root = document.documentElement;
       const distance = root.scrollHeight - root.clientHeight;
@@ -64,7 +58,7 @@
     }
   }
 
-  if (!customElements.get('home-reading-progress')) {
-    customElements.define('home-reading-progress', HomeReadingProgress);
+  if (!customElements.get('site-reading-progress')) {
+    customElements.define('site-reading-progress', ReadingProgress);
   }
 </script>
