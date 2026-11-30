@@ -890,7 +890,12 @@
 }
 
 .publication-record__plate .publication-venue-caption {
-  padding: var(--space-1);
+  --banner-inset: var(--space-1);
+  --caption-shift: 0.09375rem;
+  /* Newsreader capitals sit high in the line box. Balance the visible lettering. */
+  padding-block: calc(var(--banner-inset) + var(--caption-shift))
+    calc(var(--banner-inset) - var(--caption-shift));
+  padding-inline: var(--space-1);
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   background: color-mix(
     in srgb,
@@ -910,7 +915,8 @@
 
 @media (min-width: 64rem) {
   .publication-record__plate .publication-venue-caption {
-    padding-block: 0.4375rem;
+    --banner-inset: 0.4375rem;
+    --caption-shift: 0.125rem;
   }
 }
 
