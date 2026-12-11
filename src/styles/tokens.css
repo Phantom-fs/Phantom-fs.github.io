@@ -46,7 +46,8 @@
   --color-surface: #fff;
   --color-ink: #2b2b2b;
   --color-muted: #56616a;
-  --color-rule: #d9d9d6;
+  --color-rule: #d3d7de;
+  --color-accent: #285e63;
   --color-control-rule: #8a8985;
   --color-annotation: #4c6a92;
   --color-link-hover: #304f73;
@@ -67,7 +68,8 @@
     --color-surface: #2a2e31;
     --color-ink: #e2e1dd;
     --color-muted: #b4bdc3;
-    --color-rule: #4b5359;
+    --color-rule: #454f56;
+    --color-accent: #9bcac8;
     --color-control-rule: #7f8b94;
     --color-annotation: #a4bad4;
     --color-link-hover: #c8d8eb;
@@ -88,7 +90,8 @@
   --color-surface: #2a2e31;
   --color-ink: #e2e1dd;
   --color-muted: #b4bdc3;
-  --color-rule: #4b5359;
+  --color-rule: #454f56;
+  --color-accent: #9bcac8;
   --color-control-rule: #7f8b94;
   --color-annotation: #a4bad4;
   --color-link-hover: #c8d8eb;
