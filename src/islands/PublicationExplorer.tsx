@@ -228,7 +228,7 @@ export default function PublicationExplorer({
             onInput={(event) =>
               setState({ ...state, q: event.currentTarget.value })
             }
-            placeholder="Title, author, venue, abstract, or hashtag"
+            placeholder="Title, author, or venue"
             role="searchbox"
             type="search"
             value={state.q}
