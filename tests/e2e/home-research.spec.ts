@@ -852,6 +852,21 @@ test.describe('Home and Research routes', () => {
       'Research Assistant @ NTU Singapore',
       'Project Lead @ AI4A Lab'
     ]);
+    await expect(roles.locator('.home-hero__institution')).toHaveText([
+      'NTU Singapore',
+      'AI4A Lab'
+    ]);
+    for (const role of await roles.all()) {
+      await expect(role).toHaveCSS('text-decoration-line', 'none');
+      await expect(role.locator('span').first()).toHaveCSS(
+        'text-decoration-line',
+        'none'
+      );
+      await expect(role.locator('.home-hero__institution')).toHaveCSS(
+        'text-decoration-line',
+        'underline'
+      );
+    }
     await expect(roles.first()).toHaveAttribute(
       'href',
       '/about/#ntu-research-assistant'

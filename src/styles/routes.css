@@ -330,7 +330,7 @@
   color: var(--color-muted);
 }
 
-.home-hero__experience a span:nth-child(2) {
+.home-hero__institution {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-underline-offset: 0.22em;
@@ -650,11 +650,6 @@
 
 .editorial-picks {
   border-block-start: 1px solid var(--color-rule);
-  background: color-mix(
-    in srgb,
-    var(--color-annotation) 5%,
-    var(--color-background)
-  );
 }
 
 .editorial-picks__heading {

@@ -50,8 +50,15 @@ const { currentRoles, identity, socialLinks } = Astro.props as {
                   const [role, institution] = label.split(' @ ');
                   return (
                     <a href={`/about/#${slug}`}>
-                      <span>{role}</span>
-                      {institution && <span> @ {institution}</span>}
+                      <span>
+                        {role}
+                        {institution && ' @ '}
+                      </span>
+                      {institution && (
+                        <span class="home-hero__institution">
+                          {institution}
+                        </span>
+                      )}
                     </a>
                   );
                 })}
