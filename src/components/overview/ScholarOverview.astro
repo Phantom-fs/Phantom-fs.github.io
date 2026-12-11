@@ -39,6 +39,7 @@ if (selectedPublications.length !== 10) {
 const publicationGroups = researchCategories
   .map((category) => ({
     category,
+    id: 'papers-' + category.toLowerCase().replace(/[^a-z]+/g, '-'),
     publications: selectedPublications.filter(
       ({ data }) => data.primaryCategory === category
     )
@@ -59,11 +60,14 @@ const formatDate = (date: string) =>
   <div class="frame overview-opening__grid">
     <div class="prose page-introduction__content">
       <h1 id="overview-title">Academic overview</h1>
-      <p class="type-label">{identity.data.title}</p>
+      <p class="overview-byline">
+        {requiredSiteContent('footer').data.title} · {identity.data.title}
+      </p>
       <p class="type-body-lg">{identity.data.summary}</p>
       <p>{opportunity.data.summary}</p>
     </div>
     <aside class="overview-opening__aside" aria-label="Profile links">
+      <p class="type-label">Profiles</p>
       <nav
         class="overview-profile-links"
         aria-label="Scholar and research profiles"
@@ -145,6 +149,7 @@ const formatDate = (date: string) =>
   <div class="frame overview-reading-axis">
     <div class="overview-section__heading">
       <h2 id="overview-news-title">News</h2>
+      <p>{requiredSiteContent('news').data.summary}</p>
     </div>
     <ol class="overview-news-list">
       {
@@ -160,6 +165,7 @@ const formatDate = (date: string) =>
                 {formatDate(entry.data.date)}
               </time>
               <p>
+                <span class="overview-news-paper">{entry.data.paper}</span>{' '}
                 {entry.data.title.slice(0, index)}
                 <strong>{entry.data.venue}</strong>
                 {entry.data.title.slice(index + entry.data.venue.length)}
@@ -179,11 +185,28 @@ const formatDate = (date: string) =>
   <div class="frame overview-reading-axis">
     <div class="overview-section__heading">
       <h2 id="overview-publications-title">Selected publications</h2>
+      <nav
+        aria-label="Jump to publications by research area"
+        class="overview-subjects"
+      >
+        {
+          publicationGroups.map(({ id, category }) => (
+            <a href={`#${id}`}>{category}</a>
+          ))
+        }
+      </nav>
+      <a class="link-underlined type-body-sm" href="/publications/"
+        >All publications</a
+      >
     </div>
     <div class="overview-publication-groups">
       {
-        publicationGroups.map(({ category, publications }) => (
-          <section data-overview-publication-group aria-label={category}>
+        publicationGroups.map(({ id, category, publications }) => (
+          <section
+            id={id}
+            data-overview-publication-group
+            aria-label={category}
+          >
             <h3>{category}</h3>
             <ol class="overview-selected-publications">
               {publications.map(({ data: publication }) => (
@@ -195,9 +218,12 @@ const formatDate = (date: string) =>
                     {publication.title}
                   </a>
                   <p class="type-metadata">
-                    {publication.status === 'under-review'
-                      ? 'Under review'
-                      : `${publication.venueAbbreviation} · ${publication.year}`}
+                    <span>
+                      {publication.status === 'under-review'
+                        ? 'Under review'
+                        : publication.venueAbbreviation}
+                    </span>
+                    <span>{publication.year}</span>
                   </p>
                 </li>
               ))}
@@ -222,8 +248,9 @@ const formatDate = (date: string) =>
         positions.map(({ data: position }) => (
           <li>
             <h3>{position.organization}</h3>
-            <p>
-              {position.title} · {formatDate(position.startDate)} –{' '}
+            <p>{position.title}</p>
+            <p class="overview-dates type-metadata">
+              {formatDate(position.startDate)} –{' '}
               {position.current
                 ? 'Present'
                 : formatDate(position.endDate ?? position.startDate)}
