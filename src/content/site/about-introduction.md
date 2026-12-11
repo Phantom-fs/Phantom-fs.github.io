@@ -3,9 +3,7 @@ id: about-introduction
 slug: about-introduction
 title: About
 order: 9
-summary: My work brings together trustworthy AI, multimodal learning, speech forensics, and scientific applications.
+summary: I am a Research Assistant at Nanyang Technological University, Singapore, and a Project Lead at AI4A Lab.
 ---
 
-I am an AI researcher working across trustworthy clinical language systems, multimodal representation learning, synthetic-media forensics, agricultural intelligence, and scientific machine learning. As a Research Assistant at Nanyang Technological University, I develop and evaluate privacy-preserving clinical LLM workflows; through AI4A Lab, I connect research questions to public datasets, codebases, and applications.
-
-My experience spans research roles at NTU, AI4A Lab, Ulster University, Manipal University Jaipur, NIT Jalandhar, and ULPGC. I value careful evaluation, reproducible artifacts, and collaborations that make advanced methods useful in practice.
+My research interests include multimodal learning, trustworthy AI, and applied machine learning. I have previously held research positions at Ulster University, Manipal University Jaipur, NIT Jalandhar, and the University of Las Palmas de Gran Canaria (ULPGC).

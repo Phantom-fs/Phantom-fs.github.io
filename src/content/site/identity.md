@@ -3,7 +3,7 @@ id: identity
 slug: identity
 title: AI researcher
 order: 1
-summary: Multimodal, trustworthy, and applied AI across clinical privacy, speech forensics, human-centered learning, scientific machine learning, and agricultural intelligence.
+summary: Multimodal learning and trustworthy AI, with applications in healthcare, speech technology, agriculture, and the physical sciences.
 ---
 
 I am Farhan Sheth, an AI researcher working across multimodal, trustworthy, and applied AI. My work connects representation learning with practical questions of privacy, reliability, and deployment.

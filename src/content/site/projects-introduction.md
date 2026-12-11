@@ -3,7 +3,5 @@ id: projects-introduction
 slug: projects-introduction
 title: Projects
 order: 8
-summary: I turn research questions into datasets, models, evaluation pipelines, and usable tools.
+summary: Selected research projects, datasets, and software developed with academic collaborators.
 ---
-
-The projects below connect applied AI methods with measurable outcomes and public artifacts.

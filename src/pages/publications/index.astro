@@ -54,7 +54,7 @@ const initialExplorerState = parseExplorerState(Astro.url.searchParams);
     <div class="frame page-introduction__content">
       <h1>{introduction.data.title}</h1>
       <p class="type-body-lg">{introduction.data.summary}</p>
-      <p>{introduction.body}</p>
+      {introduction.body && <p>{introduction.body}</p>}
     </div>
   </section>
   <section class="section-band-evidence">

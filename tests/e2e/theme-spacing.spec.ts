@@ -22,12 +22,14 @@ for (const width of [390, 1440]) {
           x: heading.x,
           y: heading.y + scrollY,
           titleGap: summary.top - heading.bottom,
-          summaryGap: supporting.top - summary.bottom
+          summaryGap: supporting ? supporting.top - summary.bottom : null
         };
       });
       positions.push({ x: geometry.x, y: geometry.y });
       expect(geometry.titleGap).toBeCloseTo(24, 0);
-      expect(geometry.summaryGap).toBeCloseTo(24, 0);
+      if (route === '/about/') expect(geometry.summaryGap).toBeCloseTo(24, 0);
+      else expect(geometry.summaryGap).toBeNull();
+      await expect(introduction.locator('p.type-body-lg')).toBeInViewport();
       await expect(
         introduction.locator(':scope > :first-child')
       ).toHaveJSProperty('tagName', 'H1');

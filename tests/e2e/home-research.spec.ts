@@ -515,7 +515,7 @@ test.describe('Home and Research routes', () => {
     await page.goto('/research/');
     await expect(
       page.getByText(
-        'My research asks how learned representations can remain useful, accountable, and resilient when they meet people, sensitive data, and changing environments.'
+        'My research focuses on multimodal representation learning, data privacy, and the reliability of AI systems across domains.'
       )
     ).toBeVisible();
   });

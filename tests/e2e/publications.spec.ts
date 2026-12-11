@@ -338,7 +338,7 @@ test.describe('Publications catalog and approved detail routes', () => {
         .evaluate((element) => getComputedStyle(element, '::after').content)
     ).toBe('none');
     await expect(page.getByRole('main')).toContainText(
-      'Search my research catalog by title, author, venue, research area, year, or keyword.'
+      'Journal articles, conference papers, and preprints organized by research area.'
     );
   });
 

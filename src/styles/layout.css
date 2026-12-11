@@ -38,8 +38,13 @@
 }
 
 .page-introduction__content > .type-body-lg {
-  max-width: 65ch;
-  color: var(--color-muted);
+  max-width: 64ch;
+  color: color-mix(in srgb, var(--color-ink) 42%, var(--color-muted));
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  font-weight: 450;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
 }
 
 .grid-12,
