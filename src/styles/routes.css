@@ -324,43 +324,24 @@
 }
 
 .home-hero__venues {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--space-4);
-}
-
-.home-hero__venues > span {
-  color: var(--color-muted);
+  display: grid;
+  gap: var(--space-2);
 }
 
 .home-hero__venue-list {
-  gap: 0 var(--space-4);
+  gap: var(--space-2);
 }
 
 .home-hero__venue {
+  min-height: 2.75rem;
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  padding-inline: var(--space-3);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.32em;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-}
-
-.home-hero__venue:is(:hover, :focus-visible) {
-  text-decoration-color: currentColor;
-  text-underline-offset: 0.18em;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .home-hero__venue {
-    transition:
-      color var(--motion-fast) ease-out,
-      text-decoration-color var(--motion-fast) ease-out,
-      text-underline-offset var(--motion-fast) ease-out;
-  }
+  font-size: 0.75rem;
+  text-decoration: none;
 }
 
 .home-hero__profile {
