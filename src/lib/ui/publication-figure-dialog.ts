@@ -5,7 +5,7 @@ const initialize = () => {
     '[data-figure-dialog]'
   );
   const gallery = document.querySelector<HTMLElement>(
-    '[data-publication-catalog], [data-home-section="publications"]'
+    '[data-publication-catalog], [data-home-section="publications"], [data-publication-detail]'
   );
   if (!dialog || !gallery) return;
   const controller = new AbortController();
