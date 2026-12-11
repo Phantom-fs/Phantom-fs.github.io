@@ -67,18 +67,12 @@ const bibtex = createBibTeX({
 ---
 
 <article class="publication-detail" data-publication-detail>
-  <nav aria-label="Breadcrumb" class="publication-detail__breadcrumb">
-    <a class="link-underlined" href="/publications/">Publications</a>
-    <span aria-hidden="true">/</span>
-    <span aria-current="page">{publication.title}</span>
+  <nav aria-label="Breadcrumb">
+    <a class="link-underlined" data-publication-back href="/publications/">
+      Back to publications
+    </a>
+    <span class="visually-hidden" aria-current="page">{publication.title}</span>
   </nav>
-  <a
-    class="link-underlined publication-detail__back"
-    data-publication-back
-    href="/publications/"
-  >
-    Back to publications
-  </a>
   <header class="publication-detail__header">
     <h1 transition:name={`publication-${publication.id}`}>
       {publication.title}

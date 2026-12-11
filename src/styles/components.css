@@ -855,6 +855,18 @@
   hyphens: manual;
 }
 
+.publication-identity__title a:not(:hover, :focus-visible) {
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+.publication-identity__authors li::marker {
+  color: var(--color-muted);
+  font-weight: 400;
+  font-size: 0.875em;
+}
+
 .publication-identity__authors {
   display: flex;
   flex-wrap: wrap;
@@ -908,11 +920,7 @@
     calc(var(--banner-inset) - var(--caption-shift));
   padding-inline: var(--space-1);
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  background: color-mix(
-    in srgb,
-    var(--color-annotation) 13%,
-    var(--color-surface)
-  );
+  background: color-mix(in srgb, var(--color-accent) 13%, var(--color-surface));
   color: var(--color-ink);
   text-align: center;
 }
@@ -938,11 +946,7 @@
 
 .publication-record__plate:has(.publication-figure:focus-visible)
   .publication-venue-caption {
-  background: color-mix(
-    in srgb,
-    var(--color-annotation) 29%,
-    var(--color-surface)
-  );
+  background: color-mix(in srgb, var(--color-accent) 29%, var(--color-surface));
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -950,7 +954,7 @@
     .publication-venue-caption {
     background: color-mix(
       in srgb,
-      var(--color-annotation) 29%,
+      var(--color-accent) 29%,
       var(--color-surface)
     );
   }
@@ -1123,8 +1127,8 @@
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-sm);
   padding: 0.15rem 0.45rem;
-  background: var(--color-surface);
-  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface));
+  color: var(--color-accent);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 550;
