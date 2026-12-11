@@ -1385,6 +1385,12 @@
   overflow-wrap: anywhere;
 }
 
+.publication-detail__status {
+  color: var(--color-annotation);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
 .publication-detail__grid,
 .publication-detail__narrative,
 .publication-detail__evidence {

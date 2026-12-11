@@ -37,6 +37,16 @@ const { metric, publication } = Astro.props as {
   metric?: CitationMetricValue | null;
   publication: Publication;
 };
+const paperTypes: Record<string, string> = {
+  conference: 'Conference paper',
+  journal: 'Journal article',
+  workshop: 'Workshop paper',
+  preprint: 'Preprint',
+  thesis: 'Thesis',
+  'book-chapter': 'Book chapter'
+};
+const paperType = paperTypes[publication.type] ?? publication.type;
+const status = publication.status.replace('-', ' ');
 const authors = publication.authors.map(({ equalContribution, name }) =>
   equalContribution ? `${name}*` : name
 );
@@ -73,7 +83,9 @@ const bibtex = createBibTeX({
     <h1 transition:name={`publication-${publication.id}`}>
       {publication.title}
     </h1>
-    <p class="type-metadata">{publication.status} · {publication.type}</p>
+    <p class="publication-detail__status">
+      {paperType}{publication.type !== publication.status && `, ${status}`}
+    </p>
     <ol aria-label="Ordered authors" class="publication-identity__authors">
       {
         authors.map((author) => (
