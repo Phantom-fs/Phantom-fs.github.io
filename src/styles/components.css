@@ -1007,6 +1007,23 @@
   transform: rotate(45deg);
 }
 
+.summary-disclosure[open] summary {
+  color: var(--color-annotation);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .summary-disclosure[open] .summary-disclosure__content {
+    animation: show-summary 160ms var(--motion-ease);
+  }
+
+  @keyframes show-summary {
+    from {
+      opacity: 0;
+      transform: translateY(-0.15rem);
+    }
+  }
+}
+
 .summary-disclosure__content {
   padding-block-end: var(--space-3);
 }
