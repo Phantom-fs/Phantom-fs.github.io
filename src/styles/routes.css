@@ -285,19 +285,45 @@
 }
 
 .home-hero__experience {
+  --role-gap: 1.5em;
   clear: both;
-  display: grid;
-  grid-template-columns: fit-content(50%) minmax(0, 1fr);
-  column-gap: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--role-gap);
   margin-block-start: var(--space-3);
+  /* Clip the separator when a role wraps to the start of a new line. */
+  overflow: clip;
+  overflow-clip-margin: 5px;
 }
 
 .home-hero__experience a {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
+  position: relative;
   padding-block: var(--space-1);
   text-decoration: none;
+}
+
+.home-hero__experience a + a::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--role-gap) / -2);
+  top: calc(50% - 0.45em);
+  height: 0.9em;
+  width: 1px;
+  background: color-mix(in srgb, var(--color-muted) 55%, transparent);
+}
+
+@media (max-width: 29rem) {
+  .home-hero__experience {
+    --role-gap: 1em;
+    font-size: clamp(0.75rem, 3.14vw, 0.875rem);
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 52rem) {
+  .home-hero__experience {
+    font-size: 0.8125rem;
+  }
 }
 
 .home-hero__experience a span:first-child {

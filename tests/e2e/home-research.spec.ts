@@ -842,10 +842,9 @@ test.describe('Home and Research routes', () => {
     }
   });
 
-  test('enlarges only the hovered portrait image and restores it on pointer exit', async ({
+  test('keeps both current roles together and links to their About entries', async ({
     page
   }) => {
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');
     const hero = page.locator('[data-home-hero]');
     const roles = hero.locator('.home-hero__experience a');
@@ -861,6 +860,22 @@ test.describe('Home and Research routes', () => {
       'href',
       '/about/#ai4a-project-lead'
     );
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [1280, 768, 390, 375]) {
+      await page.setViewportSize({ width, height: 844 });
+      const [first, second] = await roles.evaluateAll((links) =>
+        links.map((link) => link.getBoundingClientRect().top)
+      );
+      expect(first).toBe(second);
+    }
+  });
+
+  test('enlarges only the hovered portrait image and restores it on pointer exit', async ({
+    page
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+    const hero = page.locator('[data-home-hero]');
     const frame = hero.locator('[data-portrait-frame]');
     const image = frame.locator('img');
     await expect(image).toHaveCSS('transform', 'none');
