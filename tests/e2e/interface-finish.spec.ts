@@ -42,10 +42,27 @@ test('theme colors transition only on an explicit toggle and respect reduced mot
   await page.goto('/');
   const root = page.locator('html');
   await expect(root).not.toHaveAttribute('data-theme-changing');
-  await page.getByRole('button', { name: 'Use dark theme' }).click();
+  // Capture both values during the toggle, before the transition timer expires.
+  const [transition] = await Promise.all([
+    page.evaluate(
+      () =>
+        new Promise<{ changing?: string; duration: string }>((resolve) => {
+          document.addEventListener(
+            'atlas:theme-change',
+            () =>
+              resolve({
+                changing: document.documentElement.dataset.themeChanging,
+                duration: getComputedStyle(document.body).transitionDuration
+              }),
+            { once: true }
+          );
+        })
+    ),
+    page.getByRole('button', { name: 'Use dark theme' }).click()
+  ]);
   await expect(root).toHaveAttribute('data-theme', 'dark');
-  await expect(root).toHaveAttribute('data-theme-changing', 'true');
-  await expect(page.locator('body')).toHaveCSS('transition-duration', /0\.32s/);
+  expect(transition.changing).toBe('true');
+  expect(transition.duration).toMatch(/0\.32s/);
   await expect(root).not.toHaveAttribute('data-theme-changing');
   await page.reload();
   await expect(root).toHaveAttribute('data-theme', 'dark');
