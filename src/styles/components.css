@@ -110,8 +110,19 @@
 }
 
 /* Preview a desktop navigation link. The current page has its own underline. */
-.site-header__desktop-nav a:not([aria-current]) {
+.site-header__desktop-nav a {
   position: relative;
+}
+
+.site-header__desktop-nav a[aria-current='page'] {
+  text-decoration: none;
+}
+
+.site-nav__marker {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(50% + 0.7em);
+  border-block-end: 2px solid currentColor;
 }
 
 .site-header__desktop-nav a:not([aria-current])::after {

@@ -11,12 +11,57 @@
       stroke var(--motion-slow) ease;
   }
 
+  .site-nav__marker {
+    view-transition-name: current-page-marker;
+  }
+
+  ::view-transition-group(current-page-marker) {
+    animation-duration: var(--motion-standard);
+    animation-timing-function: var(--motion-ease);
+  }
+
+  [data-chapter-enhanced='true'] [data-domain-relationship] {
+    transition: background-color var(--motion-fast) ease-out;
+  }
+
+  [data-chapter-enhanced='true'] [data-chapter-panel]:not([hidden]) {
+    animation: chapter-change 200ms var(--motion-ease);
+  }
+
+  .publication-figure-dialog[open] {
+    animation: open-figure 200ms var(--motion-ease);
+  }
+
+  .publication-figure-dialog[open]::backdrop {
+    animation: dim-page var(--motion-fast) ease-out;
+  }
+
   ::view-transition-old(root) {
     animation: atlas-fade-out 180ms var(--motion-ease) both;
   }
 
   ::view-transition-new(root) {
     animation: atlas-fade-in 220ms var(--motion-ease) both;
+  }
+}
+
+@keyframes chapter-change {
+  from {
+    opacity: 0.65;
+    transform: translateY(0.2rem);
+  }
+}
+
+@keyframes open-figure {
+  from {
+    opacity: 0.6;
+    scale: 0.985;
+  }
+}
+
+@keyframes dim-page {
+  from {
+    opacity: 0;
   }
 }
 

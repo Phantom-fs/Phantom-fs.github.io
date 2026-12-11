@@ -28,6 +28,9 @@ const readingMode = isOverview
         navigation.map(({ href, label }) => (
           <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
             {label}
+            {isCurrent(href) && (
+              <span class="site-nav__marker" aria-hidden="true" />
+            )}
           </a>
         ))
       }
