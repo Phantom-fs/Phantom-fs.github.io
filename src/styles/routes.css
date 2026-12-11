@@ -926,11 +926,6 @@
   );
 }
 
-.opportunity-layout h2,
-.collaboration-callout h2 {
-  color: var(--color-accent);
-}
-
 .collaboration-callout__inner > div:first-child,
 .research-cta__copy {
   display: grid;
