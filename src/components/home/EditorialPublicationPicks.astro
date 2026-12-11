@@ -1,7 +1,12 @@
 ---
+import PublicationFigure from '../publications/PublicationFigure.astro';
+import PublicationFigureDialog from '../publications/PublicationFigureDialog.astro';
+import type { CatalogPublication } from '../../lib/publications/catalog';
+
 const { publications } = Astro.props as {
   publications: {
     data: {
+      figure?: CatalogPublication['figure'];
       slug: string;
       status: string;
       title: string;
@@ -21,26 +26,39 @@ const { publications } = Astro.props as {
   <div class="frame">
     <div class="editorial-picks__heading">
       <h2 class="type-heading-md" id="picks-title">Selected publications</h2>
+      <a class="link-underlined type-body-sm" href="/publications/"
+        >All publications</a
+      >
     </div>
     <ol class="editorial-picks__list">
       {
         publications.map(({ data }) => (
           <li data-home-pick>
-            <a
-              class="editorial-picks__title link-underlined"
-              href={`/publications/${data.slug}/`}
-            >
-              {data.title}
-            </a>
-            <p class="type-metadata" data-home-pick-metadata>
-              {data.status === 'under-review'
-                ? 'Under review'
-                : `${data.venueAbbreviation} · ${data.year}`}
-            </p>
-            <p>{data.tldr}</p>
+            {data.figure && (
+              <PublicationFigure
+                figure={data.figure}
+                title={data.title}
+                sizes="(min-width: 48rem) 208px, (min-width: 24rem) 352px, calc(100vw - 2rem)"
+              />
+            )}
+            <div class="editorial-picks__copy">
+              <p class="type-metadata" data-home-pick-metadata>
+                {data.status === 'under-review'
+                  ? 'Under review'
+                  : `${data.venueAbbreviation} · ${data.year}`}
+              </p>
+              <a
+                class="editorial-picks__title link-underlined"
+                href={`/publications/${data.slug}/`}
+              >
+                {data.title}
+              </a>
+              <p>{data.tldr}</p>
+            </div>
           </li>
         ))
       }
     </ol>
   </div>
 </section>
+<PublicationFigureDialog />

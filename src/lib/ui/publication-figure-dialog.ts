@@ -4,18 +4,18 @@ const initialize = () => {
   const dialog = document.querySelector<HTMLDialogElement>(
     '[data-figure-dialog]'
   );
-  const catalog = document.querySelector<HTMLElement>(
-    '[data-publication-catalog]'
+  const gallery = document.querySelector<HTMLElement>(
+    '[data-publication-catalog], [data-home-section="publications"]'
   );
-  if (!dialog || !catalog) return;
+  if (!dialog || !gallery) return;
   const controller = new AbortController();
   const { signal } = controller;
   let trigger: HTMLAnchorElement | null = null;
-  catalog.querySelectorAll('[data-publication-figure]').forEach((link) => {
+  gallery.querySelectorAll('[data-publication-figure]').forEach((link) => {
     link.setAttribute('aria-haspopup', 'dialog');
     link.setAttribute('aria-controls', dialog.id);
   });
-  catalog.addEventListener(
+  gallery.addEventListener(
     'click',
     (event) => {
       // Preserve standard modified-click image navigation.

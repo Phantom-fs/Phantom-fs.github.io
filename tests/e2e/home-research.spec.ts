@@ -207,6 +207,18 @@ test.describe('Home and Research routes', () => {
       'Nanyang Technological University'
     );
     await expect(page.locator('[data-home-pick]')).toHaveCount(4);
+    const figures = page.locator('[data-home-pick] [data-publication-figure]');
+    await expect(figures).toHaveCount(4);
+    await figures.first().press('Enter');
+    const viewer = page.locator('[data-figure-dialog]');
+    await expect(viewer).toBeVisible();
+    await expect(viewer.locator('img')).toHaveAttribute(
+      'src',
+      await figures.first().evaluate((link: HTMLAnchorElement) => link.href)
+    );
+    await page.keyboard.press('Escape');
+    await expect(figures.first()).toBeFocused();
+
     const venueRail = page.locator('[data-hero-venues]');
     await expect(venueRail.getByText('Published in')).toBeVisible();
     expect(await venueRail.getByRole('link').allTextContents()).toEqual([
