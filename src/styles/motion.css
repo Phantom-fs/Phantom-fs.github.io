@@ -11,6 +11,29 @@
       stroke var(--motion-slow) ease;
   }
 
+  .overview-selected-publications a,
+  .overview-subjects a,
+  .editorial-picks__title,
+  .site-footer__links svg {
+    transition:
+      color var(--motion-fast) ease-out,
+      text-decoration-color var(--motion-fast) ease-out,
+      translate var(--motion-standard) var(--motion-ease);
+  }
+
+  .overview-selected-publications a:is(:hover, :focus-visible),
+  .editorial-picks__title:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+  }
+
+  .site-footer__links a:is(:hover, :focus-visible) svg {
+    translate: 2px -2px;
+  }
+
+  .overview-subjects a:is(:hover, :focus-visible) {
+    translate: 0.2rem;
+  }
+
   .site-nav__marker {
     view-transition-name: current-page-marker;
   }
