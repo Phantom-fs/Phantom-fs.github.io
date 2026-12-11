@@ -24,7 +24,7 @@ const heroProfileLabels: readonly string[] = [
 ];
 
 const { currentRoles, identity, socialLinks } = Astro.props as {
-  currentRoles: readonly string[];
+  currentRoles: readonly { label: string; slug: string }[];
   identity: { summary: string; title: string };
   socialLinks: readonly { href: string; label: string }[];
 };
@@ -46,7 +46,15 @@ const { currentRoles, identity, socialLinks } = Astro.props as {
           {
             currentRoles.length > 0 && (
               <p class="home-hero__experience type-body-sm">
-                {currentRoles.join(' · ')}
+                {currentRoles.map(({ label, slug }) => {
+                  const [role, institution] = label.split(' @ ');
+                  return (
+                    <a href={`/about/#${slug}`}>
+                      <span>{role}</span>
+                      {institution && <span> @ {institution}</span>}
+                    </a>
+                  );
+                })}
               </p>
             )
           }

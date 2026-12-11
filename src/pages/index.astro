@@ -63,7 +63,9 @@ if (!impactCopy)
     currentRoles={content.positions
       .filter(({ data }) => data.current)
       .sort((a, b) => a.data.order - b.data.order)
-      .flatMap(({ data }) => (data.heroLabel ? [data.heroLabel] : []))}
+      .flatMap(({ data }) =>
+        data.heroLabel ? [{ label: data.heroLabel, slug: data.slug }] : []
+      )}
     identity={siteEntry('identity')}
     socialLinks={socialLinks}
   />

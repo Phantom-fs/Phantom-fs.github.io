@@ -836,8 +836,18 @@ test.describe('Home and Research routes', () => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');
     const hero = page.locator('[data-home-hero]');
-    await expect(hero.locator('.home-hero__experience')).toHaveText(
-      'Research Assistant @ NTU Singapore · Project Lead @ AI4A Lab'
+    const roles = hero.locator('.home-hero__experience a');
+    await expect(roles).toHaveText([
+      'Research Assistant @ NTU Singapore',
+      'Project Lead @ AI4A Lab'
+    ]);
+    await expect(roles.first()).toHaveAttribute(
+      'href',
+      '/about/#ntu-research-assistant'
+    );
+    await expect(roles.last()).toHaveAttribute(
+      'href',
+      '/about/#ai4a-project-lead'
     );
     const frame = hero.locator('[data-portrait-frame]');
     const image = frame.locator('img');
