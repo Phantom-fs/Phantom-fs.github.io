@@ -985,6 +985,7 @@
 }
 
 .research-domain {
+  scroll-margin-block-start: calc(4.25rem + var(--space-4));
   border-block-end: 1px solid var(--color-rule);
   display: grid;
   gap: var(--space-4);

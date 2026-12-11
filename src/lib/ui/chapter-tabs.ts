@@ -90,7 +90,8 @@ const initializeChapterTabs = () => {
     const slug = domains.some((domain) => domain.id === requestedSlug)
       ? requestedSlug
       : defaultSlug;
-    if (window.location.hash !== `#${slug}`) {
+    // Keep a plain route at its introduction. Only repair an invalid fragment.
+    if (requestedSlug && requestedSlug !== slug) {
       window.history.replaceState(window.history.state, '', `#${slug}`);
     }
     setSelection(slug);

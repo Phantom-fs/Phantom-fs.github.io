@@ -991,7 +991,8 @@ test.describe('Home and Research routes', () => {
     await expect(selected()).toHaveText('Speech, Audio & Synthetic Media');
     await page.goto('/research/');
     await expect(selected()).toHaveText('Healthcare & Clinical AI');
-    await expect(page).toHaveURL(/#healthcare-clinical-ai$/);
+    await expect(page).toHaveURL(/\/research\/$/);
+    await expect(page.locator('#research-title')).toBeInViewport();
 
     const noJavaScript = await browser.newContext({ javaScriptEnabled: false });
     const staticPage = await noJavaScript.newPage();

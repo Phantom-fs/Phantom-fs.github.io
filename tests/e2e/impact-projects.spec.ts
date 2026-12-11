@@ -155,10 +155,13 @@ test('Projects shares Research selection, keyboard, deep-link and browser histor
   await expect(page.locator('[data-project-case-study]:visible')).toHaveCount(
     1
   );
-  await expect(page).toHaveURL(/#recruitview-crmf$/);
+  await expect(page).toHaveURL(/\/projects\/$/);
+  await expect(page.locator('.projects-introduction h1')).toBeInViewport();
+  await expect(page.locator('#recruitview-crmf')).toBeVisible();
   const tabs = page.getByRole('tab');
   await expect(tabs).toHaveCount(4);
   await tabs.nth(1).click();
+  await expect(page).toHaveURL(/#herald-project$/);
   await expect(page.locator('#herald-project')).toBeVisible();
   await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
   await tabs.nth(1).focus();
