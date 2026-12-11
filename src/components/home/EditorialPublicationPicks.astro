@@ -3,7 +3,8 @@ import PublicationFigure from '../publications/PublicationFigure.astro';
 import PublicationFigureDialog from '../publications/PublicationFigureDialog.astro';
 import type { CatalogPublication } from '../../lib/publications/catalog';
 
-const { publications } = Astro.props as {
+const { publications, introduction } = Astro.props as {
+  introduction: { title: string; summary: string };
   publications: {
     data: {
       figure?: CatalogPublication['figure'];
@@ -24,8 +25,9 @@ const { publications } = Astro.props as {
   aria-labelledby="picks-title"
 >
   <div class="frame">
-    <div class="editorial-picks__heading">
-      <h2 class="type-heading-md" id="picks-title">Selected publications</h2>
+    <div class="editorial-picks__heading home-section-heading">
+      <h2 class="type-heading-md" id="picks-title">{introduction.title}</h2>
+      <p>{introduction.summary}</p>
       <a class="link-underlined type-body-sm" href="/publications/"
         >All publications</a
       >

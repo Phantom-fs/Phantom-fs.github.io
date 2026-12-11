@@ -77,6 +77,7 @@ if (!impactCopy)
     copy={impactCopy}
   />
   <HomeUpdates
+    introduction={siteEntry('news')}
     updates={content.updates.sort(
       (left, right) =>
         new Date(right.data.date).getTime() - new Date(left.data.date).getTime()
@@ -86,7 +87,10 @@ if (!impactCopy)
     domains={domains.map(({ data }) => data)}
     introduction={homeIntroduction}
   />
-  <EditorialPublicationPicks publications={featuredPublications} />
+  <EditorialPublicationPicks
+    introduction={siteEntry('selected-publications')}
+    publications={featuredPublications}
+  />
   <CollaborationCallout collaboration={siteEntry('collaboration')} />
   <VisitorMap visitorMap={visitorMap} />
   <script>

@@ -32,7 +32,7 @@ h1 {
 }
 
 h2 {
-  color: var(--color-heading);
+  color: var(--color-accent);
   font-size: var(--type-section-heading);
   letter-spacing: -0.025em;
   line-height: 1.15;

@@ -13,11 +13,11 @@ const { domains, introduction } = Astro.props as {
   aria-labelledby="home-atlas-title"
 >
   <div class="frame home-atlas__grid">
-    <div>
+    <div class="home-section-heading">
       <h2 class="type-heading-md" id="home-atlas-title">
         How the work connects
       </h2>
-      <p class="prose type-body-lg">{introduction.summary}</p>
+      <p>{introduction.summary}</p>
     </div>
     <DomainRelationshipIndex
       compact
