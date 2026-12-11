@@ -65,6 +65,8 @@ test.describe('global academic atlas shell', () => {
       /.+/
     );
     await expect(rule).toHaveCount(1);
+    // History can still be restoring the last Home position after the page swap.
+    await expect.poll(fraction).toBeCloseTo(0.25, 2);
     await scrollToFraction(0.5);
     await expect.poll(fraction).toBeCloseTo(0.5, 2);
   });
