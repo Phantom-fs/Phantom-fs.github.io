@@ -1323,7 +1323,21 @@
   gap: var(--space-8);
 }
 
+.publication-catalog [data-publication-category]:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--space-3);
+}
+
+.publication-catalog [data-publication-group-count] {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .publication-catalog [data-publication-category-records] {
+  grid-column: 1 / -1;
+  min-width: 0;
   display: grid;
   gap: var(--space-3);
 }

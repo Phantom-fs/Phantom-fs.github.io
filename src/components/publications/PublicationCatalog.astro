@@ -32,6 +32,10 @@ const grouped = researchCategories
       grouped.map(({ category, publications: categoryPublications }) => (
         <section data-publication-category={category}>
           <h2 class="type-heading-md">{category}</h2>
+          <span class="type-metadata" data-publication-group-count>
+            {categoryPublications.length}{' '}
+            {categoryPublications.length === 1 ? 'paper' : 'papers'}
+          </span>
           <div data-publication-category-records>
             {categoryPublications.map((publication) => (
               <PublicationRecord

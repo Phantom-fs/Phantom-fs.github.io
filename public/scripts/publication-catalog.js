@@ -70,9 +70,12 @@ const applyExplorerState = (event) => {
     }
   }
   for (const group of groups) {
-    group.hidden = !group.querySelector(
+    const count = group.querySelectorAll(
       '[data-publication-record]:not([hidden])'
-    );
+    ).length;
+    group.hidden = count === 0;
+    const label = group.querySelector('[data-publication-group-count]');
+    if (label) label.textContent = count + (count === 1 ? ' paper' : ' papers');
   }
   if (detail.ids.length === 0) noResults?.removeAttribute('hidden');
   else noResults?.setAttribute('hidden', '');

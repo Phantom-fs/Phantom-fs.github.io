@@ -726,6 +726,9 @@ test.describe('Publications catalog and approved detail routes', () => {
         'Total publications: 6'
       );
       await expect(groups).toHaveCount(2);
+      await expect(groups.locator('[data-publication-group-count]')).toHaveText(
+        ['4 papers', '2 papers']
+      );
       const groupedIds = (
         await groups.evaluateAll((sections) =>
           sections.map((section) => ({
