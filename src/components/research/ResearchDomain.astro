@@ -44,10 +44,10 @@ const relatedPublications = domain.data.representativePublicationIds.flatMap(
       <ul>{domain.data.methods.map((method) => <li>{method}</li>)}</ul>
     </div>
   </div>
-  <div class="research-domain__details">
+  <div class="research-domain__references">
     <div>
       <h3 class="type-heading-md">Representative papers</h3>
-      <ul>
+      <ol>
         {
           relatedPublications.map((publication) => (
             <li>
@@ -60,7 +60,7 @@ const relatedPublications = domain.data.representativePublicationIds.flatMap(
             </li>
           ))
         }
-      </ul>
+      </ol>
     </div>
     <div>
       <h3 class="type-heading-md">Collaboration interests</h3>

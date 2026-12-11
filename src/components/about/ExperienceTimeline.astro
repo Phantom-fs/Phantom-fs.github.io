@@ -40,18 +40,22 @@ const formatDate = (date: string) =>
                 <h3>{position.data.organization}</h3>
                 <p>{position.data.title}</p>
               </div>
-              <p class="type-metadata">
-                {formatDate(position.data.startDate)} –{' '}
-                {position.data.current
-                  ? 'Present'
-                  : formatDate(
-                      position.data.endDate ?? position.data.startDate
-                    )}
-              </p>
+              <div class="experience-timeline__dates">
+                <p class="type-metadata">
+                  {formatDate(position.data.startDate)} –{' '}
+                  {position.data.current
+                    ? 'Present'
+                    : formatDate(
+                        position.data.endDate ?? position.data.startDate
+                      )}
+                </p>
+                {position.data.current && (
+                  <span class="status-badge status-badge--fresh">
+                    Current role
+                  </span>
+                )}
+              </div>
             </div>
-            {position.data.current && (
-              <span class="status-badge status-badge--fresh">Current role</span>
-            )}
             {position.data.advisor && (
               <p data-advisor>
                 <span>Advisor:</span>{' '}
