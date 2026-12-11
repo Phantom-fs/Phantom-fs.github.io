@@ -16,7 +16,7 @@ const isOverview = currentPath === '/overview/' || currentPath === '/overview';
 <footer class="site-footer">
   <div class="frame site-footer__grid">
     <div class="site-footer__identity">
-      <p class="type-label">{footer.data.title}</p>
+      <p class="site-footer__name">{footer.data.title}</p>
       <a
         class="site-footer__contact link-underlined"
         href={`mailto:${publicEmail}?subject=Research%20conversation`}
@@ -25,21 +25,30 @@ const isOverview = currentPath === '/overview/' || currentPath === '/overview';
         <span class="site-footer__contact-email">{publicEmail}</span>
       </a>
     </div>
-    <nav class="site-footer__links type-body-sm" aria-label="Research profiles">
-      {
-        socialLinks.map(({ href, label }) => (
-          <a
-            class="link-underlined"
-            href={href}
-            rel="me noopener noreferrer"
-            target="_blank"
-          >
-            {label}
-            <ExternalLinkIcon />
-          </a>
-        ))
-      }
-    </nav>
+    <div class="site-footer__profiles">
+      <p class="type-label">Research profiles</p>
+      <nav
+        class="site-footer__links type-body-sm"
+        aria-label="Research profiles"
+      >
+        {
+          socialLinks.map(({ href, label }) => (
+            <a
+              class="link-underlined"
+              href={href}
+              rel="me noopener noreferrer"
+              target="_blank"
+            >
+              {label}
+              <ExternalLinkIcon />
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+  <div class="frame site-footer__end">
+    <p class="site-footer__copyright">{footer.body}</p>
     {
       isOverview && (
         <a
@@ -54,5 +63,4 @@ const isOverview = currentPath === '/overview/' || currentPath === '/overview';
       )
     }
   </div>
-  <p class="frame site-footer__copyright">{footer.body}</p>
 </footer>
