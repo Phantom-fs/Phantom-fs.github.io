@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { toCatalogPublication } from '../../src/lib/publications/catalog';
 
+import { venueWithYear } from '../../src/lib/publications/venue';
+describe('venue and edition', () => {
+  it('shows the edition once even when it is part of the full venue name', () => {
+    expect(venueWithYear('Interspeech 2026', 2026)).toBe('Interspeech 2026');
+    expect(venueWithYear('EACL', 2026)).toBe('EACL 2026');
+    expect(venueWithYear('Conference 2025 (Findings)', 2025)).toBe(
+      'Conference 2025 (Findings)'
+    );
+  });
+});
+
 describe('catalog publication projection', () => {
   it('exposes only the fields rendered by the server-side catalog', () => {
     const rawPublication = {

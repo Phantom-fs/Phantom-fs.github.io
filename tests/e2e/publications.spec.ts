@@ -323,6 +323,22 @@ test.describe('Publications catalog and approved detail routes', () => {
   }) => {
     await page.goto('/publications/');
 
+    const metadata = page.locator('[data-publication-metadata]');
+    await expect(metadata).toHaveCount(18);
+    expect(
+      await metadata.evaluateAll((entries) =>
+        entries.every((entry) => {
+          const venue = entry.querySelector('.publication-identity__venue');
+          const cited = entry.querySelector('[data-catalog-citation]');
+          return Boolean(
+            venue?.textContent?.trim() &&
+            cited &&
+            cited.getBoundingClientRect().top >=
+              venue.getBoundingClientRect().bottom
+          );
+        })
+      )
+    ).toBe(true);
     const firstRecord = page.locator('[data-publication-record]').first();
     await expect(firstRecord.locator('[data-catalog-citation]')).toHaveText(
       /Cited by \d+/
@@ -800,9 +816,12 @@ test.describe('Publications catalog and approved detail routes', () => {
         name: 'Uc-PrUn: Uncertainty-Calibrated Machine Unlearning using Vision-Language Models for Clinical Decision Support'
       })
     ).toBeVisible();
-    await expect(page.locator('[data-citation-metric]')).toContainText(
-      /scholar · \d{4}-\d{2}-\d{2}/
-    );
+    const citations = page.locator('[data-citation-metric]');
+    await expect(citations).toHaveText(/Citations\s*\d+/);
+    await expect(citations.locator('a')).toHaveCount(0);
+    await expect(
+      page.locator('.publication-detail__hashtags a').first()
+    ).toHaveCSS('text-decoration-line', 'none');
     await expect(page.locator('[data-publication-detail]')).toContainText(
       '2026'
     );

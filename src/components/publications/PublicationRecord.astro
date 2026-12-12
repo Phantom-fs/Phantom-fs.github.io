@@ -72,9 +72,7 @@ const searchText = [
         transitionName={publication.detailPage
           ? `publication-${publication.id}`
           : undefined}
-        venue={publication.venue !== publication.venueLabel
-          ? publication.venue
-          : undefined}
+        venue={publication.venue}
       />
       <div class="publication-record__disclosures">
         <SummaryDisclosure label="TLDR">

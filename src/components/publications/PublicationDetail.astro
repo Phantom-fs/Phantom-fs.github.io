@@ -1,4 +1,5 @@
 ---
+import { venueWithYear } from '../../lib/publications/venue';
 import PublicationFigure from './PublicationFigure.astro';
 import PublicationFigureDialog from './PublicationFigureDialog.astro';
 import type { CatalogPublication } from '../../lib/publications/catalog';
@@ -79,11 +80,7 @@ const bibtex = createBibTeX({
   </nav>
   <header class="publication-detail__header">
     <div class="publication-detail__venue">
-      <span
-        >{publication.venue}{' '}<time datetime={String(publication.year)}
-          >{publication.year}</time
-        ></span
-      >
+      <span>{venueWithYear(publication.venue, publication.year)}</span>
       {publication.status === 'under-review' && <span>Under review</span>}
       <RankBadge rank={publication.rank} />
     </div>
@@ -150,61 +147,80 @@ const bibtex = createBibTeX({
       }
       <aside
         class="publication-detail__evidence"
-        aria-label="Publication information"
+        aria-labelledby="details-heading"
       >
-        <h2 class="type-heading-md">Publication details</h2>
-        <div class="publication-detail__identifiers">
+        <div class="publication-detail__heading">
+          <h2 class="type-heading-md" id="details-heading">
+            Publication details
+          </h2>
+          <dl>
+            <CitationMetric metric={metric} presentation="evidence" />
+          </dl>
+        </div>
+        <dl class="publication-detail__facts">
           {
             publication.status !== 'under-review' && (
-              <p>
-                {paperType}
-                {publication.type !== publication.status && `, ${status}`}
-              </p>
+              <div>
+                <dt>Type</dt>
+                <dd>
+                  {paperType}
+                  {publication.type !== publication.status && `, ${status}`}
+                </dd>
+              </div>
             )
           }
           {
             publication.doi && (
-              <a
-                class="link-underlined"
-                href={`https://doi.org/${publication.doi}`}
-              >
-                DOI: {publication.doi}
-              </a>
+              <div>
+                <dt>DOI</dt>
+                <dd>
+                  <a
+                    class="link-underlined"
+                    href={`https://doi.org/${publication.doi}`}
+                  >
+                    {publication.doi}
+                  </a>
+                </dd>
+              </div>
             )
           }
           {
             publication.arxivId && (
-              <a
-                class="link-underlined"
-                href={`https://arxiv.org/abs/${publication.arxivId}`}
-              >
-                arXiv: {publication.arxivId}
-              </a>
+              <div>
+                <dt>arXiv</dt>
+                <dd>
+                  <a
+                    class="link-underlined"
+                    href={`https://arxiv.org/abs/${publication.arxivId}`}
+                  >
+                    {publication.arxivId}
+                  </a>
+                </dd>
+              </div>
             )
           }
-        </div>
-        <dl>
-          <CitationMetric metric={metric} presentation="evidence" />
+          <div>
+            <dt>Area</dt>
+            <dd>
+              <a class="link-underlined" href={categoryHref}
+                >{publication.primaryCategory}</a>
+            </dd>
+          </div>
         </dl>
-        <div class="publication-detail__topics">
-          <a class="link-underlined" href={categoryHref}
-            >{publication.primaryCategory}</a
-          >
-          <ul class="publication-detail__hashtags">
-            {
-              publication.hashtags.map((hashtag) => (
-                <li>
-                  <a
-                    class="publication-hashtag"
-                    href={`/publications/?q=${encodeURIComponent(hashtag)}`}
-                  >
-                    #{hashtag}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+        <ul class="publication-detail__hashtags" aria-label="Topics">
+          {
+            publication.hashtags.map((hashtag) => (
+              <li>
+                <a
+                  class="publication-hashtag"
+                  href={`/publications/?q=${encodeURIComponent(hashtag)}`}
+                >
+                  #{hashtag}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </aside>
     </div>
   </div>

@@ -18,35 +18,19 @@ const state = citationState(metric, failure);
 
 {
   presentation === 'evidence' ? (
-    <div class="citation-metric" data-citation-metric>
+    <div
+      class="citation-metric"
+      data-citation-metric
+      data-citation-state={state.kind}
+    >
       <dt>{label}</dt>
       <dd>
-        <span class="citation-metric__value">
-          {metric && !failure ? metric.value : state.label}
-        </span>
-        <span
-          class:list={['citation-metric__state', `status-badge--${state.kind}`]}
-          data-citation-state={state.kind}
-        >
-          {state.kind === 'stale'
-            ? 'Citation data is stale.'
-            : state.kind === 'failure'
-              ? 'Citation source failed.'
-              : state.kind === 'unavailable'
-                ? 'Citation data is unavailable.'
-                : 'Citation data is current.'}
-        </span>
-        {metric && !failure && (
-          <a
-            class="link-underlined citation-metric__source"
-            href={metric.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {metric.source} ·{' '}
-            {new Date(metric.updatedAt).toLocaleDateString('en-CA')}
-          </a>
+        {metric && !failure ? (
+          <span class="citation-metric__value">{metric.value}</span>
+        ) : (
+          state.label
         )}
+        {state.kind === 'stale' && <span> (stale)</span>}
       </dd>
     </div>
   ) : presentation === 'catalog' ? (
