@@ -53,9 +53,13 @@
   gap: var(--space-3);
 }
 
-.overview-opening__aside > p,
-.overview-byline {
+.overview-opening__aside > p {
   color: var(--color-accent);
+  font-weight: 600;
+}
+
+.overview-byline {
+  color: var(--color-ink);
   font-weight: 600;
 }
 
@@ -1570,7 +1574,6 @@
 
 .publication-detail__venue,
 .publication-detail__authors,
-.publication-detail__actions,
 .publication-detail__hashtags {
   display: flex;
   align-items: baseline;
@@ -1603,25 +1606,44 @@
   font-size: 0.875rem;
 }
 
-.publication-detail__actions {
-  align-items: center;
-  gap: var(--space-2) var(--space-5);
-}
-
 .publication-detail__actions .artifact-links {
-  gap: var(--space-4);
+  gap: var(--space-2);
 }
 
-.publication-detail__actions .artifact-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  font-weight: 600;
-  text-underline-offset: 0.2em;
+.publication-detail__actions .control:is(:focus-visible, :active) {
+  border-color: var(--color-annotation);
+  color: var(--color-annotation);
 }
 
-.publication-detail__actions .control {
-  font-size: 0.875rem;
+.publication-detail__actions .control[data-artifact='paper'] {
+  border-color: color-mix(
+    in srgb,
+    var(--color-annotation) 35%,
+    var(--color-rule)
+  );
+  background: color-mix(
+    in srgb,
+    var(--color-annotation) 10%,
+    var(--color-surface)
+  );
+  color: var(--color-link-hover);
+}
+
+.publication-detail__actions
+  [data-artifact='paper']:is(:hover, :focus-visible, :active) {
+  background: light-dark(
+    color-mix(in srgb, var(--color-annotation) 16%, var(--color-surface)),
+    color-mix(in srgb, var(--color-annotation) 7%, var(--color-background))
+  );
+}
+
+/* Let the copy confirmation wrap without moving its button. */
+.publication-detail__actions .bibtex-action {
+  display: contents;
+}
+
+.publication-detail__actions .bibtex-status:empty {
+  position: absolute;
 }
 
 .publication-detail__grid {

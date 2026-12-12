@@ -4,7 +4,12 @@ import {
   type ArtifactLinks as ArtifactLinkData
 } from '../../lib/ui/system';
 
-const { label = 'Related resources', links = {} } = Astro.props as {
+const {
+  label = 'Related resources',
+  links = {},
+  asControls = false
+} = Astro.props as {
+  asControls?: boolean;
   label?: string;
   links?: ArtifactLinkData;
 };
@@ -12,12 +17,14 @@ const actions = artifactActions(links);
 ---
 
 {
-  (actions.length > 0 || Astro.slots.has('default')) && (
+  (actions.length > 0 ||
+    Astro.slots.has('default') ||
+    Astro.slots.has('after')) && (
     <nav class="artifact-links" aria-label={label}>
       <slot />
       {actions.map(({ href, key, label }) => (
         <a
-          class="link-underlined type-body-sm"
+          class={asControls ? 'control' : 'link-underlined type-body-sm'}
           href={href}
           data-artifact={key}
           target="_blank"
@@ -26,6 +33,7 @@ const actions = artifactActions(links);
           {label}
         </a>
       ))}
+      <slot name="after" />
     </nav>
   )
 }

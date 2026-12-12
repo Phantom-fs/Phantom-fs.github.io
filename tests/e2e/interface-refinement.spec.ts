@@ -30,11 +30,35 @@ for (const theme of ['light', 'dark'] as const) {
       await page.mouse.move(0, 0);
       const row = page.locator(selector).locator('.artifact-links');
       const paper = row.getByRole('link', { name: 'Read paper' });
-      const primary = await paper.evaluate(
-        (el) => getComputedStyle(el).backgroundColor
-      );
+      const primary = await paper.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return {
+          fill: style.backgroundColor,
+          text: style.color,
+          border: style.borderTopColor
+        };
+      });
+      const catalog = url === '/publications/';
+      if (catalog) {
+        const citation = page
+          .locator(selector)
+          .locator('[data-catalog-citation]');
+        await expect(citation).toHaveCSS('background-color', primary.fill);
+        await expect(citation).toHaveCSS('color', primary.text);
+        await expect(citation).toHaveCSS('border-top-color', primary.border);
+      }
+      const accent = catalog ? primary.text : primary.fill;
       await paper.hover();
-      await expect(paper).not.toHaveCSS('background-color', primary);
+      await expect(paper).not.toHaveCSS('background-color', primary.fill);
+      if (catalog) {
+        await expect(paper).toHaveCSS('border-top-color', primary.border);
+        await expect(paper).toHaveCSS('color', primary.text);
+        await page.mouse.down();
+        await expect(paper).toHaveCSS('border-top-color', primary.border);
+        await expect(paper).toHaveCSS('color', primary.text);
+        await page.mouse.move(0, 0);
+        await page.mouse.up();
+      }
       for (const name of ['Code', 'Dataset', 'Demo']) {
         const link = row.getByRole('link', { name, exact: true });
         await expect(link).toHaveCSS('color', reference.color);
@@ -42,14 +66,80 @@ for (const theme of ['light', 'dark'] as const) {
         const fill = await link.evaluate(
           (el) => getComputedStyle(el).backgroundColor
         );
-        expect(fill).not.toBe(primary);
+        expect(fill).not.toBe(primary.fill);
         expect(fill).not.toBe('rgba(0, 0, 0, 0)');
         await link.hover();
-        await expect(link).toHaveCSS('border-top-color', primary);
-        await expect(link).toHaveCSS('color', primary);
+        await expect(link).toHaveCSS('border-top-color', accent);
+        await expect(link).toHaveCSS('color', accent);
         await expect(link).toHaveCSS('background-color', fill);
       }
     }
+  });
+
+  test(`paper detail links match the BibTeX control size in ${theme}`, async ({
+    page
+  }) => {
+    await page.addInitScript(
+      (value) => localStorage.setItem('atlas-theme', value),
+      theme
+    );
+    await page.setViewportSize({ width: 320, height: 860 });
+    await page.goto('/publications/herbify/');
+    const controls = page.locator('.publication-detail__actions');
+    const copy = controls.getByRole('button', { name: 'Copy BibTeX' });
+    const links = controls.getByRole('link');
+    await expect(links).toHaveCount(4);
+    const paper = controls.getByRole('link', { name: 'Read paper' });
+    const layout = await copy.evaluate((el) => {
+      const css = getComputedStyle(el);
+      return {
+        height: css.height,
+        padding: css.padding,
+        fontSize: css.fontSize,
+        radius: css.borderRadius
+      };
+    });
+    const colors = (el: Element) => {
+      const css = getComputedStyle(el);
+      return {
+        fill: css.backgroundColor,
+        text: css.color,
+        border: css.borderTopColor
+      };
+    };
+    const secondary = await copy.evaluate(colors);
+    for (const link of await links.all()) {
+      await expect(link).toHaveCSS('text-decoration-line', 'none');
+      await expect(link).toHaveCSS('height', layout.height);
+      await expect(link).toHaveCSS('padding', layout.padding);
+      await expect(link).toHaveCSS('font-size', layout.fontSize);
+      await expect(link).toHaveCSS('border-radius', layout.radius);
+      if ((await link.getAttribute('data-artifact')) !== 'paper') {
+        expect(await link.evaluate(colors)).toEqual(secondary);
+      }
+    }
+    const primary = await paper.evaluate(colors);
+    expect(primary.fill).not.toBe(secondary.fill);
+    await paper.hover();
+    await expect(paper).not.toHaveCSS('background-color', primary.fill);
+    await expect(paper).toHaveCSS('border-top-color', primary.border);
+    await expect(paper).toHaveCSS('color', primary.text);
+    await page.mouse.down();
+    await expect(paper).toHaveCSS('border-top-color', primary.border);
+    await expect(paper).toHaveCSS('color', primary.text);
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+    await page.keyboard.press('Tab');
+    for (const link of await links.all()) {
+      await link.focus();
+      await expect(link).toBeFocused();
+      await expect(link).toHaveCSS('outline-style', 'solid');
+    }
+    await page.keyboard.press('Tab');
+    await expect(copy).toBeFocused();
+    expect(
+      await controls.evaluate((el) => el.scrollWidth <= el.clientWidth)
+    ).toBe(true);
   });
 
   test(`link families have distinct hover colors in ${theme}`, async ({

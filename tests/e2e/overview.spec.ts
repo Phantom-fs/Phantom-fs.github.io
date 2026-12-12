@@ -139,6 +139,10 @@ test.describe('Scholar overview reading mode', () => {
     const publicationLink = publicationGroup.getByRole('link').first();
     await expect(publicationLink).toHaveCSS('text-decoration-line', 'none');
     const reference = page.locator('.overview-summary-list p').first();
+    await expect(page.locator('.overview-byline')).toHaveCSS(
+      'color',
+      await reference.evaluate((el) => getComputedStyle(el).color)
+    );
     for (const property of [
       'font-family',
       'font-size',

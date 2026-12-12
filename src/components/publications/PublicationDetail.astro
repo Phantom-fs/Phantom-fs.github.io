@@ -117,10 +117,16 @@ const bibtex = createBibTeX({
     </div>
     <div class="publication-detail__actions">
       <ArtifactLinks
+        asControls
         links={publication.links}
         label={`Resources for ${publication.title}`}
-      />
-      <BibTeXAction citationKey={publication.id} value={bibtex} />
+      >
+        <BibTeXAction
+          slot="after"
+          citationKey={publication.id}
+          value={bibtex}
+        />
+      </ArtifactLinks>
     </div>
   </header>
   <div class="publication-detail__grid">
