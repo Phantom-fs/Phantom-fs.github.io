@@ -1172,7 +1172,7 @@
 }
 
 .project-case-study__results dd {
-  margin: 0;
+  margin: var(--space-3) 0 0;
 }
 
 .project-case-study__results,
@@ -1195,8 +1195,12 @@
 .research-domain :is(ul, ol) {
   display: grid;
   gap: var(--space-2);
-  margin: var(--space-3) 0 0;
+  margin: 0;
   padding-inline-start: 1.25rem;
+}
+
+.research-domain :is(ul, ol) {
+  margin-block-start: var(--space-3);
 }
 
 .research-domain li::marker,
@@ -1979,7 +1983,7 @@
 .experience-timeline__heading h3 + p {
   font-style: italic;
   font-weight: 500;
-  color: var(--color-annotation);
+  color: var(--color-ink);
 }
 
 .experience-timeline [data-advisor] {

@@ -54,13 +54,11 @@ if (
   <div class="project-case-study__evidence">
     <dl class="project-case-study__results">
       <div data-project-field>
-        <dt class="type-heading-md">Methodology</dt>
-        <dd>
-          <ul>{project.data.methodology.map((item) => <li>{item}</li>)}</ul>
-        </dd>
+        <dt class="type-heading-md">Research contribution</dt>
+        <dd>{project.data.contribution}</dd>
       </div>
       <div data-project-field>
-        <dt class="type-heading-md">Measured outcomes</dt>
+        <dt class="type-heading-md">Outcomes</dt>
         <dd><ul>{project.data.outcomes.map((item) => <li>{item}</li>)}</ul></dd>
       </div>
     </dl>
@@ -74,13 +72,15 @@ if (
         <dd>{project.data.role}</dd>
       </div>
       <div data-project-field>
-        <dt>Research contribution</dt>
-        <dd>{project.data.contribution}</dd>
-      </div>
-      <div data-project-field>
         <dt>Dataset scale</dt>
         <dd>
           <ul>{project.data.datasetScale.map((item) => <li>{item}</li>)}</ul>
+        </dd>
+      </div>
+      <div data-project-field>
+        <dt>Methodology</dt>
+        <dd>
+          <ul>{project.data.methodology.map((item) => <li>{item}</li>)}</ul>
         </dd>
       </div>
       <div data-project-field>

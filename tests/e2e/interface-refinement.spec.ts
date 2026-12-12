@@ -8,6 +8,50 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const theme of ['light', 'dark'] as const) {
+  test(`paper and secondary resource links retain distinct states in ${theme}`, async ({
+    page
+  }) => {
+    await page.addInitScript(
+      (value) => localStorage.setItem('atlas-theme', value),
+      theme
+    );
+    await page.goto('/');
+    const reference = await page
+      .getByRole('link', { name: 'View research agenda', exact: true })
+      .evaluate((el) => {
+        const style = getComputedStyle(el);
+        return { color: style.color, border: style.borderTopColor };
+      });
+    for (const [url, selector] of [
+      ['/publications/', '[data-publication-id="herbify"]'],
+      ['/projects/#herbify-project', '#herbify-project']
+    ] as const) {
+      await page.goto(url);
+      await page.mouse.move(0, 0);
+      const row = page.locator(selector).locator('.artifact-links');
+      const paper = row.getByRole('link', { name: 'Read paper' });
+      const primary = await paper.evaluate(
+        (el) => getComputedStyle(el).backgroundColor
+      );
+      await paper.hover();
+      await expect(paper).not.toHaveCSS('background-color', primary);
+      for (const name of ['Code', 'Dataset', 'Demo']) {
+        const link = row.getByRole('link', { name, exact: true });
+        await expect(link).toHaveCSS('color', reference.color);
+        await expect(link).toHaveCSS('border-top-color', reference.border);
+        const fill = await link.evaluate(
+          (el) => getComputedStyle(el).backgroundColor
+        );
+        expect(fill).not.toBe(primary);
+        expect(fill).not.toBe('rgba(0, 0, 0, 0)');
+        await link.hover();
+        await expect(link).toHaveCSS('border-top-color', primary);
+        await expect(link).toHaveCSS('color', primary);
+        await expect(link).toHaveCSS('background-color', fill);
+      }
+    }
+  });
+
   test(`link families have distinct hover colors in ${theme}`, async ({
     page
   }) => {

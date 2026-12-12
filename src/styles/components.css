@@ -371,7 +371,7 @@
   border-block-start: 1px solid var(--color-rule);
   background: color-mix(
     in srgb,
-    var(--color-accent) 3%,
+    var(--color-annotation) 3%,
     var(--color-background)
   );
 }
@@ -388,8 +388,7 @@
 }
 
 .site-footer__contact,
-.site-footer__links a,
-.site-footer__return {
+.site-footer__links a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -399,7 +398,7 @@
 }
 
 .site-footer__contact {
-  color: var(--color-accent);
+  color: var(--color-annotation);
   font: 500 clamp(1.4375rem, 6.8vw, 2.25rem)/1.2 var(--font-display);
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
@@ -424,7 +423,8 @@
   color: var(--color-ink);
 }
 
-.site-footer a:is(:hover, :focus-visible) {
+.site-footer
+  :is(.site-footer__contact, .site-footer__links a):is(:hover, :focus-visible) {
   color: var(--color-link-hover);
   text-decoration-color: currentColor;
 }
@@ -451,7 +451,14 @@
 }
 
 .site-footer__return {
-  text-decoration-color: currentColor;
+  margin-block-start: var(--space-4);
+  border-color: currentColor;
+  color: var(--color-annotation);
+}
+
+.site-footer__return:is(:hover, :focus-visible, :active) {
+  border-color: currentColor;
+  color: var(--color-link-hover);
 }
 
 .icon-control {
@@ -1141,9 +1148,15 @@
   align-items: center;
 }
 
-:is(.publication-record, .project-case-study) .artifact-links {
+.publication-record .artifact-links {
   --resource-color: var(--color-accent);
-  --resource-hover-text: var(--color-surface);
+}
+
+.project-case-study .artifact-links {
+  --resource-color: var(--color-signal);
+}
+
+:is(.publication-record, .project-case-study) .artifact-links {
   gap: var(--space-2);
 }
 
@@ -1153,21 +1166,18 @@
   justify-content: center;
   min-height: 2rem;
   padding: 0.1875rem 0.625rem;
-  border: 1px solid color-mix(in srgb, var(--resource-color) 28%, transparent);
+  border: 1px solid var(--color-rule);
   border-radius: var(--radius-sm);
-  color: var(--resource-color);
+  background: var(--color-surface);
+  color: var(--color-ink);
   font-size: 0.8125rem;
   font-weight: 550;
   line-height: 1.4;
   text-decoration: none;
   transition:
+    border-color var(--motion-fast) ease,
     background-color var(--motion-fast) ease,
     color var(--motion-fast) ease;
-}
-
-.project-case-study .artifact-links {
-  --resource-color: var(--color-signal);
-  --resource-hover-text: var(--color-on-signal);
 }
 
 .project-case-study .artifact-links a {
@@ -1178,32 +1188,24 @@
 
 :is(.publication-record, .project-case-study)
   .artifact-links
-  a[data-artifact='paper'] {
-  background: color-mix(
-    in srgb,
-    var(--resource-color) 11%,
-    var(--color-surface)
-  );
-  font-weight: 650;
-}
-
-.project-case-study .artifact-links a[data-artifact='paper'] {
-  border-color: var(--color-signal);
-  background: var(--color-signal);
-  color: var(--color-on-signal);
-}
-
-.project-case-study
-  .artifact-links
-  a[data-artifact='paper']:is(:hover, :focus-visible) {
-  background: var(--color-link-hover);
+  a:not([data-artifact='paper']):is(:hover, :focus-visible, :active) {
+  border-color: var(--resource-color);
+  color: var(--resource-color);
 }
 
 :is(.publication-record, .project-case-study)
   .artifact-links
-  a:is(:hover, :focus-visible) {
+  a[data-artifact='paper'] {
+  border-color: transparent;
   background: var(--resource-color);
-  color: var(--resource-hover-text);
+  color: var(--color-on-signal);
+  font-weight: 650;
+}
+
+:is(.publication-record, .project-case-study)
+  .artifact-links
+  a[data-artifact='paper']:is(:hover, :focus-visible, :active) {
+  background: color-mix(in srgb, var(--resource-color) 85%, black);
 }
 
 @media (max-width: 22.49rem) {

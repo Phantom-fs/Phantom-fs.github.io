@@ -46,7 +46,7 @@ test.describe('Projects and About routes', () => {
     await expect(
       studies.locator('.project-case-study__evidence > dl:first-child dt')
     ).toHaveText(
-      projectIds.flatMap(() => ['Methodology', 'Measured outcomes'])
+      projectIds.flatMap(() => ['Research contribution', 'Outcomes'])
     );
     const firstStudy = page.locator('#recruitview-crmf');
     await expect(

@@ -85,10 +85,19 @@ test.describe('Scholar overview reading mode', () => {
       })
     ).toBeVisible();
 
+    const returnButton = page.locator('.site-footer [data-overview-return]');
     await expect(page.locator('[data-overview-return]')).toHaveCount(1);
-    await expect(page.locator('[data-overview-return]').last()).toHaveCSS(
-      'min-height',
-      '44px'
+    await expect(returnButton).toHaveCSS('min-height', '44px');
+    await expect(returnButton).toHaveCSS('text-decoration-line', 'none');
+    await expect(returnButton).toHaveCSS('border-top-style', 'solid');
+    await expect(returnButton).toHaveCSS(
+      'background-color',
+      'rgba(0, 0, 0, 0)'
+    );
+    await returnButton.hover();
+    await expect(returnButton).toHaveCSS(
+      'background-color',
+      'rgba(0, 0, 0, 0)'
     );
     await expect(
       page.locator('[data-overview-selected-publication]')
