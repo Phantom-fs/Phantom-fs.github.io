@@ -334,7 +334,7 @@ test.describe('Publications catalog and approved detail routes', () => {
             venue?.textContent?.trim() &&
             cited &&
             cited.getBoundingClientRect().top >=
-              venue.getBoundingClientRect().bottom
+              venue.getBoundingClientRect().bottom + 6
           );
         })
       )

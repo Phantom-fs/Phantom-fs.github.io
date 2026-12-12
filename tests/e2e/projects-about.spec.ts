@@ -42,7 +42,19 @@ test.describe('Projects and About routes', () => {
         .evaluateAll((entries) => entries.map((entry) => entry.id))
     ).toEqual(projectIds);
 
+    const studies = page.locator('[data-project-case-study]');
+    await expect(
+      studies.locator('.project-case-study__evidence > dl:first-child dt')
+    ).toHaveText(
+      projectIds.flatMap(() => ['Methodology', 'Measured outcomes'])
+    );
     const firstStudy = page.locator('#recruitview-crmf');
+    await expect(
+      firstStudy.locator('.project-case-study__fields dt').first()
+    ).toHaveCSS(
+      'color',
+      await firstStudy.evaluate((el) => getComputedStyle(el).color)
+    );
     await expect(
       firstStudy.getByText('2,011 naturalistic video interview clips')
     ).toBeVisible();
@@ -93,8 +105,8 @@ test.describe('Projects and About routes', () => {
       )
     ).toHaveLength(projectIds.length);
     await expect(
-      page.locator('[data-project-case-study] .action--primary')
-    ).toHaveCount(projectIds.length);
+      studies.locator('.artifact-links a[data-artifact="paper"]:first-child')
+    ).toHaveText(projectIds.map(() => 'Read paper'));
   });
 
   test('keeps Projects responsive, static without JavaScript, and free of serious axe findings', async ({

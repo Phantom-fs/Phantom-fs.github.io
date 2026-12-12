@@ -1,5 +1,4 @@
 ---
-import ActionGroup from '../shared/ActionGroup.astro';
 import ArtifactLinks from '../shared/ArtifactLinks.astro';
 import type { ArtifactLinks as ArtifactLinkData } from '../../lib/ui/system';
 
@@ -53,6 +52,18 @@ if (
     <p>{project.body}</p>
   </header>
   <div class="project-case-study__evidence">
+    <dl class="project-case-study__results">
+      <div data-project-field>
+        <dt class="type-heading-md">Methodology</dt>
+        <dd>
+          <ul>{project.data.methodology.map((item) => <li>{item}</li>)}</ul>
+        </dd>
+      </div>
+      <div data-project-field>
+        <dt class="type-heading-md">Measured outcomes</dt>
+        <dd><ul>{project.data.outcomes.map((item) => <li>{item}</li>)}</ul></dd>
+      </div>
+    </dl>
     <dl class="project-case-study__fields">
       <div data-project-field>
         <dt>Problem</dt>
@@ -72,20 +83,6 @@ if (
           <ul>{project.data.datasetScale.map((item) => <li>{item}</li>)}</ul>
         </dd>
       </div>
-    </dl>
-    <dl class="project-case-study__results">
-      <div data-project-field>
-        <dt class="type-heading-md">Methodology</dt>
-        <dd>
-          <ul>{project.data.methodology.map((item) => <li>{item}</li>)}</ul>
-        </dd>
-      </div>
-      <div data-project-field>
-        <dt class="type-heading-md">Measured outcomes</dt>
-        <dd><ul>{project.data.outcomes.map((item) => <li>{item}</li>)}</ul></dd>
-      </div>
-    </dl>
-    <dl class="project-case-study__fields">
       <div data-project-field>
         <dt>Technology</dt>
         <dd>
@@ -112,19 +109,17 @@ if (
         </dd>
       </div>
     </dl>
-    <div class="project-case-study__actions">
-      <ActionGroup
-        label={`${project.data.title} primary action`}
-        actions={associatedPublications.map((publication, index) => ({
-          href: `/publications/${publication.slug}/`,
-          kind: index === 0 ? ('primary' as const) : ('utility' as const),
-          label: index === 0 ? 'Read paper' : `Read ${publication.title}`
-        }))}
-      />
-      <ArtifactLinks
-        label={`Resources for ${project.data.title}`}
-        links={project.data.links}
-      />
-    </div>
+    <ArtifactLinks
+      label={`Resources for ${project.data.title}`}
+      links={project.data.links}
+    >
+      {
+        associatedPublications.map((publication, index) => (
+          <a data-artifact="paper" href={`/publications/${publication.slug}/`}>
+            {index === 0 ? 'Read paper' : `Read ${publication.title}`}
+          </a>
+        ))
+      }
+    </ArtifactLinks>
   </div>
 </article>

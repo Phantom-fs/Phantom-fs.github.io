@@ -128,6 +128,14 @@ test.describe('Scholar overview reading mode', () => {
       level: 3
     });
     const publicationLink = publicationGroup.getByRole('link').first();
+    await expect(publicationLink).toHaveCSS('text-decoration-line', 'none');
+    const titleColor = await publicationLink.evaluate(
+      (el) => getComputedStyle(el).color
+    );
+    await publicationLink.focus();
+    await expect(publicationLink).not.toHaveCSS('color', titleColor);
+    await expect(publicationLink).toHaveCSS('text-decoration-line', 'none');
+    await publicationLink.blur();
     expect(
       await publicationGroupHeading.evaluate(
         (element) => getComputedStyle(element).color

@@ -12,8 +12,9 @@ const actions = artifactActions(links);
 ---
 
 {
-  actions.length > 0 && (
+  (actions.length > 0 || Astro.slots.has('default')) && (
     <nav class="artifact-links" aria-label={label}>
+      <slot />
       {actions.map(({ href, key, label }) => (
         <a
           class="link-underlined type-body-sm"

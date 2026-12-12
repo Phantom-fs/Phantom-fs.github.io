@@ -136,9 +136,7 @@
   font-size: 1.125rem;
   line-height: 1.32;
   font-weight: 500;
-  text-underline-offset: 0.18em;
-  text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+  text-decoration: none;
 }
 
 .overview-selected-publications .type-metadata {
@@ -390,32 +388,70 @@
   text-decoration-color: currentColor;
 }
 
-.home-hero__profiles,
-.home-hero__venue-list {
+.home-hero__profiles {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
 }
 
 .home-hero__venues {
+  container-type: inline-size;
   display: grid;
   gap: var(--space-2);
 }
 
 .home-hero__venue-list {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
 .home-hero__venue {
-  min-height: 2.75rem;
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--color-rule);
+  justify-content: center;
+  min-height: 2.125rem;
+  padding-inline: 0.6875rem;
+  border: 1px solid color-mix(in srgb, var(--color-annotation) 22%, transparent);
   border-radius: var(--radius-sm);
-  padding-inline: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  background: color-mix(
+    in srgb,
+    var(--color-annotation) 5%,
+    var(--color-surface)
+  );
+  font-size: 0.8125rem;
+  font-weight: 600;
   text-decoration: none;
+  transition:
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
+}
+
+.home-hero__venue:is(:hover, :focus-visible) {
+  background: color-mix(
+    in srgb,
+    var(--color-annotation) 12%,
+    var(--color-surface)
+  );
+  border-color: var(--color-annotation);
+}
+
+@media (pointer: coarse) {
+  .home-hero__venue {
+    min-height: 2.75rem;
+  }
+}
+
+@container (width < 34rem) {
+  .home-hero__venue-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-hero__venue {
+    padding-inline: var(--space-1);
+    font-size: clamp(0.75rem, 3.8cqi, 0.8125rem);
+  }
 }
 
 .home-hero__profile {
@@ -1142,7 +1178,7 @@
 
 .project-case-study__results {
   display: grid;
-  margin: var(--space-2) 0;
+  margin: 0 0 var(--space-2);
   gap: var(--space-6);
 }
 
@@ -1806,8 +1842,7 @@
 }
 
 .project-case-study__header,
-.project-case-study__evidence,
-.project-case-study__actions {
+.project-case-study__evidence {
   display: grid;
   gap: var(--space-4);
   min-width: 0;
@@ -1835,7 +1870,7 @@
 }
 
 .project-case-study__fields dt {
-  color: var(--color-annotation);
+  color: var(--color-ink);
   font-size: 0.875rem;
   font-weight: 650;
 }
@@ -1861,13 +1896,6 @@
 
   .project-case-study__fields dd {
     margin-block-start: 0;
-  }
-
-  .project-case-study__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: var(--space-6);
   }
 }
 

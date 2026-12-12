@@ -90,7 +90,7 @@ const { currentRoles, identity, socialLinks } = Astro.props as {
           {
             curatedVenues.map((venue) => (
               <a
-                class="home-hero__venue link-underlined"
+                class="home-hero__venue"
                 href={`/publications/?q=${encodeURIComponent(venue)}`}
               >
                 {venue}

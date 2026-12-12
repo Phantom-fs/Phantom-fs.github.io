@@ -15,29 +15,20 @@ const isOverview = currentPath === '/overview/' || currentPath === '/overview';
 <footer class="site-footer">
   <div class="frame site-footer__grid">
     <div>
-      <h2
-        class="type-heading-md"
-        id={isOverview ? 'overview-contact-title' : undefined}
-      >
+      <h2 id={isOverview ? 'overview-contact-title' : undefined}>
         Get in touch
       </h2>
       <a
-        class="site-footer__contact link-underlined"
+        class="site-footer__contact"
         href={`mailto:${publicEmail}?subject=Research%20conversation`}
         >{publicEmail}</a
       >
     </div>
-    <nav aria-labelledby="footer-profiles">
-      <h2 class="type-heading-md" id="footer-profiles">Research profiles</h2>
+    <nav aria-label="Research profiles">
       <div class="site-footer__links">
         {
           socialLinks.map(({ href, label }) => (
-            <a
-              class="link-underlined"
-              href={href}
-              rel="me noopener noreferrer"
-              target="_blank"
-            >
+            <a href={href} rel="me noopener noreferrer" target="_blank">
               {label}
             </a>
           ))

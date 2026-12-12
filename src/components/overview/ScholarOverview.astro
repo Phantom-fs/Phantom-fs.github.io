@@ -177,10 +177,7 @@ const formatDate = (date: string) =>
             <ol class="overview-selected-publications">
               {publications.map(({ data: publication }) => (
                 <li data-overview-selected-publication>
-                  <a
-                    class="link-underlined"
-                    href={`/publications/${publication.slug}/`}
-                  >
+                  <a href={`/publications/${publication.slug}/`}>
                     {publication.title}
                   </a>
                   <p class="type-metadata">

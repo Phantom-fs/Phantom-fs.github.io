@@ -20,7 +20,6 @@
       translate var(--motion-standard) var(--motion-ease);
   }
 
-  .overview-selected-publications a:is(:hover, :focus-visible),
   .editorial-picks__title:is(:hover, :focus-visible) {
     text-decoration-color: currentColor;
   }
@@ -65,7 +64,6 @@
 
 @keyframes chapter-change {
   from {
-    opacity: 0.65;
     transform: translateY(0.2rem);
   }
 }
