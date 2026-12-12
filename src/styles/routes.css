@@ -1177,6 +1177,17 @@
   margin-block-start: var(--space-3);
 }
 
+.project-case-study__results {
+  display: grid;
+  margin: var(--space-2) 0;
+  gap: var(--space-6);
+}
+
+.project-case-study__results dd {
+  margin: 0;
+}
+
+.project-case-study__results,
 .research-domain__details {
   padding: clamp(var(--space-4), 2vw, var(--space-6));
   background: color-mix(
@@ -1187,10 +1198,12 @@
   border-radius: var(--radius-md);
 }
 
+.project-case-study__results dt,
 .research-domain__details h3 {
-  color: var(--color-accent);
+  color: var(--color-annotation);
 }
 
+.project-case-study__results ul,
 .research-domain :is(ul, ol) {
   display: grid;
   gap: var(--space-2);
@@ -1199,6 +1212,7 @@
 }
 
 .research-domain li::marker,
+.project-case-study__results li::marker,
 .project-case-study__fields li::marker {
   color: var(--color-accent);
 }
@@ -1252,6 +1266,7 @@
     width: auto;
   }
 
+  .project-case-study__results,
   .research-domain__details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1842,7 +1857,7 @@
 }
 
 .project-case-study__fields dt {
-  color: var(--color-accent);
+  color: var(--color-annotation);
   font-size: 0.875rem;
   font-weight: 650;
 }
