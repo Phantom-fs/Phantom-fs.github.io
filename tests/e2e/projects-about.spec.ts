@@ -238,13 +238,16 @@ test.describe('Projects and About routes', () => {
     await expect(
       service.getByRole('heading', { name: 'Reviewer', exact: true })
     ).toHaveCount(1);
-    await expect(service.locator('.reviewer-entries li')).toHaveText([
-      'ICASSP 2027',
-      'ICASSP 2026'
-    ]);
+    await expect(service.locator('.reviewer-editions')).toHaveText(
+      '(ICASSP) · 2026, 2027'
+    );
+    await expect(service.locator('h3 + p:has(.reviewer-editions)')).toHaveText(
+      'IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) · 2026, 2027'
+    );
     const position = page
       .locator('.experience-timeline__heading h3 + p')
       .first();
+    await expect(position).toHaveCSS('font-style', 'normal');
     for (const line of await page.locator('.about-list h3 + p').all()) {
       await expect(line).toHaveCSS('font-style', 'normal');
       for (const property of [

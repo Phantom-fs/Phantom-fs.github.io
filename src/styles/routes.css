@@ -136,7 +136,7 @@
 
 .overview-selected-publications a {
   color: var(--color-ink);
-  font: 550 1.125rem/1.35 var(--font-display);
+  font: 400 1.125rem/1.35 var(--font-display);
   text-decoration: none;
 }
 
@@ -1363,6 +1363,12 @@
   );
 }
 
+@media (width < 64rem) {
+  .publication-view {
+    justify-self: center;
+  }
+}
+
 .publication-view::before {
   content: '';
   position: absolute;
@@ -2085,25 +2091,12 @@
   );
 }
 
-.experience-timeline__heading h3 + p {
-  font-style: italic;
-}
-
-.reviewer-entries {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-1);
-}
-
-.reviewer-entries abbr {
-  text-decoration: none;
+.reviewer-editions {
+  white-space: nowrap;
 }
 
 .experience-timeline__heading h3 + p,
-.about-list h3 + p,
-.about-list .reviewer-entries {
+.about-list h3 + p {
   font-weight: 500;
   color: var(--color-ink);
 }

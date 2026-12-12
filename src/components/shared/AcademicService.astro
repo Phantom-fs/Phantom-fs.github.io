@@ -6,7 +6,17 @@ const { entries, showDescription = false } = Astro.props as {
   }[];
   showDescription?: boolean;
 };
-const reviews = entries.filter(({ data }) => data.role === 'Peer reviewer');
+const reviews = new Map<string, { abbreviation: string; years: string[] }>();
+for (const { data } of entries) {
+  if (data.role !== 'Peer reviewer') continue;
+  const match = /^Reviewer, (.+) (\d{4})$/.exec(data.title);
+  const conference = reviews.get(data.organization) ?? {
+    abbreviation: match?.[1] ?? '',
+    years: []
+  };
+  if (match) conference.years.push(match[2]);
+  reviews.set(data.organization, conference);
+}
 const teaching = entries.filter(({ data }) => data.role !== 'Peer reviewer');
 ---
 
@@ -22,18 +32,19 @@ const teaching = entries.filter(({ data }) => data.role !== 'Peer reviewer');
   ))
 }
 {
-  reviews.length > 0 && (
+  reviews.size > 0 && (
     <li>
       <h3>Reviewer</h3>
-      <ul class="reviewer-entries">
-        {reviews.map(({ data }) => (
-          <li>
-            <abbr title={data.organization}>
-              {data.title.replace(/^Reviewer, /, '')}
-            </abbr>
-          </li>
-        ))}
-      </ul>
+      {Array.from(reviews, ([name, { abbreviation, years }]) => (
+        <p>
+          {name}{' '}
+          {years.length > 0 && (
+            <span class="reviewer-editions">
+              ({abbreviation}) · {years.sort().join(', ')}
+            </span>
+          )}
+        </p>
+      ))}
     </li>
   )
 }

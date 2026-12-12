@@ -143,24 +143,22 @@ test.describe('Scholar overview reading mode', () => {
       'color',
       await reference.evaluate((el) => getComputedStyle(el).color)
     );
-    await expect(page.locator('.reviewer-entries li')).toHaveText([
-      'ICASSP 2027',
-      'ICASSP 2026'
-    ]);
+    await expect(page.locator('.reviewer-editions')).toHaveText(
+      '(ICASSP) · 2026, 2027'
+    );
+    await expect(page.locator('h3 + p:has(.reviewer-editions)')).toHaveText(
+      'IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) · 2026, 2027'
+    );
     await expect(publicationLink).toHaveCSS(
       'color',
       await reference.evaluate((el) => getComputedStyle(el).color)
     );
     const entryTitle = page.locator('.overview-summary-list h3').first();
-    for (const property of ['font-family', 'font-weight']) {
-      await expect(publicationLink).toHaveCSS(
-        property,
-        await entryTitle.evaluate(
-          (el, key) => getComputedStyle(el).getPropertyValue(key),
-          property
-        )
-      );
-    }
+    await expect(publicationLink).toHaveCSS('font-weight', '400');
+    await expect(publicationLink).toHaveCSS(
+      'font-family',
+      await entryTitle.evaluate((el) => getComputedStyle(el).fontFamily)
+    );
     const titleColor = await publicationLink.evaluate(
       (el) => getComputedStyle(el).color
     );

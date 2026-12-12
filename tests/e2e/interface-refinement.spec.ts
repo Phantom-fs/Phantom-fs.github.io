@@ -156,7 +156,6 @@ for (const theme of ['light', 'dark'] as const) {
     for (const selector of [
       '.home-hero__venue',
       '.home-hero__profile',
-
       '.site-footer__contact',
       '.editorial-picks__title',
       '.domain-relationship-index__links a'
@@ -175,6 +174,13 @@ for (const theme of ['light', 'dark'] as const) {
     const profileColor = await footer.evaluate(
       (el) => getComputedStyle(el).color
     );
+    expect(profileColor).toBe(
+      theme === 'light' ? 'rgb(40, 94, 99)' : 'rgb(155, 202, 200)'
+    );
+    const divider = await page
+      .locator('.site-footer__copyright')
+      .evaluate((el) => getComputedStyle(el, '::before').content);
+    expect(divider).toBe('none');
     await footer.hover();
     await expect(footer).not.toHaveCSS('color', profileColor);
     await expect(footer).toHaveCSS(

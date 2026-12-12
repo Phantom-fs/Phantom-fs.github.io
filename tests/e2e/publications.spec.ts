@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test.describe('Publications catalog and approved detail routes', () => {
-  for (const width of [390, 1360]) {
+  for (const width of [390, 768, 1360]) {
     test(`switches between selected and all publications at ${width}px`, async ({
       page
     }) => {
@@ -19,6 +19,13 @@ test.describe('Publications catalog and approved detail routes', () => {
       const visible = page.locator('[data-publication-record]:visible');
       await expect(selected).toHaveAttribute('aria-pressed', 'true');
       await expect(visible).toHaveCount(12);
+      if (width < 1024) {
+        const bounds = (await page.locator('.publication-view').boundingBox())!;
+        const viewport = await page.evaluate(
+          () => document.documentElement.clientWidth
+        );
+        expect(bounds.x + bounds.width / 2).toBeCloseTo(viewport / 2, 0);
+      }
       expect(
         await page
           .locator('[data-publication-record][hidden]')

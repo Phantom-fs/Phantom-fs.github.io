@@ -420,17 +420,17 @@
 
 .site-footer__links a {
   font-size: 0.875rem;
-  color: var(--color-annotation);
+  color: var(--color-accent);
   text-decoration-line: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-color: light-dark(
+    color-mix(in srgb, currentColor 45%, transparent),
+    currentColor
+  );
   text-underline-offset: 0.22em;
 }
 
 .site-footer__links a:is(:hover, :focus-visible, :active) {
-  color: light-dark(
-    var(--color-link-hover),
-    color-mix(in srgb, var(--color-annotation) 88%, black)
-  );
+  color: color-mix(in srgb, var(--color-accent) 82%, black);
   text-decoration-color: currentColor;
 }
 
@@ -448,16 +448,8 @@
 }
 
 .site-footer__copyright {
-  padding-block: var(--space-3);
-}
-
-.site-footer__copyright::before {
-  content: '';
-  display: block;
-  width: 3rem;
-  height: 1px;
-  background: var(--color-rule);
-  margin: 0 auto var(--space-4);
+  margin: 0;
+  padding-block: var(--space-4) var(--space-2);
 }
 
 .site-footer__return {
