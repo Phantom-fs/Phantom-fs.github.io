@@ -183,6 +183,10 @@ for (const theme of ['light', 'dark'] as const) {
     expect(divider).toBe('none');
     await footer.hover();
     await expect(footer).not.toHaveCSS('color', profileColor);
+    // Sample the final color, not an intermediate frame of the hover transition.
+    await expect
+      .poll(() => footer.evaluate((el) => el.getAnimations().length))
+      .toBe(0);
     await expect(footer).toHaveCSS(
       'text-decoration-color',
       await footer.evaluate((el) => getComputedStyle(el).color)
