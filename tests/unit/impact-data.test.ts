@@ -2,9 +2,27 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadValidatedContent } from '../../src/lib/content/query';
 import { loadBuildMetrics } from '../../src/lib/metrics/loader';
-import { buildImpactData } from '../../src/lib/ui/impact-data';
+import { buildImpactData, scholarMetrics } from '../../src/lib/ui/impact-data';
 
 describe('impact explorer data', () => {
+  it('uses matching labels and Scholar values for the cards and dialogs', () => {
+    const { author } = loadBuildMetrics();
+    expect(scholarMetrics(author)).toEqual([
+      {
+        key: 'publications',
+        label: 'Publications',
+        value: author.publicationCount.value
+      },
+      {
+        key: 'citations',
+        label: 'Total citations',
+        value: author.totalCitations.value
+      },
+      { key: 'h-index', label: 'h-index', value: author.hIndex.value },
+      { key: 'i10-index', label: 'i10-index', value: author.i10Index.value }
+    ]);
+  });
+
   it('reconciles all chart views with the saved Scholar author metrics', async () => {
     const content = await loadValidatedContent(resolve('src/content'));
     const snapshot = loadBuildMetrics();

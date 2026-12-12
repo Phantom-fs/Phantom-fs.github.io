@@ -1,24 +1,12 @@
 ---
+import { scholarMetrics } from '../../lib/ui/impact-data';
 import type { NormalizedMetrics } from '../../lib/metrics/contract';
 
 const { metrics, interactive = false } = Astro.props as {
   metrics: NormalizedMetrics['author'];
   interactive?: boolean;
 };
-const entries = [
-  {
-    key: 'publications',
-    label: 'Publications',
-    value: metrics.publicationCount.value
-  },
-  {
-    key: 'citations',
-    label: 'Total citations',
-    value: metrics.totalCitations.value
-  },
-  { key: 'h-index', label: 'h-index', value: metrics.hIndex.value },
-  { key: 'i10-index', label: 'i10-index', value: metrics.i10Index.value }
-];
+const entries = scholarMetrics(metrics);
 ---
 
 <dl class="impact-metrics__list">

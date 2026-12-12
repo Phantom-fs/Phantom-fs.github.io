@@ -47,53 +47,59 @@
 }
 
 .impact-dialog {
-  width: min(48rem, calc(100% - 2rem));
+  --chart-padding: clamp(1.125rem, 4vw, 2rem);
+  width: min(39rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
   margin: auto;
   padding: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--color-rule);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
   color: var(--color-ink);
-}
-
-/* Open the dialog as one surface so chart values stay steady. */
-@media (prefers-reduced-motion: no-preference) {
-  .impact-dialog[open] {
-    animation: impact-dialog-enter var(--motion-fast) ease-out;
-  }
-
-  @keyframes impact-dialog-enter {
-    from {
-      opacity: 0;
-      transform: translateY(0.25rem);
-    }
-  }
+  box-shadow: 0 16px 64px rgb(0 0 0 / 14%);
 }
 
 .impact-dialog::backdrop {
-  background: rgb(0 0 0 / 45%);
+  background: rgb(18 25 32 / 36%);
+  backdrop-filter: blur(3px);
 }
 
 .impact-dialog__close {
   position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
+  right: var(--chart-padding);
+  top: var(--space-5);
 }
 
-[data-impact-panel] > h2 {
-  min-height: 2.75rem;
-  padding-inline-end: 3rem;
-  align-content: center;
+.impact-dialog__metric {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 5.25rem;
+  padding: var(--space-4) 5rem var(--space-4) var(--chart-padding);
+  background: color-mix(
+    in srgb,
+    var(--color-annotation) 7%,
+    var(--color-surface)
+  );
+  border-bottom: 1px solid var(--color-rule);
+  font-weight: 550;
+  font-size: 0.9375rem;
+}
+
+.impact-dialog__metric .citation-metric__value {
+  color: var(--color-annotation);
+  font: 500 clamp(2.5rem, 7vw, 3rem)/1 var(--font-display);
+  letter-spacing: -0.025em;
+  padding-top: 0.1em;
 }
 
 .impact-dialog__body,
 .impact-static-data {
   display: grid;
-  gap: var(--space-6);
-  padding: var(--space-6);
+  gap: var(--space-5);
+  padding: var(--chart-padding, var(--space-4));
 }
 
 .impact-static-data h3 {
@@ -101,23 +107,10 @@
   font-weight: 550;
 }
 
-[data-impact-panel] {
-  display: grid;
-  gap: var(--space-5);
-}
-
-[data-impact-panel][hidden] {
-  display: none;
-}
-
 .impact-bar-chart,
-.impact-line-chart {
+.impact-rank-chart {
   margin: 0;
-}
-
-.impact-bar-chart figcaption {
-  margin-bottom: var(--space-4);
-  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .impact-bars {
@@ -130,40 +123,87 @@
 
 .impact-bars__label {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-2);
   margin-bottom: var(--space-2);
   font-size: 0.875rem;
 }
 
-.impact-bars__label span {
-  overflow-wrap: anywhere;
+.impact-bars__label strong {
+  font-size: 1rem;
+  font-weight: 650;
+  text-align: right;
 }
 
 .impact-bars__track {
-  height: 0.5rem;
-  background: var(--color-rule);
+  height: 0.6875rem;
+  border-radius: 0.25rem;
+  background: color-mix(
+    in srgb,
+    var(--color-annotation) 12%,
+    var(--color-surface)
+  );
 }
 
 .impact-bars__track span {
   display: block;
   height: 100%;
   background: var(--color-annotation);
+  border-radius: inherit;
 }
 
-.impact-rank-chart {
-  margin: 0;
+/* Year, bar and count share a row. Longer threshold labels stay above the bar. */
+:is([data-impact-panel='citations'], [data-impact-panel='publications'])
+  .impact-bars
+  li {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 3.5ch;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.9375rem;
+}
+
+:is([data-impact-panel='citations'], [data-impact-panel='publications'])
+  .impact-bars__label {
+  display: contents;
+}
+
+.impact-bars__track {
+  grid-area: 1 / 2;
 }
 
 .impact-rank-chart figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   color: var(--color-muted);
-  margin-bottom: var(--space-8);
+  font: 500 0.875rem/1.5 var(--font-body);
+  margin-bottom: 2.5rem;
+}
+
+.impact-rank-chart__key {
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.impact-rank-chart__key::before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.5rem;
+  border-top: 1px dashed;
+  margin-right: var(--space-2);
 }
 
 .impact-rank-plot {
   position: relative;
-  height: 13rem;
+  isolation: isolate;
+  height: clamp(9rem, 26vh, 13rem);
   margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .impact-rank-bars {
@@ -182,16 +222,22 @@
   align-items: end;
   justify-content: center;
   min-width: 0;
-  border-bottom: 1px solid var(--color-rule);
 }
 
 .impact-rank-bars__bar {
   position: relative;
-  width: 100%;
-  background: var(--color-control-rule);
+  width: min(100%, 2rem);
 }
 
-.impact-rank-bars__bar--core {
+.impact-rank-bars__bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-control-rule);
+  border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.impact-rank-bars__bar--core::before {
   background: var(--color-annotation);
 }
 
@@ -202,28 +248,73 @@
   transform: translateX(-50%);
   color: var(--color-muted);
   font-size: 0.75rem;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 
 .impact-rank-bars__value {
-  bottom: calc(100% + 0.25rem);
+  bottom: calc(100% + 0.2rem);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 600;
+  z-index: 2;
+  padding-inline: 1px;
 }
 
 .impact-rank-bars__rank {
-  top: calc(100% + 0.25rem);
+  top: calc(100% + 0.375rem);
 }
 
 .impact-rank-threshold {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   z-index: 1;
-  border-top: 1px dashed var(--color-ink);
+  border-top: 1px dashed var(--color-accent);
+  filter: drop-shadow(0 1px var(--color-surface));
   pointer-events: none;
 }
 
-@media (max-width: 29rem) {
-  .impact-dialog__body {
-    padding: var(--space-4);
+/* Only the marks grow. Counts, ranks and the threshold stay fixed. */
+@media (prefers-reduced-motion: no-preference) {
+  .impact-dialog[open] {
+    animation: impact-dialog-enter var(--motion-standard) var(--motion-ease);
+  }
+
+  .impact-dialog[open] .impact-bars__track span {
+    transform-origin: left;
+    animation: impact-row 420ms var(--motion-ease);
+  }
+
+  .impact-dialog[open] .impact-rank-bars__bar::before {
+    transform-origin: bottom;
+    animation: impact-column 420ms var(--motion-ease);
+  }
+
+  @keyframes impact-dialog-enter {
+    from {
+      transform: translateY(0.4rem) scale(0.99);
+    }
+  }
+
+  @keyframes impact-row {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes impact-column {
+    from {
+      transform: scaleY(0);
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .impact-bars__track span,
+  .impact-rank-bars__bar::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .impact-rank-bars__bar--core::before {
+    background: Highlight;
   }
 }

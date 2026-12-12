@@ -28,7 +28,7 @@ describe('Scholar overview source contract', () => {
       source('components', 'shared', 'ScholarMetrics.astro'),
       'utf8'
     );
-    expect(metrics).toContain('metrics.i10Index.value');
+    expect(metrics).toContain('scholarMetrics(metrics)');
     expect(overview).toContain("requiredSiteContent('about-introduction')");
     expect(overview).toContain('Academic overview');
     expect(overview).toContain('.filter(({ data }) => data.detailPage)');

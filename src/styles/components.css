@@ -410,7 +410,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0 clamp(var(--space-4), 2.2vw, var(--space-8));
-  margin: var(--space-2) auto var(--space-4);
+  margin: var(--space-2) auto 0;
 }
 
 @media (max-width: 40rem) {
@@ -430,21 +430,28 @@
 }
 
 .site-footer__end {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0 var(--space-4);
-  min-height: 3.75rem;
-  padding-inline-end: 4.5rem;
-  padding-block-start: var(--space-2);
-  border-block-start: 1px solid var(--color-rule);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
   font-size: 0.8125rem;
   color: var(--color-muted);
 }
 
 .site-footer__copyright {
-  padding-block: var(--space-1);
+  padding-block: var(--space-3);
+}
+
+.site-footer__copyright::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background: var(--color-rule);
+  margin: 0 auto var(--space-4);
+}
+
+.site-footer__return {
+  text-decoration-color: currentColor;
 }
 
 .icon-control {
@@ -874,9 +881,9 @@
 
 .publication-identity__venue {
   flex-basis: 100%;
-  font: italic 500 1.0625rem/1.35 var(--font-display);
+  font: italic 450 1rem/1.4 var(--font-display);
   letter-spacing: normal;
-  color: var(--color-ink);
+  color: color-mix(in srgb, var(--color-ink) 65%, var(--color-muted));
 }
 
 .publication-record .metadata-list {
@@ -1135,6 +1142,8 @@
 }
 
 :is(.publication-record, .project-case-study) .artifact-links {
+  --resource-color: var(--color-accent);
+  --resource-hover-text: var(--color-surface);
   gap: var(--space-2);
 }
 
@@ -1144,9 +1153,9 @@
   justify-content: center;
   min-height: 2rem;
   padding: 0.1875rem 0.625rem;
-  border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--resource-color) 28%, transparent);
   border-radius: var(--radius-sm);
-  color: var(--color-accent);
+  color: var(--resource-color);
   font-size: 0.8125rem;
   font-weight: 550;
   line-height: 1.4;
@@ -1154,6 +1163,11 @@
   transition:
     background-color var(--motion-fast) ease,
     color var(--motion-fast) ease;
+}
+
+.project-case-study .artifact-links {
+  --resource-color: var(--color-signal);
+  --resource-hover-text: var(--color-on-signal);
 }
 
 .project-case-study .artifact-links a {
@@ -1165,15 +1179,31 @@
 :is(.publication-record, .project-case-study)
   .artifact-links
   a[data-artifact='paper'] {
-  background: color-mix(in srgb, var(--color-accent) 11%, var(--color-surface));
+  background: color-mix(
+    in srgb,
+    var(--resource-color) 11%,
+    var(--color-surface)
+  );
   font-weight: 650;
+}
+
+.project-case-study .artifact-links a[data-artifact='paper'] {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+  color: var(--color-on-signal);
+}
+
+.project-case-study
+  .artifact-links
+  a[data-artifact='paper']:is(:hover, :focus-visible) {
+  background: var(--color-link-hover);
 }
 
 :is(.publication-record, .project-case-study)
   .artifact-links
   a:is(:hover, :focus-visible) {
-  background: var(--color-accent);
-  color: var(--color-surface);
+  background: var(--resource-color);
+  color: var(--resource-hover-text);
 }
 
 @media (max-width: 22.49rem) {
@@ -1253,7 +1283,7 @@
   }
 
   .publication-identity__venue {
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
 
   .publication-record .metadata-list {

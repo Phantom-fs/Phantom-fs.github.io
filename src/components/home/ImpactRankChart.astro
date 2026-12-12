@@ -13,7 +13,8 @@ const maximum = Math.max(1, hIndex, ...shown.map((paper) => paper.citations));
   aria-label={`h-index ${hIndex}: papers ordered by citation count`}
 >
   <figcaption class="type-label">
-    Top {shown.length} papers · citations · h = {hIndex}
+    <span>Top {shown.length} papers</span>
+    <span class="impact-rank-chart__key">h = {hIndex}</span>
   </figcaption>
   <div class="impact-rank-plot">
     <div

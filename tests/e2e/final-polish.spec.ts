@@ -70,8 +70,10 @@ for (const width of [390, 1440])
     await expect(footer.locator('.site-footer__contact svg')).toHaveCount(0);
     const copyright = footer.locator('.site-footer__copyright');
     const frame = footer.locator('.site-footer__grid');
-    expect((await copyright.boundingBox())!.x).toBeCloseTo(
-      (await frame.boundingBox())!.x,
+    const credit = (await copyright.boundingBox())!;
+    const boundsFooter = (await frame.boundingBox())!;
+    expect(credit.x + credit.width / 2).toBeCloseTo(
+      boundsFooter.x + boundsFooter.width / 2,
       0
     );
     const opportunity = await page

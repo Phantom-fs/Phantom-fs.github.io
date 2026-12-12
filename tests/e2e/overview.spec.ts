@@ -129,6 +129,21 @@ test.describe('Scholar overview reading mode', () => {
     });
     const publicationLink = publicationGroup.getByRole('link').first();
     await expect(publicationLink).toHaveCSS('text-decoration-line', 'none');
+    const reference = page.locator('.overview-summary-list p').first();
+    for (const property of [
+      'font-family',
+      'font-size',
+      'font-weight',
+      'color'
+    ]) {
+      await expect(publicationLink).toHaveCSS(
+        property,
+        await reference.evaluate(
+          (el, key) => getComputedStyle(el).getPropertyValue(key),
+          property
+        )
+      );
+    }
     const titleColor = await publicationLink.evaluate(
       (el) => getComputedStyle(el).color
     );

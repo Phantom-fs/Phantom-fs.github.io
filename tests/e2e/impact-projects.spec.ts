@@ -17,7 +17,7 @@ for (const width of [320, 390, 1440]) {
     await page.goto('/');
     const views = [
       ['citations', 'Citations by publication year'],
-      ['h-index', 'h-index citation profile'],
+      ['h-index', 'Citations by paper rank'],
       ['i10-index', 'Papers by citation threshold'],
       ['publications', 'Number of publications by year']
     ];
@@ -32,6 +32,15 @@ for (const width of [320, 390, 1440]) {
       await expect(dialog.locator('[data-impact-panel]:visible')).toHaveCount(
         1
       );
+      const cardValue = await trigger
+        .locator('..')
+        .locator('.citation-metric__value')
+        .innerText();
+      await expect(
+        dialog.locator(
+          '[data-impact-panel]:visible .impact-dialog__metric .citation-metric__value'
+        )
+      ).toHaveText(cardValue);
       expect(
         await dialog.evaluate(
           (element) => element.scrollWidth <= element.clientWidth
@@ -42,14 +51,7 @@ for (const width of [320, 390, 1440]) {
         const counts = await dialog
           .locator('[data-impact-panel="citations"] .impact-bars__label strong')
           .allTextContents();
-        const total = Number(
-          (
-            await trigger
-              .locator('..')
-              .locator('.citation-metric__value')
-              .innerText()
-          ).replace(/,/g, '')
-        );
+        const total = Number(cardValue.replace(/,/g, ''));
         expect(counts).toHaveLength(3);
         expect(counts.reduce((sum, count) => sum + Number(count), 0)).toBe(
           total

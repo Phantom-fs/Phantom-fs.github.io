@@ -511,14 +511,15 @@ test.describe('Home and Research routes', () => {
     await expect(impact.locator('.impact-metrics__list')).not.toContainText(
       /build-time|updated|stale|openalex/i
     );
-    await expect(impact.getByText('Total citations')).toBeVisible();
-    await expect(
-      impact.locator('dt').getByText('h-index', { exact: true })
-    ).toBeVisible();
-    await expect(impact.getByText('i10-index')).toBeVisible();
-    await expect(
-      impact.locator('dt').getByText('Publications', { exact: true })
-    ).toBeVisible();
+    const labels = impact.locator('.impact-metrics__list dt');
+    for (const label of [
+      'Total citations',
+      'h-index',
+      'i10-index',
+      'Publications'
+    ]) {
+      await expect(labels.getByText(label, { exact: true })).toBeVisible();
+    }
     await page.goto('/research/');
     await expect(
       page.getByText(

@@ -56,6 +56,17 @@ test.describe('global academic atlas shell', () => {
     await expect(rule).toHaveCount(1);
     await expect(rule).toBeHidden();
     await page.emulateMedia({ reducedMotion: 'no-preference' });
+    // The URL changes before the Research tabs finish setting the page height.
+    await expect(
+      page.locator(
+        '[data-chapter-enhanced="true"] [data-chapter-panel]:visible'
+      )
+    ).toHaveCount(1);
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-astro-transition',
+      /.+/
+    );
+    await page.evaluate(() => document.fonts.ready);
     await scrollToFraction(0.75);
     await expect.poll(fraction).toBeCloseTo(0.75, 2);
     await page.goBack();

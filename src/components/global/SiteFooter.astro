@@ -36,7 +36,6 @@ const isOverview = currentPath === '/overview/' || currentPath === '/overview';
       </div>
     </nav>
     <div class="site-footer__end">
-      <p class="site-footer__copyright">{footer.body}</p>
       {
         isOverview && (
           <a
@@ -49,6 +48,7 @@ const isOverview = currentPath === '/overview/' || currentPath === '/overview';
           </a>
         )
       }
+      <p class="site-footer__copyright">{footer.body}</p>
     </div>
   </div>
 </footer>

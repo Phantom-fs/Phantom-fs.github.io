@@ -132,10 +132,7 @@
 
 .overview-selected-publications a {
   color: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  line-height: 1.32;
-  font-weight: 500;
+  font: inherit;
   text-decoration: none;
 }
 
@@ -279,7 +276,7 @@
 
   .overview-subjects a {
     padding-block: var(--space-1);
-    color: var(--color-muted);
+    color: var(--color-accent);
     text-decoration: none;
   }
 
@@ -412,28 +409,20 @@
   justify-content: center;
   min-height: 2.125rem;
   padding-inline: 0.6875rem;
-  border: 1px solid color-mix(in srgb, var(--color-annotation) 22%, transparent);
   border-radius: var(--radius-sm);
-  background: color-mix(
-    in srgb,
-    var(--color-annotation) 5%,
-    var(--color-surface)
-  );
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-annotation) 7%, transparent);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 550;
   text-decoration: none;
   transition:
-    background-color var(--motion-fast) ease,
-    border-color var(--motion-fast) ease;
+    color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease;
 }
 
 .home-hero__venue:is(:hover, :focus-visible) {
-  background: color-mix(
-    in srgb,
-    var(--color-annotation) 12%,
-    var(--color-surface)
-  );
-  border-color: var(--color-annotation);
+  color: var(--color-link-hover);
+  background: color-mix(in srgb, var(--color-annotation) 14%, transparent);
 }
 
 @media (pointer: coarse) {

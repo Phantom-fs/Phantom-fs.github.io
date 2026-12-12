@@ -1,5 +1,21 @@
 import type { NormalizedMetrics } from '../metrics/contract';
 
+export const scholarMetrics = (metrics: NormalizedMetrics['author']) =>
+  [
+    {
+      key: 'publications',
+      label: 'Publications',
+      value: metrics.publicationCount.value
+    },
+    {
+      key: 'citations',
+      label: 'Total citations',
+      value: metrics.totalCitations.value
+    },
+    { key: 'h-index', label: 'h-index', value: metrics.hIndex.value },
+    { key: 'i10-index', label: 'i10-index', value: metrics.i10Index.value }
+  ] as const;
+
 export interface ImpactPaper {
   id: string;
   title: string;
