@@ -200,7 +200,7 @@ test.describe('Home and Research routes', () => {
     ).toHaveAttribute('href', '/research/');
     await expect(
       page.getByRole('link', {
-        name: 'Discuss 2026–2027 opportunities'
+        name: 'Discuss 2027–2028 opportunities'
       })
     ).toHaveAttribute('href', /mailto:farhansheth\.jb@gmail\.com/);
     await expect(page.locator('main')).not.toContainText(
@@ -622,7 +622,7 @@ test.describe('Home and Research routes', () => {
     await expect(
       opportunity.getByRole('heading', {
         level: 2,
-        name: '2026–2027 research opportunities'
+        name: '2027–2028 research opportunities'
       })
     ).toBeVisible();
     await expect(opportunity).not.toContainText(

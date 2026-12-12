@@ -73,7 +73,7 @@ describe('Milestone 2 verified corpus', () => {
     expect(identity?.data.title).toBe('AI researcher');
     expect(siteText).not.toContain('Early-career AI researcher');
     expect(siteText).toContain('farhansheth.jb@gmail.com');
-    expect(siteText).toContain('2026–2027');
+    expect(siteText).toContain('2027–2028');
   });
 
   it('stores source-backed advisor links and separate education fields', async () => {

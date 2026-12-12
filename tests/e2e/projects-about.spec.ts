@@ -223,6 +223,9 @@ test.describe('Projects and About routes', () => {
       page.locator('[data-about-section="service"]')
     ).not.toContainText(/community volunteering/i);
     await expect(page.locator('[data-about-section="service"]')).toContainText(
+      'Reviewer, ICASSP 2027'
+    );
+    await expect(page.locator('[data-about-section="service"]')).toContainText(
       'Reviewer, ICASSP 2026'
     );
     await expect(
@@ -235,15 +238,15 @@ test.describe('Projects and About routes', () => {
     ).toHaveCount(1);
     const opportunity = page.locator('[data-about-section="opportunity"]');
     await expect(opportunity).toContainText(
-      'Seeking prospective advisors and funded PhD opportunities for 2026–2027.'
+      'Seeking prospective advisors and funded PhD opportunities for 2027–2028.'
     );
     await expect(
       opportunity.getByRole('link', {
-        name: 'Discuss 2026–2027 opportunities'
+        name: 'Discuss 2027–2028 opportunities'
       })
     ).toHaveAttribute(
       'href',
-      'mailto:farhansheth.jb@gmail.com?subject=2026%E2%80%932027%20research%20opportunity'
+      'mailto:farhansheth.jb@gmail.com?subject=2027%E2%80%932028%20research%20opportunity'
     );
     await expect(
       page.locator('[data-about-section="acknowledgements"]')

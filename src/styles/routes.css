@@ -1967,8 +1967,9 @@
 }
 
 .experience-timeline__heading h3 + p {
-  font-weight: 600;
-  color: var(--color-accent);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-annotation);
 }
 
 .experience-timeline [data-advisor] {
