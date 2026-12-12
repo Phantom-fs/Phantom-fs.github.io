@@ -11,7 +11,7 @@ const palettes = {
     co: '202325',
     cmo: 'a4bad4',
     cmn: 'f3d4a4',
-    ct: 'e2e1dd'
+    ct: 'ededee'
   }
 };
 const palette = () =>

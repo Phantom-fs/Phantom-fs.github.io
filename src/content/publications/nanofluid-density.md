@@ -28,6 +28,7 @@ openAccess: false
 artifactAvailable: true
 homeFeatured: false
 detailPage: false
+catalogSelected: true
 displayOrder: 12
 figure:
   src: '/images/publications/nanofluid-density.webp'

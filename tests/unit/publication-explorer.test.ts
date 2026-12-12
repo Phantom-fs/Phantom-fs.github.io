@@ -12,7 +12,7 @@ const publications: ExplorerPublication[] = [
     authors: ['Farhan Sheth', 'Ari Example'],
     category: 'Healthcare & Clinical AI',
     citationCount: 4,
-    detailPage: true,
+    selected: true,
     hashtags: ['clinical-ai', 'vision-language-models'],
     id: 'uc-prun',
     rank: null,
@@ -26,7 +26,7 @@ const publications: ExplorerPublication[] = [
     authors: ['Farhan Sheth'],
     category: 'Speech, Audio & Synthetic Media',
     citationCount: null,
-    detailPage: true,
+    selected: true,
     hashtags: ['synthetic-speech', 'clinical-ai'],
     id: 'signal',
     rank: { system: 'CORE', value: 'A' },
@@ -40,7 +40,7 @@ const publications: ExplorerPublication[] = [
     authors: ['Priya Mathur'],
     category: 'Earth & Agricultural Intelligence',
     citationCount: 12,
-    detailPage: true,
+    selected: true,
     hashtags: ['soil-classification'],
     id: 'soil-classification',
     rank: null,
@@ -64,6 +64,7 @@ describe('publication explorer state', () => {
       q: 'clinical',
       rank: ['CORE:A'],
       sort: 'citations',
+      view: 'selected',
       year: [2026]
     });
     expect(serializeExplorerState(state).toString()).toBe(

@@ -1,4 +1,5 @@
 ---
+import AcademicService from '../shared/AcademicService.astro';
 const { education, honors, service } = Astro.props as {
   education: {
     body: string;
@@ -91,19 +92,7 @@ const formatYear = (date: string) => date.slice(0, 4);
       <h2 id="service-title">Teaching and academic service</h2>
     </div>
     <ul class="about-list">
-      {
-        service.map((entry) => (
-          <li>
-            <>
-              <h3>{entry.data.title}</h3>
-              <p>
-                {entry.data.role} · {entry.data.organization}
-              </p>
-              {entry.body && <p>{entry.body}</p>}
-            </>
-          </li>
-        ))
-      }
+      <AcademicService entries={service} showDescription />
     </ul>
   </div>
 </section>

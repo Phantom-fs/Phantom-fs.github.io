@@ -58,7 +58,7 @@ const authors = publication.authors.map(({ equalContribution, name }) =>
 const hasEqualContribution = publication.authors.some(
   ({ equalContribution }) => equalContribution
 );
-const categoryHref = `/publications/?category=${encodeURIComponent(publication.primaryCategory)}`;
+const categoryHref = `/publications/?category=${encodeURIComponent(publication.primaryCategory)}&view=all`;
 const bibtex = createBibTeX({
   arxivId: publication.arxivId,
   authors: publication.authors.map(({ name }) => name),

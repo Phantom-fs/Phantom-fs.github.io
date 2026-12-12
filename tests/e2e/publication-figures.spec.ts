@@ -5,7 +5,10 @@ test('mobile paper metadata spans the card below the figure and title', async ({
   page
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/publications/');
+  await page.goto('/publications/?view=all');
+  await expect(
+    page.getByRole('button', { name: 'All publications', exact: true })
+  ).toHaveAttribute('aria-pressed', 'true');
   for (const width of [320, 390, 640, 767, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const layouts = await page
@@ -61,7 +64,10 @@ test('mobile paper metadata spans the card below the figure and title', async ({
 test('every paper exposes its own complete figure, with keyboard close and focus restoration', async ({
   page
 }) => {
-  await page.goto('/publications/');
+  await page.goto('/publications/?view=all');
+  await expect(
+    page.getByRole('button', { name: 'All publications', exact: true })
+  ).toHaveAttribute('aria-pressed', 'true');
   const records = page.locator('[data-publication-record]');
   await expect(records).toHaveCount(18);
   const dialog = page.getByRole('dialog', { name: 'Publication figure' });

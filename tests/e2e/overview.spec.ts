@@ -143,15 +143,19 @@ test.describe('Scholar overview reading mode', () => {
       'color',
       await reference.evaluate((el) => getComputedStyle(el).color)
     );
-    for (const property of [
-      'font-family',
-      'font-size',
-      'font-weight',
-      'color'
-    ]) {
+    await expect(page.locator('.reviewer-entries li')).toHaveText([
+      'ICASSP 2027',
+      'ICASSP 2026'
+    ]);
+    await expect(publicationLink).toHaveCSS(
+      'color',
+      await reference.evaluate((el) => getComputedStyle(el).color)
+    );
+    const entryTitle = page.locator('.overview-summary-list h3').first();
+    for (const property of ['font-family', 'font-weight']) {
       await expect(publicationLink).toHaveCSS(
         property,
-        await reference.evaluate(
+        await entryTitle.evaluate(
           (el, key) => getComputedStyle(el).getPropertyValue(key),
           property
         )

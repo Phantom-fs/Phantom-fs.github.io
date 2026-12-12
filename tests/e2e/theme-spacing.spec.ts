@@ -139,7 +139,7 @@ test('Research tabs retain valid accessibility structure in both themes', async 
     await expect(page.locator('html')).not.toHaveAttribute(
       'data-theme-changing'
     );
-    const ink = theme === 'dark' ? 'rgb(226, 225, 221)' : 'rgb(43, 43, 43)';
+    const ink = theme === 'dark' ? 'rgb(237, 237, 238)' : 'rgb(43, 43, 43)';
     await expect(page.locator('body')).toHaveCSS('color', ink);
     await expect
       .poll(() =>

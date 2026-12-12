@@ -123,6 +123,7 @@ export const contentSchemas = {
       artifactAvailable: z.boolean(),
       homeFeatured: z.boolean(),
       detailPage: z.boolean(),
+      catalogSelected: z.boolean().optional(),
       displayOrder: z.number().int().nonnegative()
     })
     .omit({ order: true })

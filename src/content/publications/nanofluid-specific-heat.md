@@ -28,6 +28,7 @@ openAccess: true
 artifactAvailable: true
 homeFeatured: false
 detailPage: false
+catalogSelected: true
 displayOrder: 16
 figure:
   src: '/images/publications/nanofluid-specific-heat.webp'

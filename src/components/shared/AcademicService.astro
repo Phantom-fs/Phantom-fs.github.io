@@ -1,0 +1,39 @@
+---
+const { entries, showDescription = false } = Astro.props as {
+  entries: {
+    body: string;
+    data: { organization: string; role: string; title: string };
+  }[];
+  showDescription?: boolean;
+};
+const reviews = entries.filter(({ data }) => data.role === 'Peer reviewer');
+const teaching = entries.filter(({ data }) => data.role !== 'Peer reviewer');
+---
+
+{
+  teaching.map(({ data, body }) => (
+    <li>
+      <h3>{data.title}</h3>
+      <p>
+        {data.role} · {data.organization}
+      </p>
+      {showDescription && body && <p>{body}</p>}
+    </li>
+  ))
+}
+{
+  reviews.length > 0 && (
+    <li>
+      <h3>Reviewer</h3>
+      <ul class="reviewer-entries">
+        {reviews.map(({ data }) => (
+          <li>
+            <abbr title={data.organization}>
+              {data.title.replace(/^Reviewer, /, '')}
+            </abbr>
+          </li>
+        ))}
+      </ul>
+    </li>
+  )
+}

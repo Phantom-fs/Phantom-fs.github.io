@@ -483,7 +483,7 @@ test.describe('Home and Research routes', () => {
     await page.reload();
     await expect(map.locator('#mapmyvisitors')).toHaveAttribute(
       'src',
-      /cl=465263.*co=202325&cmo=a4bad4&cmn=f3d4a4&ct=e2e1dd/
+      /cl=465263.*co=202325&cmo=a4bad4&cmn=f3d4a4&ct=ededee/
     );
     await expect(map.locator('img')).toHaveCount(0);
     await expect(map.locator('[role="status"]')).toHaveCount(0);

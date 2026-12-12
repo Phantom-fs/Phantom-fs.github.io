@@ -31,48 +31,24 @@ const updateDetailReturnLinks = () => {
   }
 };
 
-const restoreDefaultGroups = (catalog, records, groups, noResults) => {
-  for (const record of records) {
-    const category = record.dataset.category;
-    const destination = catalog.querySelector(
-      `[data-publication-category="${CSS.escape(category ?? '')}"] [data-publication-category-records]`
-    );
-    destination?.append(record);
-  }
-  for (const group of groups) group.hidden = false;
-  noResults?.setAttribute('hidden', '');
-};
-
 const applyExplorerState = (event) => {
   const detail = event.detail;
   const catalog = catalogForCurrentRoute();
   if (!detail || !catalog) return;
-  const records = recordsFor(catalog);
-  const groups = groupsFor(catalog);
   const noResults = catalog.querySelector('[data-publication-no-results]');
-  restoreDefaultGroups(catalog, records, groups, noResults);
-  const byId = new Map(
-    records.map((record) => [record.dataset.publicationId, record])
-  );
-  for (const record of records) {
-    if (!detail.ids.includes(record.dataset.publicationId ?? ''))
-      record.setAttribute('hidden', '');
-  }
-  for (const id of detail.ids) {
-    const record = byId.get(id);
-    const category = record?.dataset.category;
-    const destination = catalog.querySelector(
-      `[data-publication-category="${CSS.escape(category ?? '')}"] [data-publication-category-records]`
-    );
-    if (record && destination) {
-      record.removeAttribute('hidden');
-      destination.append(record);
+  const position = new Map(detail.ids.map((id, index) => [id, index]));
+  const order = (record) =>
+    position.get(record.dataset.publicationId) ?? position.size;
+  for (const group of groupsFor(catalog)) {
+    const list = group.querySelector('[data-publication-category-records]');
+    const records = recordsFor(group).sort((a, b) => order(a) - order(b));
+    let count = 0;
+    for (const [index, record] of records.entries()) {
+      record.hidden = !position.has(record.dataset.publicationId);
+      if (!record.hidden) count++;
+      if (list.children[index] !== record)
+        list.insertBefore(record, list.children[index]);
     }
-  }
-  for (const group of groups) {
-    const count = group.querySelectorAll(
-      '[data-publication-record]:not([hidden])'
-    ).length;
     group.hidden = count === 0;
     const label = group.querySelector('[data-publication-group-count]');
     if (label) label.textContent = count + (count === 1 ? ' paper' : ' papers');

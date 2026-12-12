@@ -22,7 +22,7 @@ if (route === 'projects' ? domains.length === 0 : domains.length !== 6) {
 const researchDestination = (slug: string) =>
   route === 'home' ? `/research/#${slug}` : `#${slug}`;
 const publicationDestination = (category: string) =>
-  `/publications/?category=${encodeURIComponent(category)}`;
+  `/publications/?category=${encodeURIComponent(category)}&view=all`;
 const Heading = route === 'home' ? 'h3' : 'h2';
 ---
 

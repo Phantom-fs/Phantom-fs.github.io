@@ -420,11 +420,21 @@
 
 .site-footer__links a {
   font-size: 0.875rem;
-  color: var(--color-ink);
+  color: var(--color-annotation);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.22em;
 }
 
-.site-footer
-  :is(.site-footer__contact, .site-footer__links a):is(:hover, :focus-visible) {
+.site-footer__links a:is(:hover, :focus-visible, :active) {
+  color: light-dark(
+    var(--color-link-hover),
+    color-mix(in srgb, var(--color-annotation) 88%, black)
+  );
+  text-decoration-color: currentColor;
+}
+
+.site-footer__contact:is(:hover, :focus-visible) {
   color: var(--color-link-hover);
   text-decoration-color: currentColor;
 }

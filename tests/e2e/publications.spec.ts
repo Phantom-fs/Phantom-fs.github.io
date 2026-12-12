@@ -2,6 +2,62 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test.describe('Publications catalog and approved detail routes', () => {
+  for (const width of [390, 1360]) {
+    test(`switches between selected and all publications at ${width}px`, async ({
+      page
+    }) => {
+      await page.setViewportSize({ width, height: 860 });
+      await page.goto('/publications/');
+      const selected = page.getByRole('button', {
+        name: 'Selected publications',
+        exact: true
+      });
+      const all = page.getByRole('button', {
+        name: 'All publications',
+        exact: true
+      });
+      const visible = page.locator('[data-publication-record]:visible');
+      await expect(selected).toHaveAttribute('aria-pressed', 'true');
+      await expect(visible).toHaveCount(12);
+      expect(
+        await page
+          .locator('[data-publication-record][hidden]')
+          .evaluateAll((es) =>
+            es.map((e) => e.getAttribute('data-publication-id')).sort()
+          )
+      ).toEqual([
+        'chest-xray-encryption',
+        'data-efficient-neuroimaging',
+        'geological-rock-classification',
+        'mango-leaf-disease',
+        'phishing-discrete-models',
+        'phishing-llm'
+      ]);
+      await expect(page.locator('[data-publication-group-count]')).toHaveText([
+        '2 papers',
+        '1 paper',
+        '1 paper',
+        '3 papers',
+        '2 papers',
+        '3 papers'
+      ]);
+      await all.click();
+      await expect(visible).toHaveCount(18);
+      await expect(page).toHaveURL(/view=all/);
+      await page.reload();
+      await expect(all).toHaveAttribute('aria-pressed', 'true');
+      const search = page.getByRole('searchbox');
+      await search.fill('Discover Computing');
+      await expect(visible).toHaveCount(1);
+      await selected.click();
+      await expect(visible).toHaveCount(0);
+      await expect(page.locator('[data-publication-no-results]')).toBeVisible();
+      await all.click();
+      await expect(search).toHaveValue('Discover Computing');
+      await expect(visible).toHaveCount(1);
+    });
+  }
+
   test('shares the research order across routes and sorts clinical records by date', async ({
     page,
     browser
@@ -29,7 +85,7 @@ test.describe('Publications catalog and approved detail routes', () => {
     });
     try {
       for (const catalog of [await staticContext.newPage(), page]) {
-        await catalog.goto('/publications/');
+        await catalog.goto('/publications/?view=all');
         await expect(
           catalog.locator('[data-publication-category] h2')
         ).toHaveText(categories);
@@ -227,7 +283,10 @@ test.describe('Publications catalog and approved detail routes', () => {
     page
   }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/publications/');
+    await page.goto('/publications/?view=all');
+    await expect(page.locator('[data-publication-record]:visible')).toHaveCount(
+      18
+    );
     await page.evaluate(() => document.fonts.ready);
 
     const firstRecord = page.locator('[data-publication-id="herald"]');
@@ -321,7 +380,10 @@ test.describe('Publications catalog and approved detail routes', () => {
   test('places Scholar citation evidence alongside bibliography metadata', async ({
     page
   }) => {
-    await page.goto('/publications/');
+    await page.goto('/publications/?view=all');
+    await expect(page.locator('[data-publication-record]:visible')).toHaveCount(
+      18
+    );
 
     const metadata = page.locator('[data-publication-metadata]');
     await expect(metadata).toHaveCount(18);
@@ -380,7 +442,7 @@ test.describe('Publications catalog and approved detail routes', () => {
   test('shows exactly the three 2024 publications selected by the year filter', async ({
     page
   }) => {
-    await page.goto('/publications/?year=2024');
+    await page.goto('/publications/?year=2024&view=all');
 
     await expect(page.locator('[data-publication-visible-count]')).toHaveText(
       'Total publications: 3'
@@ -398,7 +460,7 @@ test.describe('Publications catalog and approved detail routes', () => {
   test('does not paint records excluded by the 2024 year filter', async ({
     page
   }) => {
-    await page.goto('/publications/?year=2024');
+    await page.goto('/publications/?year=2024&view=all');
 
     const hiddenRecords = page.locator('[data-publication-record][hidden]');
     await expect(hiddenRecords).toHaveCount(15);
@@ -469,7 +531,7 @@ test.describe('Publications catalog and approved detail routes', () => {
       page.locator(
         '[data-publication-category]:not([hidden]) [data-publication-record]:not([hidden])'
       )
-    ).toHaveCount(3);
+    ).toHaveCount(2);
     await expect(page.locator('[data-active-filter-summary]')).toHaveText(
       'Healthcare & Clinical AI · 2026'
     );
@@ -544,7 +606,7 @@ test.describe('Publications catalog and approved detail routes', () => {
       page.locator(
         '[data-publication-category]:not([hidden]) [data-publication-record]:not([hidden])'
       )
-    ).toHaveCount(4);
+    ).toHaveCount(2);
     await expect(page.getByText('Publication type')).toHaveCount(0);
   });
 
@@ -602,7 +664,7 @@ test.describe('Publications catalog and approved detail routes', () => {
       page.locator(
         '[data-publication-category]:not([hidden]) [data-publication-record]:not([hidden])'
       )
-    ).toHaveCount(4);
+    ).toHaveCount(2);
   });
 
   test('applies an incoming domain category during ClientRouter navigation', async ({
@@ -734,7 +796,7 @@ test.describe('Publications catalog and approved detail routes', () => {
     };
     for (const sort of ['newest', 'oldest', 'title']) {
       await page.goto(
-        `/publications/?category=Healthcare%20%26%20Clinical%20AI&category=Privacy%2C%20Trust%20%26%20Safety&year=2025&year=2026&sort=${sort}`
+        `/publications/?category=Healthcare%20%26%20Clinical%20AI&category=Privacy%2C%20Trust%20%26%20Safety&year=2025&year=2026&view=all&sort=${sort}`
       );
       const expected = expectedBySort[sort as keyof typeof expectedBySort];
       const groups = page.locator('[data-publication-category]:not([hidden])');
@@ -788,7 +850,7 @@ test.describe('Publications catalog and approved detail routes', () => {
     }
 
     await page.goto(
-      '/publications/?category=Healthcare%20%26%20Clinical%20AI&category=Privacy%2C%20Trust%20%26%20Safety&year=2025&year=2026&sort=citations'
+      '/publications/?category=Healthcare%20%26%20Clinical%20AI&category=Privacy%2C%20Trust%20%26%20Safety&year=2025&year=2026&view=all&sort=citations'
     );
     await expect(page.getByLabel('Sort results')).toHaveValue('citations');
     await expect(page.locator('[data-publication-visible-count]')).toHaveText(
@@ -987,7 +1049,7 @@ test.describe('Publications catalog and approved detail routes', () => {
       '/publications/?category=Healthcare+%26+Clinical+AI'
     );
     await expect(page.locator('[data-publication-visible-count]')).toHaveText(
-      'Total publications: 4'
+      'Total publications: 2'
     );
   });
 });

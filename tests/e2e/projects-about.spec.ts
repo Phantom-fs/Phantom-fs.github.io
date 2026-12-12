@@ -234,20 +234,34 @@ test.describe('Projects and About routes', () => {
     await expect(
       page.locator('[data-about-section="service"]')
     ).not.toContainText(/community volunteering/i);
-    await expect(page.locator('[data-about-section="service"]')).toContainText(
-      'Reviewer, ICASSP 2027'
-    );
-    await expect(page.locator('[data-about-section="service"]')).toContainText(
-      'Reviewer, ICASSP 2026'
-    );
+    const service = page.locator('[data-about-section="service"]');
     await expect(
-      page
-        .locator('[data-about-section="service"] li')
-        .filter({
-          has: page.getByRole('heading', { name: 'Reviewer, ICASSP 2026' })
-        })
-        .locator('p')
+      service.getByRole('heading', { name: 'Reviewer', exact: true })
     ).toHaveCount(1);
+    await expect(service.locator('.reviewer-entries li')).toHaveText([
+      'ICASSP 2027',
+      'ICASSP 2026'
+    ]);
+    const position = page
+      .locator('.experience-timeline__heading h3 + p')
+      .first();
+    for (const line of await page.locator('.about-list h3 + p').all()) {
+      await expect(line).toHaveCSS('font-style', 'normal');
+      for (const property of [
+        'font-family',
+        'font-size',
+        'font-weight',
+        'color'
+      ]) {
+        await expect(line).toHaveCSS(
+          property,
+          await position.evaluate(
+            (el, key) => getComputedStyle(el).getPropertyValue(key),
+            property
+          )
+        );
+      }
+    }
     const opportunity = page.locator('[data-about-section="opportunity"]');
     await expect(opportunity).toContainText(
       'Seeking prospective advisors and funded PhD opportunities for 2027–2028.'

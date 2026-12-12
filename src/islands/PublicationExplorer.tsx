@@ -197,7 +197,12 @@ export default function PublicationExplorer({
     const selectHashtag = (event: Event) => {
       const hashtag = (event as CustomEvent<{ hashtag?: string }>).detail
         ?.hashtag;
-      if (hashtag) setState({ ...defaultExplorerState(), q: hashtag });
+      if (hashtag)
+        setState((current) => ({
+          ...defaultExplorerState(),
+          view: current.view,
+          q: hashtag
+        }));
     };
     window.addEventListener('publicationexplorerhashtag', selectHashtag);
     return () =>
@@ -218,149 +223,176 @@ export default function PublicationExplorer({
   };
 
   return (
-    <section aria-label="Publication explorer" class="publication-explorer">
-      <div class="publication-explorer__controls">
-        <div class="publication-explorer__search-sort">
-          <label for="publication-search">Search publications</label>
-          <input
-            id="publication-search"
-            name="q"
-            onInput={(event) =>
-              setState({ ...state, q: event.currentTarget.value })
-            }
-            placeholder="Title, author, or venue"
-            role="searchbox"
-            type="search"
-            value={state.q}
-          />
-          <label for="publication-sort">Sort results</label>
-          <select
-            id="publication-sort"
-            onInput={(event) =>
-              setState({
-                ...state,
-                sort: event.currentTarget.value as ExplorerSort
-              })
-            }
-            value={state.sort}
-          >
-            {sortOptions.map(({ label, value }) => (
-              <option value={value}>{label}</option>
-            ))}
-          </select>
-        </div>
-        <div class="publication-explorer__mobile-actions">
+    <>
+      <div
+        class="publication-view"
+        role="group"
+        aria-label="Publication list"
+        data-view={state.view}
+      >
+        {(['selected', 'all'] as const).map((view) => (
           <button
-            aria-expanded={filterDialogOpen ? 'true' : 'false'}
-            aria-describedby="publication-filter-scope"
-            class="control"
-            disabled={!browserStateRestored}
-            onClick={openFilters}
-            ref={triggerRef}
+            key={view}
             type="button"
+            aria-pressed={state.view === view}
+            aria-controls="publication-catalog"
+            disabled={!browserStateRestored}
+            onClick={() => setState({ ...state, view })}
           >
-            Filters <span data-filter-count>{activeFilterCount(state)}</span>
+            {view === 'selected' ? 'Selected publications' : 'All publications'}
           </button>
+        ))}
+      </div>
+      <section aria-label="Publication explorer" class="publication-explorer">
+        <div class="publication-explorer__controls">
+          <div class="publication-explorer__search-sort">
+            <label for="publication-search">Search publications</label>
+            <input
+              id="publication-search"
+              name="q"
+              onInput={(event) =>
+                setState({ ...state, q: event.currentTarget.value })
+              }
+              placeholder="Title, author, or venue"
+              role="searchbox"
+              type="search"
+              value={state.q}
+            />
+            <label for="publication-sort">Sort results</label>
+            <select
+              id="publication-sort"
+              onInput={(event) =>
+                setState({
+                  ...state,
+                  sort: event.currentTarget.value as ExplorerSort
+                })
+              }
+              value={state.sort}
+            >
+              {sortOptions.map(({ label, value }) => (
+                <option value={value}>{label}</option>
+              ))}
+            </select>
+          </div>
+          <div class="publication-explorer__mobile-actions">
+            <button
+              aria-expanded={filterDialogOpen ? 'true' : 'false'}
+              aria-describedby="publication-filter-scope"
+              class="control"
+              disabled={!browserStateRestored}
+              onClick={openFilters}
+              ref={triggerRef}
+              type="button"
+            >
+              Filters <span data-filter-count>{activeFilterCount(state)}</span>
+            </button>
+            {!isDefaultState(state) && (
+              <button
+                class="action action--utility"
+                onClick={() =>
+                  setState({ ...defaultExplorerState(), view: state.view })
+                }
+                type="button"
+              >
+                Clear filters
+              </button>
+            )}
+          </div>
+          <p
+            class="publication-explorer__filter-scope"
+            id="publication-filter-scope"
+          >
+            Research category · Year
+            {lists.ranks.length > 0 ? ' · Rank evidence' : ''}
+          </p>
+        </div>
+        <aside
+          aria-label="Publication filters"
+          class="publication-explorer__desktop-filters"
+        >
+          <FilterFields lists={lists} state={state} update={setState} />
           {!isDefaultState(state) && (
             <button
               class="action action--utility"
-              onClick={() => setState(defaultExplorerState())}
+              onClick={() =>
+                setState({ ...defaultExplorerState(), view: state.view })
+              }
               type="button"
             >
               Clear filters
             </button>
           )}
-        </div>
-        <p
-          class="publication-explorer__filter-scope"
-          id="publication-filter-scope"
+        </aside>
+        <dialog
+          aria-labelledby="publication-filter-title"
+          class="publication-filter-dialog"
+          onCancel={(event) => {
+            event.preventDefault();
+            closeFilters(false);
+          }}
+          onClick={(event) => {
+            if (event.currentTarget === event.target) closeFilters(false);
+          }}
+          ref={dialogRef}
         >
-          Research category · Year
-          {lists.ranks.length > 0 ? ' · Rank evidence' : ''}
-        </p>
-      </div>
-      <aside
-        aria-label="Publication filters"
-        class="publication-explorer__desktop-filters"
-      >
-        <FilterFields lists={lists} state={state} update={setState} />
-        {!isDefaultState(state) && (
-          <button
-            class="action action--utility"
-            onClick={() => setState(defaultExplorerState())}
-            type="button"
-          >
-            Clear filters
-          </button>
-        )}
-      </aside>
-      <dialog
-        aria-labelledby="publication-filter-title"
-        class="publication-filter-dialog"
-        onCancel={(event) => {
-          event.preventDefault();
-          closeFilters(false);
-        }}
-        onClick={(event) => {
-          if (event.currentTarget === event.target) closeFilters(false);
-        }}
-        ref={dialogRef}
-      >
-        <div class="publication-filter-dialog__content">
-          <div class="publication-filter-dialog__heading">
-            <h2 id="publication-filter-title">Filter publications</h2>
-            <button
-              class="control icon-control dismiss-control"
-              aria-label="Close filters"
-              onClick={() => closeFilters(false)}
-              type="button"
-            >
-              <svg
-                aria-hidden="true"
-                focusable="false"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
+          <div class="publication-filter-dialog__content">
+            <div class="publication-filter-dialog__heading">
+              <h2 id="publication-filter-title">Filter publications</h2>
+              <button
+                class="control icon-control dismiss-control"
+                aria-label="Close filters"
+                onClick={() => closeFilters(false)}
+                type="button"
               >
-                <path d="m6 6 12 12M18 6 6 18" />
-              </svg>
-            </button>
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+              </button>
+            </div>
+            <FilterFields lists={lists} state={draft} update={setDraft} />
+            <div class="publication-filter-dialog__actions">
+              <button
+                class="action action--secondary filter-reset"
+                onClick={() =>
+                  setDraft({ ...defaultExplorerState(), view: state.view })
+                }
+                type="button"
+              >
+                Clear
+              </button>
+              <button
+                class="action action--primary"
+                onClick={() => closeFilters(true)}
+                type="button"
+              >
+                Apply filters
+              </button>
+            </div>
           </div>
-          <FilterFields lists={lists} state={draft} update={setDraft} />
-          <div class="publication-filter-dialog__actions">
-            <button
-              class="action action--secondary filter-reset"
-              onClick={() => setDraft(defaultExplorerState())}
-              type="button"
-            >
-              Clear
-            </button>
-            <button
-              class="action action--primary"
-              onClick={() => closeFilters(true)}
-              type="button"
-            >
-              Apply filters
-            </button>
-          </div>
+        </dialog>
+        <div class="publication-explorer__state">
+          <p data-publication-visible-count>{countText}</p>
+          <p
+            aria-live="polite"
+            class="visually-hidden"
+            data-publication-result-count
+          >
+            {announcement}
+          </p>
+          <p>
+            <strong>Active filters:</strong>{' '}
+            <span data-active-filter-summary>{stateSummary(state)}</span>
+          </p>
         </div>
-      </dialog>
-      <div class="publication-explorer__state">
-        <p data-publication-visible-count>{countText}</p>
-        <p
-          aria-live="polite"
-          class="visually-hidden"
-          data-publication-result-count
-        >
-          {announcement}
-        </p>
-        <p>
-          <strong>Active filters:</strong>{' '}
-          <span data-active-filter-summary>{stateSummary(state)}</span>
-        </p>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

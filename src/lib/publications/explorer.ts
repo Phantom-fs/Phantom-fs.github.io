@@ -8,6 +8,7 @@ export interface ExplorerState {
   q: string;
   rank: string[];
   sort: ExplorerSort;
+  view: 'selected' | 'all';
   year: number[];
 }
 
@@ -17,7 +18,7 @@ export interface ExplorerPublication {
   category: string;
   catalogDate?: string;
   citationCount: number | null;
-  detailPage: boolean;
+  selected: boolean;
   hashtags: string[];
   id: string;
   rank: { system: string; value: string } | null;
@@ -59,6 +60,7 @@ export const defaultExplorerState = (): ExplorerState => ({
   q: '',
   rank: [],
   sort: 'newest',
+  view: 'selected',
   year: []
 });
 
@@ -76,6 +78,7 @@ export const parseExplorerState = (params: URLSearchParams): ExplorerState => {
     sort: validSorts.has(sort as ExplorerSort)
       ? (sort as ExplorerSort)
       : 'newest',
+    view: params.get('view') === 'all' ? 'all' : 'selected',
     year: valueList(params, 'year').flatMap((value) => {
       const year = Number(value);
       return Number.isInteger(year) ? [year] : [];
@@ -92,6 +95,7 @@ export const serializeExplorerState = (
   for (const year of state.year) params.append('year', String(year));
   for (const rank of state.rank) params.append('rank', rank);
   if (state.sort !== 'newest') params.set('sort', state.sort);
+  if (state.view === 'all') params.set('view', 'all');
   return params;
 };
 
@@ -140,6 +144,7 @@ export const filterPublications = (
   const filtered = publications.filter((publication) => {
     const matchesQuery = !query || searchableText(publication).includes(query);
     return (
+      (state.view === 'all' || publication.selected) &&
       matchesQuery &&
       includesAll([publication.category], state.category) &&
       includesAll([String(publication.year)], state.year.map(String)) &&

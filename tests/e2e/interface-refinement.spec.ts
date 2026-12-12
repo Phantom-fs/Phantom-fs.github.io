@@ -156,7 +156,7 @@ for (const theme of ['light', 'dark'] as const) {
     for (const selector of [
       '.home-hero__venue',
       '.home-hero__profile',
-      '.site-footer__links a',
+
       '.site-footer__contact',
       '.editorial-picks__title',
       '.domain-relationship-index__links a'
@@ -170,6 +170,21 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(link).toHaveCSS('color', hoverColor);
       expect(hoverColor).not.toBe(resting);
     }
+    const footer = page.locator('.site-footer__links a').first();
+    await expect(footer).toHaveCSS('text-decoration-line', 'underline');
+    const profileColor = await footer.evaluate(
+      (el) => getComputedStyle(el).color
+    );
+    await footer.hover();
+    await expect(footer).not.toHaveCSS('color', profileColor);
+    await expect(footer).toHaveCSS(
+      'text-decoration-color',
+      await footer.evaluate((el) => getComputedStyle(el).color)
+    );
+    await expect(page.locator('.editorial-picks__title').first()).toHaveCSS(
+      'text-decoration-line',
+      'none'
+    );
     const profiles = page.locator('.home-hero__profiles');
     await expect(profiles.locator('a')).toHaveCount(5);
     await expect(profiles.getByText('DBLP', { exact: true })).toHaveCount(0);
