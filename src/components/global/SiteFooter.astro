@@ -2,7 +2,6 @@
 import { publicEmail, socialLinks } from '../../lib/ui/site';
 import { resolve } from 'node:path';
 import { loadValidatedContent } from '../../lib/content/query';
-import ExternalLinkIcon from '../shared/ExternalLinkIcon.astro';
 
 const footer = (await loadValidatedContent(resolve('src/content'))).site.find(
   ({ data }) => data.id === 'footer'
@@ -15,22 +14,22 @@ const isOverview = currentPath === '/overview/' || currentPath === '/overview';
 
 <footer class="site-footer">
   <div class="frame site-footer__grid">
-    <div class="site-footer__identity">
-      <p class="site-footer__name">{footer.data.title}</p>
+    <div>
+      <h2
+        class="type-heading-md"
+        id={isOverview ? 'overview-contact-title' : undefined}
+      >
+        Get in touch
+      </h2>
       <a
         class="site-footer__contact link-underlined"
         href={`mailto:${publicEmail}?subject=Research%20conversation`}
+        >{publicEmail}</a
       >
-        <span class="site-footer__contact-label">Get in touch</span>
-        <span class="site-footer__contact-email">{publicEmail}</span>
-      </a>
     </div>
-    <div class="site-footer__profiles">
-      <p class="type-label">Research profiles</p>
-      <nav
-        class="site-footer__links type-body-sm"
-        aria-label="Research profiles"
-      >
+    <nav aria-labelledby="footer-profiles">
+      <h2 class="type-heading-md" id="footer-profiles">Research profiles</h2>
+      <div class="site-footer__links">
         {
           socialLinks.map(({ href, label }) => (
             <a
@@ -40,27 +39,25 @@ const isOverview = currentPath === '/overview/' || currentPath === '/overview';
               target="_blank"
             >
               {label}
-              <ExternalLinkIcon />
             </a>
           ))
         }
-      </nav>
+      </div>
+    </nav>
+    <div class="site-footer__end">
+      <p class="site-footer__copyright">{footer.body}</p>
+      {
+        isOverview && (
+          <a
+            class="link-underlined site-footer__return"
+            data-overview-return
+            aria-label="Return to full site"
+            href="/"
+          >
+            Return to full site
+          </a>
+        )
+      }
     </div>
-  </div>
-  <div class="frame site-footer__end">
-    <p class="site-footer__copyright">{footer.body}</p>
-    {
-      isOverview && (
-        <a
-          class="action action--secondary site-footer__return"
-          data-overview-return
-          aria-label="Return to full site"
-          href="/"
-        >
-          Return to full site
-          <ExternalLinkIcon />
-        </a>
-      )
-    }
   </div>
 </footer>

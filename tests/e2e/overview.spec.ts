@@ -41,7 +41,7 @@ test.describe('Scholar overview reading mode', () => {
       'Education',
       'Honors',
       'Teaching and academic service',
-      'Contact'
+      'Get in touch'
     ]) {
       await expect(
         page.getByRole('heading', { level: 2, name: heading })
@@ -150,9 +150,13 @@ test.describe('Scholar overview reading mode', () => {
         )
     );
 
-    const contactAction = page.locator('[data-overview-contact-email]');
+    const contactAction = page.locator('.site-footer__contact');
     await expect(contactAction).toHaveCount(1);
-    await expect(contactAction.locator('svg')).toHaveCount(1);
+    await expect(contactAction).toHaveAttribute(
+      'href',
+      /^mailto:farhansheth\.jb@gmail\.com/
+    );
+    await expect(contactAction.locator('svg')).toHaveCount(0);
     expect(
       await contactAction.evaluate((element) =>
         Number.parseFloat(getComputedStyle(element).minHeight)
@@ -250,9 +254,12 @@ test.describe('Scholar overview reading mode', () => {
       const backToTop = page.locator('[data-back-to-top]');
 
       await expect(
-        footer.getByText('Farhan Sheth', { exact: true })
+        footer.getByText('© 2026 Farhan Sheth', { exact: true })
       ).toBeVisible();
-      await expect(contact).toContainText('Get in touch');
+      await expect(
+        footer.getByRole('heading', { name: 'Get in touch' })
+      ).toBeVisible();
+      await expect(contact).toHaveText('farhansheth.jb@gmail.com');
       await expect(contact.locator('svg')).toHaveCount(0);
       await expect(contact).toHaveCSS('min-height', '44px');
       await expect(
@@ -267,33 +274,29 @@ test.describe('Scholar overview reading mode', () => {
         `Back-to-top should be hidden at the top of ${route}`
       ).toBeHidden();
     }
-    /*
-    for (const route of [...normalRoutes, '/overview/']) {
-      await page.goto(route);
-      await page.evaluate(() => window.scrollTo(0, 0));
-      const footer = page.locator('.site-footer');
-      const contact = footer.locator('.site-footer__contact');
-      const backToTop = page.locator('[data-back-to-top]');
-
-      await expect(
-        footer.getByText('Farhan Sheth', { exact: true })
-      ).toBeVisible();
-      await expect(contact).toContainText('Get in touch');
-      await expect(contact.locator('svg')).toHaveCount(0);
-      await expect(contact).toHaveCSS('min-height', '44px');
-      await expect(
-        footer
-          .getByRole('navigation', { name: 'Research profiles' })
-          .locator('a')
-      ).toHaveCount(7);
-      await expect(backToTop).toHaveAttribute('href', '#page-top');
-      await expect(backToTop).toBeHidden();
-    }
-    */
-
     await page.goto('/about/');
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await expect(page.locator('[data-back-to-top]')).toBeVisible();
+  });
+
+  test('keeps the footer return link clear of Back to top on phones', async ({
+    page
+  }) => {
+    await page.goto('/overview/');
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 720 });
+      await page.evaluate(() =>
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: 'instant'
+        })
+      );
+      const backToTop = page.locator('[data-back-to-top]');
+      await expect(backToTop).toBeVisible();
+      const back = await backToTop.boundingBox();
+      const link = await page.locator('[data-overview-return]').boundingBox();
+      expect(link!.x + link!.width + 12).toBeLessThanOrEqual(back!.x);
+    }
   });
 
   test('keeps the static summary within the 320px and 200% zoom reflow boundary', async ({

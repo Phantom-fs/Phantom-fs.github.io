@@ -323,9 +323,11 @@ test('News scrolls by wheel and Overview keeps a concise reading sequence', asyn
   const venues = page.locator('[data-overview-news-item] strong');
   await expect(venues).toHaveCount(5);
   await expect(venues.first()).toHaveCSS('font-weight', '700');
-  await expect(
-    page.locator('.overview-contact__content > p').first()
-  ).toHaveText('Contact for research and collaboration.');
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(1);
+  await expect(page.locator('.site-footer__contact')).toHaveAttribute(
+    'href',
+    'mailto:farhansheth.jb@gmail.com?subject=Research%20conversation'
+  );
 });
 
 test('mobile filters align with sort and Back to top is a circular target', async ({

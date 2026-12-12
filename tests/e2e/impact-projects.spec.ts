@@ -207,10 +207,8 @@ test('mobile close controls, filter scope and footer expose the intended control
   await expect(page.locator('.site-footer')).toContainText(
     '© 2026 Farhan Sheth'
   );
-  const footerLinks = page.locator('.site-footer a');
-  expect(await footerLinks.locator('svg[aria-hidden="true"]').count()).toBe(
-    (await footerLinks.count()) - 1
-  );
+  await expect(page.locator('.site-footer a svg')).toHaveCount(0);
+  await expect(page.locator('.site-footer__links a')).toHaveCount(7);
   await expect(
     page.getByRole('navigation', { name: 'Footer navigation' })
   ).toHaveCount(0);
