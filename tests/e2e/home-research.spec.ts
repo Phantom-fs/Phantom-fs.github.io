@@ -48,6 +48,10 @@ test.describe('Home and Research routes', () => {
             imageTop: image.top,
             imageBottom: image.bottom,
             headingBottom: heading.bottom,
+            headingHeight: heading.height,
+            lineHeight: parseFloat(
+              getComputedStyle(element.querySelector('h1')!).lineHeight
+            ),
             summaryTop: summary.top,
             actionsTop: actions.top,
             summaryWidth: summary.width
@@ -56,6 +60,9 @@ test.describe('Home and Research routes', () => {
       expect(geometry.float).toBe('right');
       expect(geometry.width).toBeGreaterThanOrEqual(width === 320 ? 132 : 150);
       expect(geometry.width).toBeLessThanOrEqual(geometry.summaryWidth * 0.48);
+      expect(geometry.headingHeight).toBeLessThanOrEqual(
+        geometry.lineHeight + 1
+      );
       expect(geometry.imageTop).toBeGreaterThan(geometry.headingBottom);
       expect(Math.abs(geometry.imageTop - geometry.summaryTop)).toBeLessThan(4);
       expect(geometry.actionsTop).toBeGreaterThanOrEqual(geometry.imageBottom);
