@@ -17,6 +17,35 @@
   color: var(--color-link-hover);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .impact-metric {
+    transition: background-color var(--motion-fast) ease;
+  }
+
+  .impact-metric dt,
+  .impact-metric .citation-metric__value {
+    transition: color var(--motion-fast) ease;
+  }
+
+  .impact-metric rect {
+    transform-origin: bottom;
+    transform-box: fill-box;
+    transition: scale var(--motion-standard) var(--motion-ease);
+  }
+
+  .impact-metric:is(:hover, :focus-within) rect:first-child {
+    scale: 1 1.7;
+  }
+
+  .impact-metric:is(:hover, :focus-within) rect:nth-child(2) {
+    scale: 1 0.6;
+  }
+
+  .impact-metric:is(:hover, :focus-within) rect:last-child {
+    scale: 1 1.4;
+  }
+}
+
 .impact-dialog {
   width: min(48rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);

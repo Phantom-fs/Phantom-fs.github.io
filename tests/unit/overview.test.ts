@@ -23,7 +23,12 @@ describe('Scholar overview source contract', () => {
       readFile(source('components', 'global', 'SiteFooter.astro'), 'utf8')
     ]);
 
-    expect(overview).toContain('i10Index');
+    expect(overview).toContain('<ScholarMetrics metrics={metrics.author} />');
+    const metrics = await readFile(
+      source('components', 'shared', 'ScholarMetrics.astro'),
+      'utf8'
+    );
+    expect(metrics).toContain('metrics.i10Index.value');
     expect(overview).toContain("requiredSiteContent('about-introduction')");
     expect(overview).toContain('Academic overview');
     expect(overview).toContain('.filter(({ data }) => data.detailPage)');

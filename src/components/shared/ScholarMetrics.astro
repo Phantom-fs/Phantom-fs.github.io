@@ -1,0 +1,61 @@
+---
+import type { NormalizedMetrics } from '../../lib/metrics/contract';
+
+const { metrics, interactive = false } = Astro.props as {
+  metrics: NormalizedMetrics['author'];
+  interactive?: boolean;
+};
+const entries = [
+  {
+    key: 'publications',
+    label: 'Publications',
+    value: metrics.publicationCount.value
+  },
+  {
+    key: 'citations',
+    label: 'Total citations',
+    value: metrics.totalCitations.value
+  },
+  { key: 'h-index', label: 'h-index', value: metrics.hIndex.value },
+  { key: 'i10-index', label: 'i10-index', value: metrics.i10Index.value }
+];
+---
+
+<dl class="impact-metrics__list">
+  {
+    entries.map(({ key, label, value }) => (
+      <div
+        class:list={['citation-metric', { 'impact-metric': interactive }]}
+        data-citation-metric
+      >
+        <dt>
+          {label}
+          {interactive && (
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+            >
+              <rect x="1" y="9" width="3" height="6" rx="1" />
+              <rect x="6.5" y="2" width="3" height="13" rx="1" />
+              <rect x="12" y="5" width="3" height="10" rx="1" />
+            </svg>
+          )}
+        </dt>
+        <dd>
+          <span class="citation-metric__value">{value}</span>
+          {interactive && (
+            <a
+              href="#impact-data"
+              class="impact-trigger"
+              data-impact-trigger={key}
+              aria-label={`Explore ${label.toLowerCase()}: ${value}`}
+            />
+          )}
+        </dd>
+      </div>
+    ))
+  }
+</dl>

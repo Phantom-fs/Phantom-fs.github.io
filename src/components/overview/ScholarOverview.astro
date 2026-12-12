@@ -1,4 +1,5 @@
 ---
+import ScholarMetrics from '../shared/ScholarMetrics.astro';
 import { researchCategories } from '../../lib/content/research-categories';
 import type { ValidatedContent } from '../../lib/content/query';
 import type { NormalizedMetrics } from '../../lib/metrics/contract';
@@ -13,7 +14,6 @@ const requiredSiteContent = (id: string) => {
   return entry;
 };
 const identity = requiredSiteContent('identity');
-const opportunity = requiredSiteContent('opportunity');
 const about = requiredSiteContent('about-introduction');
 const contact = requiredSiteContent('contact');
 if (!contact.data.socialLinks || contact.data.socialLinks.length === 0) {
@@ -64,7 +64,6 @@ const formatDate = (date: string) =>
         {requiredSiteContent('footer').data.title} · {identity.data.title}
       </p>
       <p class="type-body-lg">{identity.data.summary}</p>
-      <p>{opportunity.data.summary}</p>
     </div>
     <aside class="overview-opening__aside" aria-label="Profile links">
       <p class="type-label">Profiles</p>
@@ -109,36 +108,7 @@ const formatDate = (date: string) =>
     <div class="overview-section__heading">
       <h2 id="overview-impact-title">Google Scholar impact</h2>
     </div>
-    <dl class="impact-metrics__list overview-impact-metrics">
-      <div class="citation-metric">
-        <dt>Total citations</dt><dd>
-          <span class="citation-metric__value"
-            >{metrics.author.totalCitations.value}</span
-          >
-        </dd>
-      </div>
-      <div class="citation-metric">
-        <dt>h-index</dt><dd>
-          <span class="citation-metric__value"
-            >{metrics.author.hIndex.value}</span
-          >
-        </dd>
-      </div>
-      <div class="citation-metric">
-        <dt>i10-index</dt><dd>
-          <span class="citation-metric__value"
-            >{metrics.author.i10Index.value}</span
-          >
-        </dd>
-      </div>
-      <div class="citation-metric">
-        <dt>Publications</dt><dd>
-          <span class="citation-metric__value"
-            >{metrics.author.publicationCount.value}</span
-          >
-        </dd>
-      </div>
-    </dl>
+    <ScholarMetrics metrics={metrics.author} />
   </div>
 </section>
 
@@ -149,7 +119,6 @@ const formatDate = (date: string) =>
   <div class="frame overview-reading-axis">
     <div class="overview-section__heading">
       <h2 id="overview-news-title">News</h2>
-      <p>{requiredSiteContent('news').data.summary}</p>
     </div>
     <ol class="overview-news-list">
       {
@@ -195,9 +164,6 @@ const formatDate = (date: string) =>
           ))
         }
       </nav>
-      <a class="link-underlined type-body-sm" href="/publications/"
-        >All publications</a
-      >
     </div>
     <div class="overview-publication-groups">
       {

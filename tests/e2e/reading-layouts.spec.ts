@@ -35,10 +35,10 @@ test('home reading columns share section styles and release sticky titles on pho
     .locator('.editorial-picks')
     .evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().top + 140));
   await expect(title).toBeInViewport();
-  await expect(page.getByRole('link', { name: 'RSS feed' })).toHaveAttribute(
-    'href',
-    '/rss.xml'
-  );
+  await expect(page.getByRole('link', { name: 'RSS feed' })).toHaveCount(0);
+  await expect(
+    title.getByRole('link', { name: 'All publications' })
+  ).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(title).toHaveCSS('position', 'static');
   expect((await first.boundingBox())!.x).toBeCloseTo(
@@ -52,6 +52,17 @@ test('Scholar subject links lead to their groups and individual papers open the 
 }) => {
   await page.setViewportSize({ width: 1360, height: 900 });
   await page.goto('/overview/');
+  await expect(
+    page.getByRole('link', { name: 'All publications' })
+  ).toHaveCount(0);
+  await expect(page.locator('.overview-opening')).not.toContainText(
+    'Seeking prospective advisors'
+  );
+  await expect(
+    page.locator(
+      '[aria-labelledby="overview-news-title"] .overview-section__heading p'
+    )
+  ).toHaveCount(0);
   const subjects = page
     .getByRole('navigation', { name: 'Jump to publications by research area' })
     .getByRole('link');
